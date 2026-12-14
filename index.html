@@ -1,0 +1,1482 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#3d2b1d">
+<title>崎林橋上游三期治理工程</title>
+<meta name="claude:search" content="崎林橋上游三期治理工程（116年金安獎參賽工程）的工地手機工具箱，首頁是卡片選單：水土保持計算（降雨強度、洪峰流量、排水斷面、滯洪沉砂池、擋土牆穩定、土壤流失、坡度）、工程每日紀錄、自主檢查表、監造紀錄表、缺失改善紀錄與平面圖巡查。可手寫簽名、附照片、匯出 PDF 與 Excel。深土色與水藍配色，類似工地管理 App。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#15110d);--ink:light-dark(#1d1812,#efe8df);--soil:light-dark(#3d2b1d,#2a1e14);--soil2:light-dark(#6b4c33,#8a6a4e);--water:light-dark(#0b6fa8,#4fb3e8);--line:light-dark(#e4dcd2,#3a3128);--card:light-dark(#f7f3ee,#1f1913);--mut:light-dark(#6a5f53,#b3a798)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Noto Sans TC",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{line-height:1.15;margin:0}
+.wrap{max-width:1100px;margin:0 auto;padding:0 16px}
+input,select,button,textarea{font:inherit;font-size:16px;color:inherit}
+input,select,textarea{width:100%;min-height:44px;padding:8px 10px;border:1.5px solid var(--line);border-radius:8px;background:var(--bg)}
+input:focus,select:focus,textarea:focus,button:focus-visible,a:focus-visible{outline:3px solid var(--water);outline-offset:1px}
+button{min-height:44px;padding:8px 16px;border:0;border-radius:8px;background:var(--water);color:#fff;font-weight:700;cursor:pointer}
+button.ghost{background:transparent;color:var(--water);border:1.5px solid var(--water)}
+.scroll{overflow-x:auto}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+<link rel="manifest" href="manifest.json"><link rel="apple-touch-icon" href="icon-180.png"><meta name="theme-color" content="#1f5f86"><meta name="apple-mobile-web-app-capable" content="yes"></head>
+<body>
+
+<style>
+header{background:var(--soil);color:#f4ece2}
+header .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:16px;align-items:center;padding-block:22px 0}
+header h1{font-size:clamp(32px,7vw,50px);font-weight:900;letter-spacing:.02em}
+header p{margin:8px 0 18px;color:#d9cbbb;max-width:30em}
+header svg{width:100%;height:auto;display:block;margin-bottom:18px;filter:drop-shadow(0 4px 10px #0003)}
+@media(max-width:640px){header .wrap{grid-template-columns:1fr;gap:4px}}
+</style>
+<header>
+ <div class="wrap">
+  <div>
+   <h1>崎林橋上游<br>三期治理工程</h1>
+   <p>116年金安獎參賽工程</p>
+  </div>
+  <svg viewBox="0 0 520 300" role="img" aria-label="本案預鑄塊植生護岸橫斷面：河寬6公尺，兩岸護岸基礎預鑄塊與I、II型預鑄塊階梯堆疊植生，右岸為較高邊坡"><defs>
+<linearGradient id="cv-sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#cfe9f7"/><stop offset=".75" stop-color="#f1f8ee"/></linearGradient>
+<linearGradient id="cv-wt" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#86cdec"/><stop offset="1" stop-color="#3a8fc0"/></linearGradient>
+<linearGradient id="cv-con" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#bdb7ab"/><stop offset="1" stop-color="#d6d1c6"/></linearGradient>
+<linearGradient id="cv-blk" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#dcd6ca"/><stop offset="1" stop-color="#b9b2a4"/></linearGradient>
+<linearGradient id="cv-for" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5c9a3c"/><stop offset="1" stop-color="#3f7a2e"/></linearGradient>
+<pattern id="cv-soil" width="8" height="8" patternUnits="userSpaceOnUse"><rect width="8" height="8" fill="#9a7550"/><circle cx="2" cy="3" r=".9" fill="#7d5c3c"/><circle cx="6" cy="6" r=".7" fill="#b38d63"/></pattern>
+<pattern id="cv-fill" width="8" height="8" patternUnits="userSpaceOnUse"><rect width="8" height="8" fill="#a98560"/><circle cx="3" cy="4" r=".8" fill="#8a6644"/></pattern>
+<clipPath id="cv-clip"><rect width="520" height="300" rx="18"/></clipPath>
+</defs><g clip-path="url(#cv-clip)"><rect width="520" height="300" fill="url(#cv-sky)"/>
+<circle cx="64" cy="40" r="17" fill="#ffe28a" opacity=".9"/>
+<g fill="none" stroke="#4d6a55" stroke-width="1.5" stroke-linecap="round"><path d="M150 46 q5 -5 10 0 q5 -5 10 0"/><path d="M178 36 q4 -4 8 0 q4 -4 8 0"/></g><path d="M-4.0,107.8 29.0,112.8 62.0,119.3 88.4,128.3 104.9,132.2 L128.0,132.2 L161.0,206.8 L161.0,236.5 L359.0,236.5 L359.0,206.8 L392.0,132.2 L415.1,132.2 431.6,121.0 451.4,101.2 471.2,74.8 491.0,48.4 510.8,25.3 530.6,8.8 L520,300 L0,300Z" fill="url(#cv-soil)"/><path d="M161.0,236.5 104.9,236.5 88.4,132.2 128.0,132.2 161.0,206.8Z" fill="url(#cv-fill)" opacity=".9"/><path d="M359.0,236.5 415.1,236.5 431.6,132.2 392.0,132.2 359.0,206.8Z" fill="url(#cv-fill)" opacity=".9"/><path d="M-4.0,107.8 29.0,112.8 62.0,119.3 88.4,128.3 104.9,132.2 L118.1,132.2" fill="none" stroke="#6aa843" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/><path d="M401.9,132.2 L415.1,132.2 431.6,121.0 451.4,101.2 471.2,74.8 491.0,48.4 510.8,25.3 530.6,8.8" fill="none" stroke="#4f8a35" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/><rect x="436.7" y="112.4" width="3" height="10.180240448687172" fill="#5b3e27"/><circle cx="438.2" cy="108.2918557307877" r="10.180240448687172" fill="url(#cv-for)"/><circle cx="435.14592786539384" cy="105.23778359618154" r="4.5811082019092275" fill="#7cb84a" opacity=".7"/><rect x="453.2" y="94.2" width="3" height="9.51583017115358" fill="#5b3e27"/><circle cx="454.7" cy="90.49050189730785" r="9.51583017115358" fill="url(#cv-for)"/><circle cx="451.8452509486539" cy="87.63575284596178" r="4.282123577019111" fill="#7cb84a" opacity=".7"/><rect x="466.4" y="77.8" width="3" height="10.980291213053405" fill="#5b3e27"/><circle cx="467.9" cy="73.21182527216796" r="10.980291213053405" fill="url(#cv-for)"/><circle cx="464.60591263608393" cy="69.91773790825194" r="4.941131045874033" fill="#7cb84a" opacity=".7"/><rect x="482.9" y="56.3" width="3" height="9.774861354012051" fill="#5b3e27"/><circle cx="484.4" cy="52.43508318759277" r="9.774861354012051" fill="url(#cv-for)"/><circle cx="481.46754159379634" cy="49.50262478138915" r="4.398687609305423" fill="#7cb84a" opacity=".7"/><rect x="496.1" y="39.8" width="3" height="9.332575478397949" fill="#5b3e27"/><circle cx="497.6" cy="36.200454712961225" r="9.332575478397949" fill="url(#cv-for)"/><circle cx="494.80022735648066" cy="33.40068206944184" r="4.1996589652790774" fill="#7cb84a" opacity=".7"/><rect x="512.6" y="20.0" width="3" height="11.007955072425375" fill="#5b3e27"/><circle cx="514.1" cy="15.395226956544775" r="11.007955072425375" fill="url(#cv-for)"/><circle cx="510.7976134782724" cy="12.092840434817163" r="4.953579782591419" fill="#7cb84a" opacity=".7"/><rect x="459.8" y="86.0" width="3" height="13.589775215438594" fill="#5b3e27"/><circle cx="461.3" cy="79.84613487073685" r="13.589775215438594" fill="url(#cv-for)"/><circle cx="457.2230674353684" cy="75.76920230610527" r="6.115398846947367" fill="#7cb84a" opacity=".7"/><rect x="489.5" y="48.0" width="3" height="13.002261757479044" fill="#5b3e27"/><circle cx="491.0" cy="42.198642945512574" r="13.002261757479044" fill="url(#cv-for)"/><circle cx="487.0993214727563" cy="38.29796441826886" r="5.85101779086557" fill="#7cb84a" opacity=".7"/><rect x="46.8" y="102.0" width="4" height="17" fill="#5b3e27"/><circle cx="48.8" cy="96.0" r="15" fill="#4f8a35"/><circle cx="53.3" cy="91.5" r="6.75" fill="#7cb84a" opacity=".8"/><rect x="73.2" y="114.6" width="4" height="11" fill="#5b3e27"/><circle cx="75.2" cy="111.0" r="9" fill="#4f8a35"/><circle cx="77.9" cy="108.3" r="4.05" fill="#7cb84a" opacity=".8"/><rect x="13.8" y="100.4" width="4" height="12" fill="#5b3e27"/><circle cx="15.8" cy="96.4" r="10" fill="#4f8a35"/><circle cx="18.8" cy="93.4" r="4.5" fill="#7cb84a" opacity=".8"/><rect x="161.0" y="236.5" width="198.0" height="9.9" fill="#8c7a63"/><g fill="#a8957a"><ellipse cx="180.8" cy="235.8" rx="4" ry="2.8"/><ellipse cx="210.5" cy="235.8" rx="5" ry="3.5"/><ellipse cx="240.2" cy="235.8" rx="3.5" ry="2.4499999999999997"/><ellipse cx="269.9" cy="235.8" rx="6" ry="4.199999999999999"/><ellipse cx="299.6" cy="235.8" rx="4" ry="2.8"/><ellipse cx="329.3" cy="235.8" rx="5" ry="3.5"/></g><path d="M161.0,221.6 Q210.5,219.7 260.0,221.6 T359.0,221.6 L359.0,236.5 L161.0,236.5Z" fill="url(#cv-wt)" opacity=".92"/><g stroke="#fff" stroke-width="1.3" opacity=".75" stroke-linecap="round"><path d="M194.0 224.6 h12 M279.8 225.9 h14 M319.4 224.0 h9"/></g><path transform="translate(230.3 229.2) scale(1 1)" d="M-7 0 q6 -5 13 0 q-7 5 -13 0z M6 0 l6 -4 v8z" fill="#f0a64a"/><path transform="translate(296.3 231.6) scale(-1 1)" d="M-7 0 q6 -5 13 0 q-7 5 -13 0z M6 0 l6 -4 v8z" fill="#f0a64a"/><path d="M337.6,287.6 410.1,287.6 410.1,286.0 337.6,286.0Z" fill="#9b9488"/><path d="M339.2,286.0 408.5,286.0 408.5,269.5 388.7,262.9 388.7,236.5 359.0,236.5 359.0,262.9 339.2,269.5Z" fill="url(#cv-con)" stroke="#857d70" stroke-width="1"/><path d="M388.7,236.5 359.0,236.5 359.0,206.8 388.7,206.8Z" fill="#cbc5b9" stroke="#857d70" stroke-width="1"/><rect x="359.0" y="231.6" width="5.94" height="4.62" fill="#5f574c"/><path d="M363.6,200.2 370.9,200.2 370.9,192.6 363.6,192.6Z" fill="#6f4f33"/><path d="M375.5,200.2 383.1,200.2 383.1,192.6 375.5,192.6Z" fill="#6f4f33"/><path d="M359.0,206.8 359.0,191.9 363.6,191.9 363.6,200.2 370.9,200.2 370.9,191.9 375.5,191.9 375.5,200.2 383.1,200.2 383.1,191.9 387.7,191.9 387.7,206.8Z" fill="url(#cv-blk)" stroke="#857d70" stroke-width="1"/><g fill="#5d9e3a" transform="translate(367.2 192.6) scale(-1 1)"><path d="M0 0 q-2 -10 -8 -15 q6 3 8 9 q0 -10 4 -16 q1 10 -1 17 q4 -7 10 -9 q-4 6 -9 14z"/><circle cx="7" cy="-3" r="3" fill="#7cb84a"/></g><path d="M372.5,185.3 379.8,185.3 379.8,177.8 372.5,177.8Z" fill="#6f4f33"/><path d="M384.4,185.3 392.0,185.3 392.0,177.8 384.4,177.8Z" fill="#6f4f33"/><path d="M367.9,191.9 367.9,177.1 372.5,177.1 372.5,185.3 379.8,185.3 379.8,177.1 384.4,177.1 384.4,185.3 392.0,185.3 392.0,177.1 396.6,177.1 396.6,191.9Z" fill="url(#cv-blk)" stroke="#857d70" stroke-width="1"/><g fill="#5d9e3a" transform="translate(376.2 177.8) scale(-1 1)"><path d="M0 0 q-2 -10 -8 -15 q6 3 8 9 q0 -10 4 -16 q1 10 -1 17 q4 -7 10 -9 q-4 6 -9 14z"/><circle cx="7" cy="-3" r="3" fill="#7cb84a"/></g><path d="M381.4,170.5 388.7,170.5 388.7,162.9 381.4,162.9Z" fill="#6f4f33"/><path d="M393.3,170.5 400.9,170.5 400.9,162.9 393.3,162.9Z" fill="#6f4f33"/><path d="M376.8,177.1 376.8,162.2 381.4,162.2 381.4,170.5 388.7,170.5 388.7,162.2 393.3,162.2 393.3,170.5 400.9,170.5 400.9,162.2 405.5,162.2 405.5,177.1Z" fill="url(#cv-blk)" stroke="#857d70" stroke-width="1"/><g fill="#5d9e3a" transform="translate(385.1 162.9) scale(-1 1)"><path d="M0 0 q-2 -10 -8 -15 q6 3 8 9 q0 -10 4 -16 q1 10 -1 17 q4 -7 10 -9 q-4 6 -9 14z"/><circle cx="7" cy="-3" r="3" fill="#7cb84a"/></g><path d="M390.4,155.7 397.6,155.7 397.6,148.1 390.4,148.1Z" fill="#6f4f33"/><path d="M402.2,155.7 409.8,155.7 409.8,148.1 402.2,148.1Z" fill="#6f4f33"/><path d="M385.7,162.2 385.7,147.4 390.4,147.4 390.4,155.7 397.6,155.7 397.6,147.4 402.2,147.4 402.2,155.7 409.8,155.7 409.8,147.4 414.4,147.4 414.4,162.2Z" fill="url(#cv-blk)" stroke="#857d70" stroke-width="1"/><g fill="#5d9e3a" transform="translate(394.0 148.1) scale(-1 1)"><path d="M0 0 q-2 -10 -8 -15 q6 3 8 9 q0 -10 4 -16 q1 10 -1 17 q4 -7 10 -9 q-4 6 -9 14z"/><circle cx="7" cy="-3" r="3" fill="#7cb84a"/></g><rect x="392.0" y="143.8" width="7.260000000000001" height="3.6300000000000003" rx="1.5" fill="#d8c79c" stroke="#a8946a" stroke-width=".6"/><rect x="399.3" y="143.8" width="7.260000000000001" height="3.6300000000000003" rx="1.5" fill="#d8c79c" stroke="#a8946a" stroke-width=".6"/><rect x="406.5" y="143.8" width="7.260000000000001" height="3.6300000000000003" rx="1.5" fill="#d8c79c" stroke="#a8946a" stroke-width=".6"/><rect x="394.6" y="140.1" width="7.260000000000001" height="3.6300000000000003" rx="1.5" fill="#d8c79c" stroke="#a8946a" stroke-width=".6"/><rect x="401.9" y="140.1" width="7.260000000000001" height="3.6300000000000003" rx="1.5" fill="#d8c79c" stroke="#a8946a" stroke-width=".6"/><rect x="409.2" y="140.1" width="7.260000000000001" height="3.6300000000000003" rx="1.5" fill="#d8c79c" stroke="#a8946a" stroke-width=".6"/><rect x="392.0" y="136.5" width="7.260000000000001" height="3.6300000000000003" rx="1.5" fill="#d8c79c" stroke="#a8946a" stroke-width=".6"/><rect x="399.3" y="136.5" width="7.260000000000001" height="3.6300000000000003" rx="1.5" fill="#d8c79c" stroke="#a8946a" stroke-width=".6"/><rect x="406.5" y="136.5" width="7.260000000000001" height="3.6300000000000003" rx="1.5" fill="#d8c79c" stroke="#a8946a" stroke-width=".6"/><rect x="394.6" y="132.9" width="7.260000000000001" height="3.6300000000000003" rx="1.5" fill="#d8c79c" stroke="#a8946a" stroke-width=".6"/><rect x="401.9" y="132.9" width="7.260000000000001" height="3.6300000000000003" rx="1.5" fill="#d8c79c" stroke="#a8946a" stroke-width=".6"/><rect x="409.2" y="132.9" width="7.260000000000001" height="3.6300000000000003" rx="1.5" fill="#d8c79c" stroke="#a8946a" stroke-width=".6"/><path d="M182.4,287.6 109.8,287.6 109.8,286.0 182.4,286.0Z" fill="#9b9488"/><path d="M180.8,286.0 111.5,286.0 111.5,269.5 131.3,262.9 131.3,236.5 161.0,236.5 161.0,262.9 180.8,269.5Z" fill="url(#cv-con)" stroke="#857d70" stroke-width="1"/><path d="M131.3,236.5 161.0,236.5 161.0,206.8 131.3,206.8Z" fill="#cbc5b9" stroke="#857d70" stroke-width="1"/><rect x="155.1" y="231.6" width="5.94" height="4.62" fill="#5f574c"/><path d="M156.4,200.2 149.1,200.2 149.1,192.6 156.4,192.6Z" fill="#6f4f33"/><path d="M144.5,200.2 136.9,200.2 136.9,192.6 144.5,192.6Z" fill="#6f4f33"/><path d="M161.0,206.8 161.0,191.9 156.4,191.9 156.4,200.2 149.1,200.2 149.1,191.9 144.5,191.9 144.5,200.2 136.9,200.2 136.9,191.9 132.3,191.9 132.3,206.8Z" fill="url(#cv-blk)" stroke="#857d70" stroke-width="1"/><g fill="#5d9e3a" transform="translate(152.8 192.6) scale(1 1)"><path d="M0 0 q-2 -10 -8 -15 q6 3 8 9 q0 -10 4 -16 q1 10 -1 17 q4 -7 10 -9 q-4 6 -9 14z"/><circle cx="7" cy="-3" r="3" fill="#7cb84a"/></g><path d="M147.5,185.3 140.2,185.3 140.2,177.8 147.5,177.8Z" fill="#6f4f33"/><path d="M135.6,185.3 128.0,185.3 128.0,177.8 135.6,177.8Z" fill="#6f4f33"/><path d="M152.1,191.9 152.1,177.1 147.5,177.1 147.5,185.3 140.2,185.3 140.2,177.1 135.6,177.1 135.6,185.3 128.0,185.3 128.0,177.1 123.4,177.1 123.4,191.9Z" fill="url(#cv-blk)" stroke="#857d70" stroke-width="1"/><g fill="#5d9e3a" transform="translate(143.8 177.8) scale(1 1)"><path d="M0 0 q-2 -10 -8 -15 q6 3 8 9 q0 -10 4 -16 q1 10 -1 17 q4 -7 10 -9 q-4 6 -9 14z"/><circle cx="7" cy="-3" r="3" fill="#7cb84a"/></g><path d="M138.6,170.5 131.3,170.5 131.3,162.9 138.6,162.9Z" fill="#6f4f33"/><path d="M126.7,170.5 119.1,170.5 119.1,162.9 126.7,162.9Z" fill="#6f4f33"/><path d="M143.2,177.1 143.2,162.2 138.6,162.2 138.6,170.5 131.3,170.5 131.3,162.2 126.7,162.2 126.7,170.5 119.1,170.5 119.1,162.2 114.5,162.2 114.5,177.1Z" fill="url(#cv-blk)" stroke="#857d70" stroke-width="1"/><g fill="#5d9e3a" transform="translate(134.9 162.9) scale(1 1)"><path d="M0 0 q-2 -10 -8 -15 q6 3 8 9 q0 -10 4 -16 q1 10 -1 17 q4 -7 10 -9 q-4 6 -9 14z"/><circle cx="7" cy="-3" r="3" fill="#7cb84a"/></g><path d="M129.7,155.7 122.4,155.7 122.4,148.1 129.7,148.1Z" fill="#6f4f33"/><path d="M117.8,155.7 110.2,155.7 110.2,148.1 117.8,148.1Z" fill="#6f4f33"/><path d="M134.3,162.2 134.3,147.4 129.7,147.4 129.7,155.7 122.4,155.7 122.4,147.4 117.8,147.4 117.8,155.7 110.2,155.7 110.2,147.4 105.6,147.4 105.6,162.2Z" fill="url(#cv-blk)" stroke="#857d70" stroke-width="1"/><g fill="#5d9e3a" transform="translate(126.0 148.1) scale(1 1)"><path d="M0 0 q-2 -10 -8 -15 q6 3 8 9 q0 -10 4 -16 q1 10 -1 17 q4 -7 10 -9 q-4 6 -9 14z"/><circle cx="7" cy="-3" r="3" fill="#7cb84a"/></g><rect x="120.7" y="143.8" width="7.260000000000001" height="3.6300000000000003" rx="1.5" fill="#d8c79c" stroke="#a8946a" stroke-width=".6"/><rect x="113.5" y="143.8" width="7.260000000000001" height="3.6300000000000003" rx="1.5" fill="#d8c79c" stroke="#a8946a" stroke-width=".6"/><rect x="106.2" y="143.8" width="7.260000000000001" height="3.6300000000000003" rx="1.5" fill="#d8c79c" stroke="#a8946a" stroke-width=".6"/><rect x="118.1" y="140.1" width="7.260000000000001" height="3.6300000000000003" rx="1.5" fill="#d8c79c" stroke="#a8946a" stroke-width=".6"/><rect x="110.8" y="140.1" width="7.260000000000001" height="3.6300000000000003" rx="1.5" fill="#d8c79c" stroke="#a8946a" stroke-width=".6"/><rect x="103.6" y="140.1" width="7.260000000000001" height="3.6300000000000003" rx="1.5" fill="#d8c79c" stroke="#a8946a" stroke-width=".6"/><rect x="120.7" y="136.5" width="7.260000000000001" height="3.6300000000000003" rx="1.5" fill="#d8c79c" stroke="#a8946a" stroke-width=".6"/><rect x="113.5" y="136.5" width="7.260000000000001" height="3.6300000000000003" rx="1.5" fill="#d8c79c" stroke="#a8946a" stroke-width=".6"/><rect x="106.2" y="136.5" width="7.260000000000001" height="3.6300000000000003" rx="1.5" fill="#d8c79c" stroke="#a8946a" stroke-width=".6"/><rect x="118.1" y="132.9" width="7.260000000000001" height="3.6300000000000003" rx="1.5" fill="#d8c79c" stroke="#a8946a" stroke-width=".6"/><rect x="110.8" y="132.9" width="7.260000000000001" height="3.6300000000000003" rx="1.5" fill="#d8c79c" stroke="#a8946a" stroke-width=".6"/><rect x="103.6" y="132.9" width="7.260000000000001" height="3.6300000000000003" rx="1.5" fill="#d8c79c" stroke="#a8946a" stroke-width=".6"/><path d="M392.0 132.2 q6 10 2 22" stroke="#5d9e3a" stroke-width="2" fill="none"/><path d="M128.0 132.2 q-6 10 -2 22" stroke="#5d9e3a" stroke-width="2" fill="none"/><g stroke="#2f4b5c" stroke-width="1"><path d="M161.0 199.5 H359.0"/><path d="M161.0 201.8 v4.62 M359.0 201.8 v4.62"/></g><text x="260" y="196.9" text-anchor="middle" font-size="12" font-weight="700" fill="#2f4b5c" font-family="Noto Sans TC,sans-serif">河寬 6.0 m</text><g transform="translate(330 16)"><rect width="122" height="28" rx="14" fill="#2f7d3a"/>
+<path d="M17 21 C8 17 9 8 21 6 C23 15 21 19 17 21Z M17 21 Q15 14 19 10" fill="#bfe8a0" stroke="#2f7d3a" stroke-width="1"/>
+<text x="32" y="19" font-size="12.5" font-weight="700" fill="#fff" font-family="Noto Sans TC,sans-serif">低碳 生態工法</text></g><g font-family="Noto Sans TC,sans-serif" font-size="11" font-weight="700" fill="#2f3b33"><text x="104.9" y="74.8" text-anchor="middle">預鑄塊植生護岸</text><path d="M114.8 80.7 L137.9 140.8" stroke="#2f3b33" stroke-width="1"/></g><g font-family="Noto Sans TC,sans-serif" font-size="11" font-weight="700" fill="#fff" stroke="#4a3322" stroke-width="3" paint-order="stroke"><text x="146.1" y="295.9" text-anchor="middle" font-size="10.5">護岸基礎預鑄塊</text><text x="444.8" y="187.0" text-anchor="middle">右岸高邊坡</text></g></g></svg>
+ </div>
+</header>
+
+<style>
+nav{position:sticky;top:0;z-index:5;background:var(--soil);color:#fff}
+nav .wrap{display:flex;align-items:center;gap:12px;min-height:54px}
+nav a{color:#fff;text-decoration:none;font-weight:700;padding:12px 2px;white-space:nowrap}
+nav b{font-size:17px}
+body[data-v=home] nav{display:none}
+body:not([data-v=home]) header{display:none}
+</style>
+<nav aria-label="導覽"><div class="wrap"><a href="#home" id="back">‹ 首頁</a><b id="vt"></b></div></nav>
+<div id="sync" class="syncbar" role="status" hidden></div>
+<div class="login" id="login" hidden><div class="lgcard"><h2>崎林橋上游三期治理工程</h2><p class="note">共用工具箱：請輸入姓名與工程單位給你的身分代碼。</p>
+ <label><span>姓名</span><input id="lg-name" autocomplete="name"></label>
+ <label><span>身分代碼</span><input id="lg-code" type="password" autocomplete="current-password"></label>
+ <button type="button" id="lg-go">登入</button><p class="note" id="lg-msg" role="status"></p></div></div>
+<style>
+.syncbar{font-size:13px;padding:6px 16px;background:light-dark(#e8f3ea,#1e3323);color:light-dark(#2d5e33,#a6dcae)}
+.syncbar.warn{background:light-dark(#fff4df,#3a2e12);color:light-dark(#7a5200,#ffd27a)}.syncbar.bad{background:light-dark(#fde8e6,#3d1c19);color:light-dark(#a3261c,#ff9a90)}
+.login{position:fixed;inset:0;z-index:60;background:var(--bg,#f5f1ea);display:grid;place-items:center;padding:20px}.login[hidden]{display:none}
+.lgcard{width:min(420px,100%);display:grid;gap:12px}.lgcard label{display:grid;gap:4px}.lgcard h2{font-size:22px}
+body[data-role=own] :is(#k-save,#k-add,#k-allok,#y-save,#o-save,#m-ok,#m-del,#m-rm,[data-kdel],[data-ydel],[data-odel],[data-kfix],[data-kre],[data-ofix],[data-ona]),
+body[data-role=con] :is(#y-save,#o-save,#m-ok,#m-del,#m-rm,[data-ydel],[data-odel],[data-kfix],[data-kre],[data-ofix],[data-ona]),
+body[data-role=con][data-v=inspect] :is(#k-save,#k-add,#k-allok),
+body[data-role=own] label:has(#m-up),body[data-role=con] label:has(#m-up),
+.noclaude a.card[href="#ai"]{display:none}
+</style>
+
+
+<style>
+main{padding-block:22px 40px}
+section.tool{display:none}
+section.tool.on{display:block}
+.tool h2{font-size:clamp(26px,5vw,34px);margin-bottom:4px}
+.lead{color:var(--mut);margin:0 0 18px}
+.grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px;align-items:start}
+@media(max-width:760px){.grid{grid-template-columns:1fr}}
+.fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.fields .w{grid-column:1/-1}
+label{display:block;font-size:14px;font-weight:500;color:var(--mut)}
+label span{display:block;margin-bottom:3px}
+.out{background:var(--card);border-radius:12px;padding:18px;border-top:5px solid var(--water)}
+.big{font-size:clamp(34px,8vw,48px);font-weight:900;line-height:1.05;color:var(--water)}
+.big small{font-size:18px;font-weight:700;color:var(--ink);margin-left:6px}
+.sub{font-weight:700;margin-top:2px}
+.steps{font-size:14px;color:var(--mut);margin:12px 0;padding:10px 0;border-top:1px solid var(--line);white-space:pre-wrap;font-variant-numeric:tabular-nums}
+.btns{display:flex;flex-wrap:wrap;gap:8px}
+.ok{color:light-dark(#2d7a2d,#7fd37f);font-weight:700}.ng{color:light-dark(#c0261c,#ff8a80);font-weight:700}
+.note{font-size:13px;color:var(--mut);margin-top:14px}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+.chips button{min-height:36px;padding:4px 10px;font-size:14px;font-weight:500;background:var(--card);color:var(--ink);border:1px solid var(--line)}
+table{border-collapse:collapse;width:100%;font-size:14px;margin-top:10px}
+th,td{border-bottom:1px solid var(--line);padding:6px 8px;text-align:left}
+th{color:var(--mut);font-weight:500}
+.bars{margin-top:12px;display:grid;gap:4px}
+.bar{display:grid;grid-template-columns:4.5em minmax(0,1fr);gap:8px;align-items:center;font-size:13px}
+.bar i{display:block;height:18px;border-radius:3px;background:var(--line)}
+.bar.hit i{background:var(--water)}
+.bar.hit{font-weight:700}
+</style>
+<main class="wrap">
+<style>
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr));gap:12px}
+.card{display:grid;grid-template-columns:60px minmax(0,1fr) 16px;gap:14px;align-items:center;padding:16px;border:1.5px solid var(--line);border-radius:16px;background:var(--bg);color:var(--ink);text-decoration:none}
+.card:hover{border-color:var(--soil2)}
+.card i{width:60px;height:60px;border-radius:14px;display:grid;place-items:center;font:900 26px "Noto Sans TC",sans-serif;font-style:normal;color:#fff;background:var(--c)}
+.card b{display:block;font-size:19px;line-height:1.3}
+.card small{display:block;color:var(--mut);font-size:14px;margin-top:3px}
+.card::after{content:"›";font-size:26px;color:var(--soil2)}
+.card .cnt{display:inline-block;margin-left:8px;padding:0 8px;border-radius:999px;background:#c0261c;color:#fff;font-size:13px;vertical-align:middle}
+.card .cnt:empty{display:none}
+</style>
+<section class="tool" id="t-home">
+ <a class="wxcard lv-normal" id="h-wx" href="#weather"><b id="h-wxt">天氣與防災</b><small id="h-wxs"></small><span class="days" id="h-wxd"></span></a>
+ <div class="cards">
+  <a class="card" href="#calc"><i style="--c:#0b6fa8">算</i><span><b>水土保持計算</b><small>降雨強度・洪峰流量・排水斷面・滯洪沉砂池・擋土牆・土壤流失・坡度</small></span></a>
+  <a class="card" href="#daily"><i style="--c:#6b4c33">日</i><span><b>工程每日紀錄</b><small>天氣・出工人數・機具・今日施作・異常待處理・照片・Excel 匯出</small></span></a>
+  <a class="card" href="#check"><i style="--c:#3d6b2a">自</i><span><b>自主檢查表</b><small>施工自主檢查・逐項 ○ × ／・手寫簽名・PDF</small></span></a>
+  <a class="card" href="#inspect"><i style="--c:#20506e">監</i><span><b>監造紀錄表</b><small>依本案監造計畫書：施工品質抽查（附錄二）・安全衛生抽查（附錄五）・不符合事項追蹤改善表・PDF</small></span></a>
+  <a class="card" href="#defect"><i style="--c:#b3361f">缺</i><span><b>缺失改善紀錄<span class="cnt" id="h-cnt"></span></b><small>自主檢查、抽查、巡查缺失集中管理・不符合事項追蹤改善表・複查・追蹤管制總表 PDF</small></span></a>
+  <a class="card" href="#plan"><i style="--c:#8a6a1e">圖</i><span><b>平面圖巡查</b><small>在平面圖上點位置記問題・照片・追蹤改善</small></span></a>
+  <a class="card" href="#osh"><i style="--c:#c25a00">安</i><span><b>職安巡檢</b><small>出發前・現場・離場三階段逐項打勾・缺失甲乙丙分級・立即停工提醒・常見錯誤速查・PDF</small></span></a>
+  <a class="card" href="#ai"><i style="--c:#7a2e8a">影</i><span><b>職安影像判讀</b><small>拍照或監視器截圖・AI 判讀墜落、倒崩塌、機具、溪流水位等職安問題・轉入缺失紀錄</small></span></a>
+  <a class="card" href="#log"><i style="--c:#5e5a55">存</i><span><b>紀錄與備份</b><small>計算紀錄・筆記・備份檔下載與還原</small></span></a>
+ </div>
+</section>
+<style>
+.wxcard{display:block;padding:18px;border-radius:16px;margin-bottom:12px;text-decoration:none;color:#fff;background:var(--lvl,#1f6f9f)}
+.wxcard b{font-size:20px;display:block}.wxcard small{display:block;font-size:14px;opacity:.92;margin-top:4px}
+.wxcard .days{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px;margin-top:12px;text-align:center;font-size:13px}
+.wxcard .days span{background:#ffffff26;border-radius:8px;padding:6px 2px;line-height:1.3}
+.wxcard .days em{display:block;font-style:normal;font-weight:700;font-size:12px}
+.lv-normal{--lvl:#1f6f9f}.lv-watch{--lvl:#b86e00}.lv-alert{--lvl:#b3261e}
+.wxban{padding:16px;border-radius:12px;color:#fff;background:var(--lvl);margin-bottom:14px}
+.wxban b{font-size:clamp(22px,5vw,28px);display:block;line-height:1.2}
+.week{display:grid;gap:6px;margin-top:8px}
+.wd{display:grid;grid-template-columns:4.5em minmax(0,1fr) minmax(0,1fr) 5.5em;gap:8px;align-items:center;padding:8px 10px;border-radius:8px;background:var(--card);font-size:15px}
+.wd.rain{box-shadow:inset 4px 0 0 var(--water)}
+.wd b{font-size:14px}.wd small{color:var(--mut);display:block;font-size:12px}
+@media(max-width:560px){.wd{grid-template-columns:4em minmax(0,1fr) 4.8em}.wd .n{grid-column:2}}
+.gauge{height:14px;border-radius:7px;background:var(--line);overflow:hidden;margin:4px 0}.gauge i{display:block;height:100%;background:var(--water)}
+.gauge.hi i{background:#b86e00}.gauge.max i{background:#b3261e}
+.site{margin-top:22px;padding-top:6px;border-top:2px solid var(--line)}
+</style>
+<section class="tool" id="t-weather">
+ <div class="wxban lv-normal" id="w2-ban"><b id="w2-hl">讀取中…</b><span id="w2-up"></span></div>
+ <div id="w2-warn"></div>
+ <div id="w2-sites"></div>
+ <h3 class="k">建議措施</h3>
+ <ul id="w2-adv" style="margin:0;padding-left:1.2em"></ul>
+ <h3 class="k">資料來源</h3>
+ <ul id="w2-src" style="margin:0;padding-left:1.2em;font-size:14px"></ul>
+ <h3 class="k">工區設定</h3>
+ <p class="note" style="margin-top:0">排程會依這裡的工區抓預報、警戒和參考雨量站資料；颱風警報、豪大雨特報或土石流黃／紅色警戒涵蓋工區時，會提前發通知。</p>
+ <div id="w2-cfg"></div>
+ <div class="btns" style="margin-top:8px"><button type="button" class="ghost" id="w2-add">新增工區</button><button type="button" id="w2-save">儲存工區</button></div>
+ <p class="note" id="w2-msg"></p>
+</section>
+
+<section class="tool" id="t-calc">
+ <div class="cards">
+  <a class="card" href="#rain"><i style="--c:#0b6fa8">雨</i><span><b>降雨強度</b><small>無因次降雨強度公式（規範第 16 條）</small></span></a>
+  <a class="card" href="#peak"><i style="--c:#0b6fa8">洪</i><span><b>洪峰流量</b><small>合理化公式 Q = CIA/360</small></span></a>
+  <a class="card" href="#ditch"><i style="--c:#0b6fa8">溝</i><span><b>排水斷面</b><small>曼寧公式・矩形／梯形・通水檢核</small></span></a>
+  <a class="card" href="#pond"><i style="--c:#0b6fa8">池</i><span><b>滯洪沉砂池</b><small>三角形歷線法（規範第 96 條）・沉砂量</small></span></a>
+  <a class="card" href="#wall"><i style="--c:#0b6fa8">牆</i><span><b>擋土牆穩定</b><small>重力式・滑動／傾倒／偏心／承載・常時與地震</small></span></a>
+  <a class="card" href="#usle"><i style="--c:#0b6fa8">蝕</i><span><b>土壤流失</b><small>通用土壤流失公式 USLE</small></span></a>
+  <a class="card" href="#slope"><i style="--c:#0b6fa8">坡</i><span><b>坡度分級</b><small>一～七級坡・角度與比例換算</small></span></a>
+ </div>
+</section>
+
+<section class="tool" id="t-rain">
+ <h2>無因次降雨強度</h2>
+ <p class="lead">水土保持技術規範第 16 條，依年平均降雨量 P 推算任一重現期距與延時的降雨強度。</p>
+ <div class="grid">
+  <div class="fields">
+   <label class="w"><span>年平均降雨量 P（mm）</span><input id="r-P" type="number" inputmode="decimal" value="2500"></label>
+   <label><span>重現期距 T（年）</span><select id="r-T"><option>2</option><option>5</option><option>10</option><option>25</option><option selected>50</option><option>100</option><option>200</option></select></label>
+   <label><span>延時 / 集流時間 t（分）</span><input id="r-t" type="number" inputmode="decimal" value="10"></label>
+   <label class="w"><span>I₆₀²⁵（mm/hr，空白則以 P 推估）</span><input id="r-I" type="number" inputmode="decimal" placeholder="有測站值時填入"></label>
+  </div>
+  <div class="out">
+   <div class="big" id="r-big"></div>
+   <div class="sub" id="r-sub"></div>
+   <div class="steps" id="r-steps"></div>
+   <div class="btns"><button data-save="rain">存入紀錄</button><button class="ghost" data-copy="rain">複製計算書</button><button class="ghost" id="r-to">帶入洪峰流量</button></div>
+  </div>
+ </div>
+</section>
+
+<section class="tool" id="t-peak">
+ <h2>洪峰流量 合理化公式</h2>
+ <p class="lead">Qp = C·I·A / 360，適用集水面積 1,000 公頃以內（規範第 17 條）。</p>
+ <div class="grid">
+  <div class="fields">
+   <label><span>逕流係數 C</span><input id="p-C" type="number" step="0.01" inputmode="decimal" value="0.85"></label>
+   <label><span>降雨強度 I（mm/hr）</span><input id="p-I" type="number" inputmode="decimal" value="150"></label>
+   <label class="w"><span>集水面積 A（公頃）</span><input id="p-A" type="number" inputmode="decimal" value="3.5"></label>
+   <div class="w"><label><span>常用 C 值（規範第 18 條，選用前請核對區間）</span></label>
+    <div class="chips" id="p-chips"></div></div>
+  </div>
+  <div class="out">
+   <div class="big" id="p-big"></div>
+   <div class="sub" id="p-sub"></div>
+   <div class="steps" id="p-steps"></div>
+   <div class="btns"><button data-save="peak">存入紀錄</button><button class="ghost" data-copy="peak">複製計算書</button><button class="ghost" id="p-to">帶入排水斷面</button></div>
+  </div>
+ </div>
+</section>
+
+<section class="tool" id="t-ditch">
+ <h2>排水斷面 曼寧公式</h2>
+ <p class="lead">V = (1/n)·R^⅔·S^½，Q = A·V。矩形或梯形明渠，可與設計流量比對。</p>
+ <div class="grid">
+  <div class="fields">
+   <label><span>斷面形式</span><select id="d-sh"><option value="r">矩形</option><option value="t">梯形</option></select></label>
+   <label><span>糙度係數 n</span><select id="d-n"><option value="0.013">0.013 混凝土（平滑）</option><option value="0.015" selected>0.015 混凝土</option><option value="0.025">0.025 漿砌石</option><option value="0.030">0.030 乾砌石／卵石</option><option value="0.035">0.035 草溝</option><option value="0.040">0.040 天然土溝</option></select></label>
+   <label><span>底寬 b（m）</span><input id="d-b" type="number" step="0.05" inputmode="decimal" value="0.8"></label>
+   <label><span>水深 h（m）</span><input id="d-h" type="number" step="0.05" inputmode="decimal" value="0.6"></label>
+   <label><span>邊坡 1:z（梯形）</span><input id="d-z" type="number" step="0.1" inputmode="decimal" value="0.5"></label>
+   <label><span>縱坡 S（%）</span><input id="d-S" type="number" step="0.1" inputmode="decimal" value="2"></label>
+   <label><span>設計流量 Q（cms，選填）</span><input id="d-Q" type="number" step="0.01" inputmode="decimal" value="1.24"></label>
+   <label><span>出水高（m）</span><input id="d-f" type="number" step="0.05" inputmode="decimal" value="0.2"></label>
+  </div>
+  <div class="out">
+   <div class="big" id="d-big"></div>
+   <div class="sub" id="d-sub"></div>
+   <div class="steps" id="d-steps"></div>
+   <div class="btns"><button data-save="ditch">存入紀錄</button><button class="ghost" data-copy="ditch">複製計算書</button></div>
+   <p class="note">容許流速依渠道材料，請以水土保持技術規範相關條文查核。</p>
+  </div>
+ </div>
+</section>
+
+<section class="tool" id="t-pond">
+ <h2>滯洪沉砂池</h2>
+ <p class="lead">規範第 96 條三角形歷線法：Vs = t'b·(Q − Q1)/2 × 3600，t'b 不足 1 小時以 1 小時計。滯洪以 50 年重現期距降雨強度計算。</p>
+ <div class="grid">
+  <div class="fields">
+   <label><span>降雨強度 I（mm/hr，T=50）</span><input id="v-I" type="number" inputmode="decimal" value="150"></label>
+   <label><span>集水面積 A（公頃）</span><input id="v-A" type="number" inputmode="decimal" value="3.5"></label>
+   <label><span>開發前 C1</span><input id="v-C1" type="number" step="0.01" inputmode="decimal" value="0.65"></label>
+   <label><span>開發中 C2</span><input id="v-C2" type="number" step="0.01" inputmode="decimal" value="1.0"></label>
+   <label><span>開發後 C3</span><input id="v-C3" type="number" step="0.01" inputmode="decimal" value="0.85"></label>
+   <label><span>基期 t'b（小時）</span><input id="v-tb" type="number" step="0.1" inputmode="decimal" value="1"></label>
+   <label><span>蓄洪量倍數（永久）</span><input id="v-k" type="number" step="0.05" inputmode="decimal" value="1.1"></label>
+   <label><span>有效水深（m）</span><input id="v-dp" type="number" step="0.1" inputmode="decimal" value="1.5"></label>
+   <label><span>土壤流失量（t/ha·年，選填）</span><input id="v-Am" type="number" inputmode="decimal" placeholder="可由土壤流失工具帶入"></label>
+   <label><span>沉砂期間（年）／土砂單位重（t/m³）</span><span style="display:flex;gap:6px"><input id="v-yr" type="number" step="0.5" inputmode="decimal" value="1" aria-label="沉砂期間"><input id="v-g" type="number" step="0.1" inputmode="decimal" value="1.5" aria-label="土砂單位重"></span></label>
+  </div>
+  <div class="out">
+   <div class="big" id="v-big"></div>
+   <div class="sub" id="v-sub"></div>
+   <div class="steps" id="v-steps"></div>
+   <div class="btns"><button data-save="pond">存入紀錄</button><button class="ghost" data-copy="pond">複製計算書</button><button class="ghost" id="v-from">帶入降雨強度與土壤流失量</button></div>
+   <p class="note">蓄洪量倍數、沉砂量估算方式與各縣市審查原則不一，請依送審機關規定調整。沉砂量 = 土壤流失量 × 面積 × 期間 ÷ 單位重。</p>
+  </div>
+ </div>
+</section>
+
+<section class="tool" id="t-wall">
+ <h2>重力式擋土牆穩定</h2>
+ <p class="lead">牆背垂直、牆面斜坡的重力式斷面，倫金主動土壓力；地震時用 Mononobe-Okabe 法。依規範第 120 條檢核滑動、傾倒、合力位置與基礎應力。</p>
+ <div class="grid">
+  <div>
+   <div class="fields">
+    <label><span>牆高 H（m）</span><input id="w-H" type="number" step="0.1" inputmode="decimal" value="3"></label>
+    <label><span>頂寬 a（m）</span><input id="w-a" type="number" step="0.05" inputmode="decimal" value="0.6"></label>
+    <label><span>底寬 B（m）</span><input id="w-B" type="number" step="0.05" inputmode="decimal" value="2.2"></label>
+    <label><span>牆體單位重 γc（kN/m³）</span><input id="w-gc" type="number" step="0.5" inputmode="decimal" value="23.5"></label>
+    <label><span>背填土單位重 γ（kN/m³）</span><input id="w-gs" type="number" step="0.5" inputmode="decimal" value="18"></label>
+    <label><span>背填土內摩擦角 φ（°）</span><input id="w-ph" type="number" step="1" inputmode="decimal" value="30"></label>
+    <label><span>上載荷重 q（kPa）</span><input id="w-q" type="number" step="1" inputmode="decimal" value="10"></label>
+    <label><span>牆底摩擦係數 μ</span><input id="w-mu" type="number" step="0.05" inputmode="decimal" value="0.6"></label>
+    <label><span>水平地震係數 kh</span><input id="w-kh" type="number" step="0.01" inputmode="decimal" value="0.15"></label>
+    <label><span>基礎容許承載力 qa（kPa）</span><input id="w-qa" type="number" step="10" inputmode="decimal" value="200"></label>
+    <label class="w"><span>基礎</span><select id="w-fd"><option value="soil">土層（合力在底寬中段 1/3 內）</option><option value="rock">岩盤（合力在底寬中段 1/2 內）</option></select></label>
+   </div>
+   <svg id="w-svg" viewBox="0 0 300 200" style="width:100%;max-width:420px;margin-top:14px" role="img" aria-label="擋土牆斷面示意"></svg>
+  </div>
+  <div class="out">
+   <div class="big" id="w-big"></div>
+   <div class="sub" id="w-sub"></div>
+   <div class="scroll"><table id="w-tb"></table></div>
+   <div class="steps" id="w-steps"></div>
+   <div class="btns"><button data-save="wall">存入紀錄</button><button class="ghost" data-copy="wall">複製計算書</button></div>
+   <p class="note">假設牆背排水良好、不計水壓力與牆前被動土壓力；地震時土壓力增量作用於 0.6H。qa 請輸入已除以安全係數 3 的容許值。正式設計請另行核算牆身應力與整體穩定。</p>
+  </div>
+ </div>
+</section>
+
+<section class="tool" id="t-usle">
+ <h2>通用土壤流失公式</h2>
+ <p class="lead">Am = Rm·Km·L·S·C·P，L、S 由坡長與坡度計算。</p>
+ <div class="grid">
+  <div class="fields">
+   <label><span>降雨沖蝕指數 Rm</span><input id="u-R" type="number" inputmode="decimal" value="20000"></label>
+   <label><span>土壤沖蝕指數 Km</span><input id="u-K" type="number" step="0.001" inputmode="decimal" value="0.03"></label>
+   <label><span>坡長 λ（m）</span><input id="u-l" type="number" inputmode="decimal" value="40"></label>
+   <label><span>坡度 s（%）</span><input id="u-s" type="number" step="0.1" inputmode="decimal" value="25"></label>
+   <label><span>覆蓋與管理因子 C</span><input id="u-C" type="number" step="0.01" inputmode="decimal" value="0.05"></label>
+   <label><span>水土保持處理因子 P</span><input id="u-P" type="number" step="0.01" inputmode="decimal" value="1"></label>
+   <label class="w"><span>面積（公頃，算總量用）</span><input id="u-A" type="number" inputmode="decimal" value="2"></label>
+  </div>
+  <div class="out">
+   <div class="big" id="u-big"></div>
+   <div class="sub" id="u-sub"></div>
+   <div class="steps" id="u-steps"></div>
+   <div class="btns"><button data-save="usle">存入紀錄</button><button class="ghost" data-copy="usle">複製計算書</button></div>
+   <p class="note">L = (λ/22.13)^m，m：坡度 ≥5% 取 0.5、3–5% 取 0.4、1–3% 取 0.3、&lt;1% 取 0.2；S = 65.41 sin²θ + 4.56 sinθ + 0.065。Rm、Km 請依計畫區資料或規範附表。</p>
+  </div>
+ </div>
+</section>
+
+<section class="tool" id="t-slope">
+ <h2>坡度分級與換算</h2>
+ <p class="lead">輸入高差與水平距離，或直接輸入坡度 % 或角度。分級依規範第 23 條。</p>
+ <div class="grid">
+  <div class="fields">
+   <label><span>高差 Δh（m）</span><input id="s-h" type="number" inputmode="decimal" value="12"></label>
+   <label><span>水平距離 L（m）</span><input id="s-L" type="number" inputmode="decimal" value="40"></label>
+   <label><span>或坡度（%）</span><input id="s-p" type="number" inputmode="decimal" placeholder="直接輸入"></label>
+   <label><span>或角度（°）</span><input id="s-d" type="number" inputmode="decimal" placeholder="直接輸入"></label>
+  </div>
+  <div class="out">
+   <div class="big" id="s-big"></div>
+   <div class="sub" id="s-sub"></div>
+   <div class="bars" id="s-bars"></div>
+   <div class="steps" id="s-steps"></div>
+   <div class="btns"><button data-save="slope">存入紀錄</button><button class="ghost" data-copy="slope">複製計算書</button></div>
+  </div>
+ </div>
+</section>
+
+<style>
+.rows{display:grid;gap:6px;margin-top:6px}
+.row{display:grid;grid-template-columns:minmax(0,1fr) 5.5em 44px;gap:6px}
+.row button{padding:0;background:var(--card);color:var(--ink);border:1px solid var(--line)}
+.sig{display:grid;gap:4px}.sig canvas{width:100%;height:120px;border:1.5px dashed var(--soil2);border-radius:8px;background:#fff;touch-action:none}
+.sig div{display:flex;justify-content:space-between;align-items:center;font-size:14px;color:var(--mut)}
+.sig button{min-height:32px;padding:2px 10px;font-size:13px}
+.planbox{position:relative;margin-top:12px;border:1.5px solid var(--line);border-radius:10px;overflow:hidden;background:var(--card);cursor:crosshair}
+.planbox img{display:block;width:100%;height:auto}
+.pin{position:absolute;transform:translate(-50%,-100%);min-width:30px;height:30px;padding:0 6px;border-radius:15px 15px 15px 2px;border:2px solid #fff;font-size:14px;font-weight:700;color:#fff;background:#c0261c;min-height:0;box-shadow:0 1px 4px #0006}
+.pin.done{background:#2d7a2d}.pin.info{background:#0b6fa8}
+.pin.sel{outline:3px solid #ffd400}
+.legend{font-size:13px;color:var(--mut);margin-top:6px}
+.pdfbox{position:fixed;left:-12000px;top:0;width:794px;background:#fff;color:#000;font:14px/1.5 "Noto Sans TC",sans-serif;padding:30px 34px}
+.pdfbox h1{font-size:22px;text-align:center;margin:0 0 4px}.pdfbox .s{text-align:center;margin:0 0 12px}
+.pdfbox table{width:100%;border-collapse:collapse;margin:8px 0}.pdfbox th,.pdfbox td{border:1px solid #000;padding:5px 7px;font-size:13px;color:#000;vertical-align:top}
+.pdfbox th{background:#eee;font-weight:700}.pdfbox .c{text-align:center}
+.pdfbox .pg{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:8px}.pdfbox .pg img{width:100%;height:240px;object-fit:cover;border:1px solid #000}
+.pdfbox .sg img{height:60px}.pdfbox small{font-size:12px}
+</style>
+
+<section class="tool" id="t-daily">
+ <h2>工程每日紀錄</h2>
+ <p class="lead">每天記一筆：天氣、出工、機具、施作內容與異常事項。可匯出 Excel 或單日 PDF。</p>
+ <div class="grid">
+  <div class="fields">
+   <label class="w"><span>工程名稱</span><input id="y-pj"></label>
+   <label><span>日期</span><input id="y-dt" type="date"></label>
+   <label><span>填表人</span><input id="y-by"></label>
+   <label><span>上午天氣</span><select id="y-wa"><option>晴</option><option>陰</option><option>雨</option><option>豪雨停工</option></select></label>
+   <label><span>下午天氣</span><select id="y-wb"><option>晴</option><option>陰</option><option>雨</option><option>豪雨停工</option></select></label>
+   <div class="w"><label><span>出工人數</span></label><div class="rows" id="y-man"></div><div class="btns" style="margin-top:6px"><button type="button" class="ghost" id="y-man-add">新增工種</button></div></div>
+   <div class="w"><label><span>機具</span></label><div class="rows" id="y-eq"></div><div class="btns" style="margin-top:6px"><button type="button" class="ghost" id="y-eq-add">新增機具</button></div></div>
+   <label class="w"><span>今日施作</span><textarea id="y-wk" rows="3" placeholder="工項、位置、完成數量"></textarea></label>
+   <label class="w"><span>材料進場</span><textarea id="y-mt" rows="2"></textarea></label>
+   <label class="w"><span>職安與臨時防災</span><textarea id="y-sf" rows="2" placeholder="例：沉砂池清淤、裸露面覆蓋、勤前教育"></textarea></label>
+   <label class="w"><span>異常待處理</span><textarea id="y-ab" rows="2"></textarea></label>
+   <label class="w"><span>照片</span><input id="y-pf" type="file" accept="image/*" multiple></label>
+   <div class="ph w" id="y-ph"></div>
+  </div>
+  <div class="out">
+   <div class="big" id="y-big">—</div>
+   <div class="sub" id="y-sub"></div>
+   <div class="btns" style="margin-top:12px"><button type="button" id="y-save">儲存</button><button type="button" class="ghost" id="y-pdf">單日 PDF</button><button type="button" class="ghost" id="y-copy">複製文字</button><button type="button" class="ghost" id="y-new">新的一天</button></div>
+   <p class="note" id="y-msg"></p>
+   <h3 class="k">已存紀錄</h3>
+   <div class="btns"><button type="button" class="ghost" id="y-xls">全部匯出 Excel</button></div>
+   <div id="y-list"></div>
+  </div>
+ </div>
+</section>
+
+<style>
+.seg{display:flex;gap:0;border:1.5px solid var(--soil2);border-radius:10px;overflow:hidden;margin-bottom:16px}
+.seg button{flex:1;border-radius:0;background:transparent;color:var(--ink);font-weight:700}
+.seg button[aria-pressed=true]{background:var(--soil);color:#fff}
+.items{display:grid;gap:8px;margin-top:14px}
+.it{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr) 7.5em;gap:8px;align-items:center;padding:10px;background:var(--card);border-radius:10px;border-left:5px solid var(--line)}
+.items.two .it{grid-template-columns:minmax(0,1.3fr) minmax(0,.8fr) minmax(0,.8fr) 7.5em}
+@media(max-width:600px){.items.two .it{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.items.two .it>div{grid-column:1/-1}}
+.it.pass{border-left-color:light-dark(#2d7a2d,#7fd37f)}.it.fail{border-left-color:light-dark(#c0261c,#ff8a80)}
+.it b{display:block;font-size:15px}.it small{color:var(--mut);font-size:13px}
+@media(max-width:600px){.it{grid-template-columns:minmax(0,1fr) 7.5em}.it .m{grid-column:1/-1}}
+.ph{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}.ph figure{margin:0;position:relative}.ph img{width:88px;height:88px;object-fit:cover;border-radius:6px;display:block}
+.ph button{position:absolute;top:2px;right:2px;min-height:28px;padding:0 8px;font-size:13px;background:#000a}
+.tag{display:inline-block;font-size:13px;padding:1px 8px;border-radius:999px;margin-right:6px;background:var(--card);border:1px solid var(--line)}
+.tag.ng{border-color:currentColor}.tag.ok{border-color:currentColor}
+h3.k{font-size:18px;margin:22px 0 6px}
+</style>
+<section class="tool" id="t-check">
+ <h2 id="k-h2">自主檢查表</h2>
+ <p class="lead" id="k-ld"></p>
+ <div class="seg" style="display:none" role="group" aria-label="表單種類"><button type="button" id="k-self" aria-pressed="true">施工自主檢查（廠商）</button><button type="button" id="k-sup" aria-pressed="false">施工抽查（監造單位）</button></div>
+ <div class="grid">
+  <div>
+   <div class="fields">
+    <label class="w"><span>工程名稱</span><input id="k-pj" placeholder="例：竹37-1線3.2K處土砂災害防治工程"></label>
+    <label><span>表單編號</span><input id="k-no" placeholder="例：A-001"></label>
+    <label><span>承攬廠商</span><input id="k-ct"></label>
+    <label><span>監造單位</span><input id="k-sv"></label>
+    <label id="k-catw"><span>抽查類別</span><select id="k-cat"><option value="Q">施工品質抽查（附錄二）</option><option value="S">施工安全衛生抽查（附錄五）</option></select></label>
+    <label><span id="k-wkl">工項</span><select id="k-wk"></select></label>
+    <label><span id="k-tml">檢查時機</span><select id="k-tm"></select></label>
+    <label><span id="k-lcl">位置／樁號</span><input id="k-lc" placeholder="例：A0K+060 固床工"></label>
+    <label><span id="k-dtl">日期</span><input id="k-dt" type="date"></label>
+    <label><span>天氣</span><select id="k-wx"><option>晴</option><option>陰</option><option>雨</option></select></label>
+    <label id="k-rdw"><span>查驗類別</span><select id="k-rd"><option>初驗</option><option>複驗</option></select></label>
+    <label id="k-hpw"><span>檢驗停留點</span><select id="k-hp"><option value="">否</option><option value="是">是（未查驗合格不得進行下一工序）</option></select></label>
+   </div>
+   <div class="items" id="k-items"></div>
+   <div class="btns" style="margin-top:8px"><button type="button" class="ghost" id="k-add">新增檢查項目</button><button type="button" class="ghost" id="k-allok">其餘全部合格</button></div>
+  </div>
+  <div>
+   <div class="out">
+    <div class="big" id="k-big">—</div>
+    <div class="sub" id="k-sub"></div>
+    <div class="fields" style="margin-top:12px">
+     <label class="w"><span>缺失及改善措施</span><textarea id="k-df" rows="3" placeholder="不合格項目會自動列出，可補充說明"></textarea></label>
+     <label><span>改善期限</span><input id="k-due" type="date"></label>
+     <label><span id="k-rsl">查驗結果</span><select id="k-rs"></select></label>
+     <label id="k-rdtw"><span>複查日期</span><input id="k-rdt" type="date"></label>
+     <label id="k-rjtw"><span>複查人員職稱</span><input id="k-rjt" placeholder="例：監造工程師"></label>
+     <label><span id="k-pl">檢查人員</span><input id="k-by"></label>
+     <label><span id="k-ml">工地主任／主管</span><input id="k-mg"></label>
+     <div class="sig"><div><span id="k-s1l">檢查人員簽名</span><button type="button" class="ghost" data-clr="1">清除</button></div><canvas id="k-s1" aria-label="簽名欄"></canvas></div>
+     <div class="sig"><div><span id="k-s2l">主管簽名</span><button type="button" class="ghost" data-clr="2">清除</button></div><canvas id="k-s2" aria-label="主管簽名欄"></canvas></div>
+     <label class="w"><span>照片（自動縮小後存在本機）</span><input id="k-pf" type="file" accept="image/*" multiple></label>
+    </div>
+    <div class="ph" id="k-ph"></div>
+    <div class="btns" style="margin-top:12px"><button type="button" id="k-save">儲存表單</button><button type="button" class="ghost" id="k-pdf">PDF</button><button type="button" class="ghost" id="k-copy">複製文字</button><button type="button" class="ghost" id="k-new">清空重填</button></div>
+    <p class="note" id="k-msg"></p>
+   </div>
+  </div>
+ </div>
+ <h3 class="k">已存表單</h3>
+ <div class="fields"><label><span>搜尋</span><input id="k-q" type="search" placeholder="工項、樁號、日期"></label><label><span>種類</span><select id="k-fl"><option value="">全部</option><option value="self">自主檢查</option><option value="sup">施工抽查</option></select></label></div>
+ <div id="k-list"></div>
+</section>
+
+<section class="tool" id="t-defect">
+ <h2>缺失改善紀錄</h2>
+ <p class="lead">自主檢查、監造抽查與平面圖巡查的缺失都集中在這裡。可開改善通知單、建立複驗、列印一覽表。</p>
+ <div class="fields"><label><span>狀態</span><select id="f-st"><option value="open">未改善</option><option value="done">已改善</option><option value="">全部</option></select></label><label><span>搜尋</span><input id="f-q" type="search" placeholder="工項、位置、內容"></label></div>
+ <div class="btns" style="margin-top:10px"><button type="button" id="f-pdf">追蹤管制總表 PDF</button><button type="button" class="ghost" id="f-copy">複製一覽表</button></div>
+ <p class="note" id="f-msg"></p>
+ <div id="f-list"></div>
+</section>
+
+<section class="tool" id="t-plan">
+ <h2>平面圖巡查</h2>
+ <p class="lead">上傳平面圖或配置圖，點圖上的位置記錄問題和照片；待改善的點位會出現在缺失改善紀錄。</p>
+ <div class="fields">
+  <label><span>平面圖</span><select id="m-sel"></select></label>
+  <label><span>新增平面圖（圖片）</span><input id="m-up" type="file" accept="image/*"></label>
+ </div>
+ <p class="legend">紅：待改善　綠：已改善　藍：僅記錄。點圖面空白處新增點位，點編號可編輯。</p>
+ <div class="planbox" id="m-box" hidden><img id="m-img" alt="平面圖"><div id="m-pins"></div></div>
+ <div class="out" id="m-form" hidden style="margin-top:12px">
+  <h3 id="m-ft" style="margin-bottom:8px">新點位</h3>
+  <div class="fields">
+   <label class="w"><span>問題描述</span><textarea id="m-tx" rows="3"></textarea></label>
+   <label><span>狀態</span><select id="m-st"><option value="open">待改善</option><option value="done">已改善</option><option value="info">僅記錄</option></select></label>
+   <label><span>改善期限</span><input id="m-due" type="date"></label>
+   <label class="w"><span>照片</span><input id="m-pf" type="file" accept="image/*" multiple></label>
+  </div>
+  <div class="ph" id="m-ph"></div>
+  <div class="btns" style="margin-top:10px"><button type="button" id="m-ok">儲存點位</button><button type="button" class="ghost" id="m-del">刪除點位</button><button type="button" class="ghost" id="m-cancel">取消</button></div>
+ </div>
+ <p class="note" id="m-msg"></p>
+ <div id="m-list"></div>
+ <div class="btns" style="margin-top:12px"><button type="button" class="ghost" id="m-pdf">巡查紀錄 PDF</button><button type="button" class="ghost" id="m-rm">刪除此平面圖</button></div>
+</section>
+
+<style>
+.og{background:var(--card);border-radius:12px;margin-bottom:10px;padding:0 12px}
+.og summary{display:flex;justify-content:space-between;gap:8px;padding:12px 0;cursor:pointer;font-size:16px}
+.og summary span{font-size:14px;color:var(--mut)}.og summary em{font-style:normal}
+.og .na{min-height:34px;font-size:14px;padding:2px 12px;margin-bottom:8px}
+.oi{display:grid;grid-template-columns:96px minmax(0,1fr) auto;gap:10px;align-items:center;padding:10px 0 10px 10px;border-top:1px solid var(--line);border-left:4px solid transparent}
+.oi.good{border-left-color:light-dark(#2d7a2d,#7fd37f)}.oi.bad{border-left-color:light-dark(#c0261c,#ff8a80)}
+.oi b{display:block;font-size:15px;font-weight:600}.oi small{color:var(--mut);font-size:12px}
+.ob{display:flex;gap:4px}.ob button{min-width:44px;min-height:44px;padding:0;font-size:18px;background:transparent;color:var(--ink);border:1px solid var(--line)}
+.ob button[aria-pressed=true]{background:var(--soil);color:#fff;border-color:var(--soil)}
+.oi.bad .ob button[aria-pressed=true]{background:#c0261c;border-color:#c0261c}
+.oim{width:96px;height:72px;padding:0;border:1px solid var(--line);border-radius:8px;overflow:hidden;background:#fff;min-height:0;display:block}.oim img{width:100%;height:100%;object-fit:cover;display:block}
+@media(max-width:600px){.oi{grid-template-columns:96px minmax(0,1fr)}.oi .oim{grid-row:span 2;align-self:start}.oi .ob{justify-content:flex-end}}
+.ozoom{position:fixed;inset:0;z-index:50;background:#000d;display:grid;place-items:center;padding:16px}.ozoom[hidden]{display:none}.ozoom img{max-width:100%;max-height:85vh;border-radius:8px;background:#fff}.ozoom p{color:#fff;margin:8px 0 0;text-align:center}
+.od{grid-column:1/-1;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.od .w{grid-column:1/-1}
+.od label{display:flex;flex-direction:column;font-size:13px;color:var(--mut)}
+.stop{border:2px solid #c0261c;border-radius:12px;padding:12px;margin-top:12px}
+.stop ol{margin:6px 0 0 1.2em;padding:0}
+.sevt{width:100%;border-collapse:collapse;font-size:14px;margin-top:10px}.sevt td{padding:6px;border-top:1px solid var(--line);vertical-align:top}
+.tip{border-top:1px solid var(--line);padding:8px 0}.tip summary{cursor:pointer;font-weight:600}.tip p{margin:6px 0 0;font-size:14px;line-height:1.6}
+</style>
+<section class="tool" id="t-osh">
+ <h2>職安巡檢</h2>
+ <p class="lead">依「第一次工地巡檢」流程（出發前、現場、離場後）與本案設計圖說（圖26–28、31、35–36）整理。每項附圖例（點圖可放大），逐項點 ○ 合格、× 缺失、／ 無此項；缺失要分級，存檔後自動列入缺失改善紀錄。</p>
+ <div class="ozoom" id="o-zoom" hidden><div><img id="o-zi" alt="圖例"><p>點一下關閉</p></div></div>
+ <div class="grid">
+  <div>
+   <div class="fields">
+    <label class="w"><span>工程名稱</span><input id="o-pj"></label>
+    <label><span>巡檢日期</span><input id="o-dt" type="date"></label>
+    <label><span>天氣</span><select id="o-wx"><option>晴</option><option>陰</option><option>雨</option></select></label>
+    <label><span>巡檢人員</span><input id="o-by"></label>
+    <label><span>承攬廠商</span><input id="o-ct"></label>
+    <label class="w"><span>今日作業</span><input id="o-work" placeholder="例：A線護岸開挖、預鑄塊吊放"></label>
+   </div>
+   <div id="o-list" style="margin-top:14px"></div>
+  </div>
+  <div>
+   <div class="out">
+    <div class="big" id="o-big">—</div>
+    <div class="sub" id="o-sub"></div>
+    <div class="stop" id="o-stop" hidden><b class="ng">甲級（立即危險）：依職安法第18條立即停止作業</b><ol><li>要求立即停止作業</li><li>人員撤離至安全處</li><li>設警戒防止人員進入</li><li>通知工地負責人</li><li>拍照記錄並寫明原因</li><li>改善確認後才可復工</li></ol></div>
+    <table class="sevt"><tr><td><b>甲級</b></td><td>立即危險：立即停工，改善確認後才復工</td></tr><tr><td><b>乙級</b></td><td>限期改善：通常三日內完成</td></tr><tr><td><b>丙級</b></td><td>一般缺失：列入紀錄，約七日內改善</td></tr><tr><td colspan="2"><small>拿不準時往高一級判。每個缺失拍三張：全景定位、中景關係、特寫細節。</small></td></tr></table>
+    <label class="w" style="display:block;margin-top:12px"><span>照片（可多張）</span><input id="o-pf" type="file" accept="image/jpeg,image/png" multiple capture="environment"></label>
+    <div class="ph" id="o-ph"></div>
+    <div class="btns" style="margin-top:12px"><button type="button" id="o-save">儲存</button><button type="button" class="ghost" id="o-pdf">巡檢紀錄 PDF</button><button type="button" class="ghost" id="o-copy">複製文字</button><button type="button" class="ghost" id="o-new">新巡檢</button></div>
+    <p class="note" id="o-msg" role="status"></p>
+   </div>
+   <h3 style="margin-top:20px">常見錯誤速查（19 項）</h3>
+   <div id="o-tips"></div>
+   <h3 style="margin-top:20px">巡檢紀錄</h3>
+   <div id="o-hist"></div>
+  </div>
+ </div>
+</section>
+
+<section class="tool" id="t-ai">
+ <h2>職安影像判讀</h2>
+ <p class="lead">拍照或上傳監視器截圖，由 Claude 判讀常見職安問題（墜落、倒崩塌、機具、溪流水位、個人防護），可一鍵轉入缺失改善紀錄。AI 判讀僅供巡查輔助，請以現場職安人員確認為準。</p>
+ <div class="grid">
+  <div class="fields">
+   <label class="w"><span>照片（可多張）</span><input id="a-pf" type="file" accept="image/jpeg,image/png,image/webp" multiple capture="environment"></label>
+   <div class="ph w" id="a-ph"></div>
+   <label><span>位置／樁號</span><input id="a-lc" placeholder="例：0K+050 擋土牆背"></label>
+   <label><span>作業類型</span><select id="a-wk"><option value="">自動判斷</option><option>開挖與擋土</option><option>擋土牆／混凝土</option><option>溪床／河床施工</option><option>施工架與高處作業</option><option>機具作業與吊掛</option><option>施工便道</option><option>臨時防災設施</option></select></label>
+   <label class="w"><span>補充說明（選填）</span><input id="a-nt" placeholder="例：開挖深度約 2 m、上游昨夜有雨"></label>
+   <div class="btns w"><button type="button" id="a-go">開始判讀</button><button type="button" class="ghost" id="a-stop" hidden>停止</button></div>
+  </div>
+  <div class="out">
+   <div class="big" id="a-big">—</div>
+   <div class="sub" id="a-sub">選照片後按「開始判讀」</div>
+   <div id="a-res"></div>
+   <div class="btns" style="margin-top:10px"><button type="button" id="a-def" hidden>轉入缺失改善紀錄</button><button type="button" class="ghost" id="a-copy" hidden>複製判讀結果</button></div>
+   <p class="note" id="a-msg"></p>
+  </div>
+ </div>
+ <h3 class="k">判讀紀錄</h3>
+ <div id="a-list"></div>
+</section>
+
+<section class="tool" id="t-log">
+ <h2>紀錄與備份</h2>
+ <p class="lead">存下的計算與現場筆記。資料只存在這台裝置，換手機前請下載備份檔（含檢查表、每日紀錄、平面圖）。</p>
+ <div class="grid">
+  <div>
+   <div class="fields">
+    <label class="w"><span>案名 / 位置</span><input id="n-t" placeholder="例：竹37-1線 3.2K"></label>
+    <label class="w"><span>筆記</span><textarea id="n-b" rows="4" placeholder="現場狀況、量測值、待辦"></textarea></label>
+   </div>
+   <div class="btns" style="margin-top:10px"><button id="n-add">新增筆記</button><button class="ghost" id="n-bk">備份</button><button class="ghost" id="n-rs">貼上還原</button></div>
+   <div class="btns" style="margin-top:8px"><button class="ghost" id="n-dl">下載備份檔</button><label class="ghost" style="display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border:1.5px solid var(--water);border-radius:8px;color:var(--water);font-weight:700;cursor:pointer">從備份檔還原<input id="n-ul" type="file" accept=".json,application/json" hidden></label></div>
+   <div id="lg-box" hidden style="margin-top:12px"><p class="note" id="lg-who"></p><button type="button" class="ghost" id="lg-out">切換身分／登出</button></div>
+   <textarea id="n-io" rows="5" style="display:none;margin-top:10px" placeholder="還原：把備份文字貼在這裡，再按一次「還原」"></textarea>
+   <p class="note" id="n-msg"></p>
+  </div>
+  <div>
+   <input id="n-q" type="search" placeholder="搜尋紀錄">
+   <div id="n-list"></div>
+  </div>
+ </div>
+</section>
+</main>
+
+<style>
+footer{background:var(--soil);color:#d9cbbb;font-size:13px;padding:18px 0}
+.rec{border-bottom:1px solid var(--line);padding:12px 0}
+.rec h3{font-size:16px}
+.rec time{font-size:13px;color:var(--mut)}
+.rec pre{white-space:pre-wrap;font:14px/1.5 "Noto Sans TC",sans-serif;margin:6px 0;color:var(--ink)}
+.rec .btns button{min-height:36px;padding:4px 12px;font-size:14px}
+</style>
+<footer><div class="wrap">計算結果僅供初步估算，正式設計請依《水土保持技術規範》最新條文核對。資料只存在這台裝置。</div></footer>
+
+<script src="config.js" onerror=""></script>
+<script>
+{
+const $=id=>document.getElementById(id);
+const v=id=>parseFloat($(id).value);
+const f=(x,d=3)=>Number.isFinite(x)?x.toLocaleString('zh-TW',{maximumFractionDigits:d}):'—';
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const R={};
+const store={get(k,d){try{return JSON.parse(localStorage.getItem(k))??d}catch(e){return d}},set(k,x){try{localStorage.setItem(k,JSON.stringify(x))}catch(e){}}};
+
+const calc={
+ rain(){
+  const P=v('r-P'),T=v('r-T'),t=v('r-t');
+  const I6=Number.isFinite(v('r-I'))?v('r-I'):(P/(25.29+0.094*P))**2;
+  const A=(P/(-189.96+0.31*P))**2,B=55,C=(P/(-381.71+1.45*P))**2,G=(P/(42.89+1.33*P))**2,H=(P/(-65.33+1.836*P))**2;
+  const I=I6*(G+H*Math.log10(T))*A/((t+B)**C);
+  $('r-big').innerHTML=f(I,1)+'<small>mm/hr</small>';
+  $('r-sub').textContent=`T = ${T} 年，t = ${f(t,1)} 分`;
+  const s=`P = ${f(P,0)} mm\nI₆₀²⁵ = ${f(I6,2)} mm/hr${Number.isFinite(v('r-I'))?'（測站值）':'（以 P 推估）'}\nA = ${f(A,4)}，B = 55，C = ${f(C,4)}\nG = ${f(G,4)}，H = ${f(H,4)}\nI = I₆₀²⁵·(G+H·logT)·A/(t+B)^C = ${f(I,2)} mm/hr`;
+  $('r-steps').textContent=s;
+  return {title:`降雨強度 T${T} t${f(t,1)}分`,text:s,val:I};
+ },
+ peak(){
+  const C=v('p-C'),I=v('p-I'),A=v('p-A'),Q=C*I*A/360;
+  $('p-big').innerHTML=f(Q,3)+'<small>cms</small>';
+  $('p-sub').innerHTML=A>1000?'<span class="ng">面積超過 1,000 公頃，不適用合理化公式</span>':`約 ${f(Q*3600,0)} m³/hr`;
+  const s=`C = ${f(C,2)}，I = ${f(I,2)} mm/hr，A = ${f(A,3)} ha\nQp = C·I·A/360 = ${f(C,2)}×${f(I,2)}×${f(A,3)}/360 = ${f(Q,3)} cms`;
+  $('p-steps').textContent=s;
+  return {title:`洪峰流量 A=${f(A,2)}ha`,text:s,val:Q};
+ },
+ ditch(){
+  const tr=$('d-sh').value==='t',n=v('d-n'),b=v('d-b'),h=v('d-h'),z=tr?v('d-z'):0,S=v('d-S')/100,Qd=v('d-Q'),fb=v('d-f');
+  const A=(b+z*h)*h,Pw=b+2*h*Math.sqrt(1+z*z),Rh=A/Pw,V=1/n*Rh**(2/3)*Math.sqrt(S),Q=A*V;
+  $('d-big').innerHTML=f(Q,3)+'<small>cms</small>';
+  let chk='';
+  if(Number.isFinite(Qd)&&Qd>0){const r=Q/Qd;chk=r>=1?`<span class="ok">通水能力足夠（${f(r,2)} 倍設計流量）</span>`:`<span class="ng">不足：僅設計流量的 ${f(r*100,0)}%</span>`}
+  $('d-sub').innerHTML=`流速 ${f(V,2)} m/s　${chk}`;
+  const s=`${tr?'梯形':'矩形'}斷面 b = ${f(b,2)} m，h = ${f(h,2)} m${tr?`，1:${f(z,2)}`:''}，n = ${n}，S = ${f(S*100,2)}%\nA = ${f(A,4)} m²，P = ${f(Pw,4)} m，R = A/P = ${f(Rh,4)} m\nV = (1/n)·R^⅔·S^½ = ${f(V,3)} m/s\nQ = A·V = ${f(Q,3)} cms${Number.isFinite(Qd)?`\n設計流量 ${f(Qd,3)} cms → ${Q>=Qd?'OK':'NG'}`:''}\n建議溝深 = 水深 + 出水高 = ${f(h+fb,2)} m`;
+  $('d-steps').textContent=s;
+  return {title:`排水斷面 ${f(b,2)}×${f(h+fb,2)}m`,text:s,val:Q};
+ },
+ pond(){
+  const I=v('v-I'),A=v('v-A'),C1=v('v-C1'),C2=v('v-C2'),C3=v('v-C3'),k=v('v-k'),dp=v('v-dp');
+  const tb=Math.max(1,v('v-tb')||1);
+  const q=c=>c*I*A/360,Q1=q(C1),Q2=q(C2),Q3=q(C3);
+  const V1=tb*(Q2-Q1)/2*3600,V2=tb*(Q3-Q1)/2*3600,Vd=V2*k;
+  const Am=v('v-Am'),Ss=Number.isFinite(Am)?Am*A*v('v-yr')/v('v-g'):NaN;
+  $('v-big').innerHTML=f(Vd,1)+'<small>m³ 永久滯洪設計量</small>';
+  $('v-sub').innerHTML=`臨時滯洪量 ${f(V1,1)} m³　池面積約 ${f(Math.max(Vd,V1)/dp,1)} m²（水深 ${f(dp,2)} m）${Number.isFinite(Ss)?`<br>沉砂量約 ${f(Ss,1)} m³`:''}`;
+  const s=`I = ${f(I,2)} mm/hr（T=50），A = ${f(A,3)} ha\nQ1 = ${f(C1,2)}×I×A/360 = ${f(Q1,4)} cms（開發前）\nQ2 = ${f(C2,2)}×I×A/360 = ${f(Q2,4)} cms（開發中）\nQ3 = ${f(C3,2)}×I×A/360 = ${f(Q3,4)} cms（開發後）\nt'b = ${f(tb,2)} hr${v('v-tb')<1?'（不足 1 小時以 1 小時計）':''}\nVs1 = t'b(Q2−Q1)/2×3600 = ${f(V1,1)} m³（臨時）\nVs2 = t'b(Q3−Q1)/2×3600 = ${f(V2,1)} m³（永久）\n永久設計量 = Vs2 × ${f(k,2)} = ${f(Vd,1)} m³\n所需池面積 ≈ ${f(Math.max(Vd,V1),1)} ÷ ${f(dp,2)} = ${f(Math.max(Vd,V1)/dp,1)} m²${Number.isFinite(Ss)?`\n沉砂量 = ${f(Am,2)}×${f(A,3)}×${f(v('v-yr'),1)}÷${f(v('v-g'),2)} = ${f(Ss,1)} m³`:''}`;
+  $('v-steps').textContent=s;
+  return {title:`滯洪沉砂池 A=${f(A,2)}ha`,text:s,val:Vd};
+ },
+ wall(){
+  const H=v('w-H'),a=v('w-a'),B=v('w-B'),gc=v('w-gc'),gs=v('w-gs'),ph=v('w-ph')*Math.PI/180,qs=v('w-q'),mu=v('w-mu'),kh=v('w-kh'),qa=v('w-qa'),rock=$('w-fd').value==='rock';
+  const W1=a*H*gc,x1=B-a/2,y1=H/2,W2=(B-a)*H/2*gc,x2=2*(B-a)/3,y2=H/3,W=W1+W2,Mr=W1*x1+W2*x2;
+  const Ka=Math.tan(Math.PI/4-ph/2)**2;
+  const th=Math.atan(kh),KAE=Math.cos(ph-th)**2/(Math.cos(th)**2*(1+Math.sqrt(Math.sin(ph)*Math.sin(ph-th)/Math.cos(th)))**2);
+  const cases=[];
+  const mk=(name,Pa,Pq,dP,Fi,Mi,fsS,fsO)=>{
+   const Hs=Pa+Pq+dP+Fi,Mo=Pa*H/3+Pq*H/2+dP*0.6*H+Mi;
+   const FSs=mu*W/Hs,FSo=Mr/Mo,xb=(Mr-Mo)/W,e=B/2-xb,lim=rock?B/4:B/6;
+   const qmax=Math.abs(e)<=B/6?W/B*(1+6*Math.abs(e)/B):(xb>0?2*W/(3*xb):Infinity),qmin=Math.abs(e)<=B/6?W/B*(1-6*Math.abs(e)/B):0;
+   cases.push({name,Hs,Mo,FSs,FSo,e,lim,qmax,qmin,ok:[FSs>=fsS,FSo>=fsO,Math.abs(e)<=lim,qmax<=qa],fsS,fsO});
+  };
+  mk('常時',0.5*gs*H*H*Ka,qs*H*Ka,0,0,0,1.5,2.0);
+  mk('地震時',0.5*gs*H*H*Ka,qs*H*KAE,0.5*gs*H*H*(KAE-Ka),kh*W,kh*(W1*y1+W2*y2),1.2,1.5);
+  const all=cases.every(c=>c.ok.every(Boolean));
+  const ck=b=>b?'<span class="ok">OK</span>':'<span class="ng">NG</span>';
+  $('w-big').innerHTML=all?'<span class="ok">全部通過</span>':'<span class="ng">需調整斷面</span>';
+  $('w-sub').textContent=`牆重 ${f(W,1)} kN/m，Ka = ${f(Ka,3)}，KAE = ${f(KAE,3)}`;
+  $('w-tb').innerHTML=`<tr><th>檢核</th>${cases.map(c=>`<th>${c.name}</th>`).join('')}</tr>
+  <tr><td>滑動 FS</td>${cases.map(c=>`<td>${f(c.FSs,2)} ≥ ${c.fsS} ${ck(c.ok[0])}</td>`).join('')}</tr>
+  <tr><td>傾倒 FS</td>${cases.map(c=>`<td>${f(c.FSo,2)} ≥ ${c.fsO} ${ck(c.ok[1])}</td>`).join('')}</tr>
+  <tr><td>偏心 e</td>${cases.map(c=>`<td>${f(c.e,3)} ≤ ${f(c.lim,3)} ${ck(c.ok[2])}</td>`).join('')}</tr>
+  <tr><td>qmax kPa</td>${cases.map(c=>`<td>${f(c.qmax,1)} ≤ ${f(qa,0)} ${ck(c.ok[3])}</td>`).join('')}</tr>`;
+  /* drawing */
+  const sc=Math.min(200/B,150/H),ox=40,oy=180,X=x=>ox+x*sc,Y=y=>oy-y*sc;
+  const pl=cases[0],pw=(0.5*gs*H*H*Ka+qs*H*Ka)/H*2;
+  $('w-svg').innerHTML=`<rect x="${X(B)}" y="${Y(H)}" width="${300-X(B)}" height="${H*sc}" fill="#8a6a4e" opacity=".35"/>
+   <polygon points="${X(0)},${Y(0)} ${X(B)},${Y(0)} ${X(B)},${Y(H)} ${X(B-a)},${Y(H)}" fill="#b9b2a8" stroke="currentColor"/>
+   <line x1="0" y1="${oy}" x2="300" y2="${oy}" stroke="currentColor"/>
+   <polygon points="${X(B)},${Y(H)} ${X(B)},${Y(0)} ${Math.min(295,X(B)+Math.min(60,pw*2))},${Y(0)}" fill="#0b6fa8" opacity=".35"/>
+   <g font-size="12" fill="currentColor"><text x="${X(B-a/2)-10}" y="${Y(H)-6}">a=${f(a,2)}</text><text x="${X(B/2)-14}" y="${oy+15}">B=${f(B,2)}</text><text x="${X(0)-36}" y="${Y(H/2)}">H=${f(H,2)}</text><text x="${X(B)+6}" y="${Y(H/2)}">土壓力</text></g>`;
+  const s=`重力式擋土牆 H=${f(H,2)} m，頂寬 ${f(a,2)} m，底寬 ${f(B,2)} m\nγc=${gc}，γ=${gs} kN/m³，φ=${v('w-ph')}°，q=${qs} kPa，μ=${mu}，kh=${kh}\nW1=${f(W1,2)}（x=${f(x1,3)}），W2=${f(W2,2)}（x=${f(x2,3)}），ΣW=${f(W,2)} kN/m，Mr=${f(Mr,2)} kN·m/m\nKa=tan²(45−φ/2)=${f(Ka,4)}，KAE=${f(KAE,4)}\n`+cases.map(c=>`【${c.name}】ΣH=${f(c.Hs,2)} kN/m，Mo=${f(c.Mo,2)}\n 滑動 FS=μΣW/ΣH=${f(c.FSs,2)}（≥${c.fsS}）${c.ok[0]?'OK':'NG'}\n 傾倒 FS=Mr/Mo=${f(c.FSo,2)}（≥${c.fsO}）${c.ok[1]?'OK':'NG'}\n 偏心 e=${f(c.e,3)} m（≤${rock?'B/4':'B/6'}=${f(c.lim,3)}）${c.ok[2]?'OK':'NG'}\n 基礎應力 qmax=${f(c.qmax,1)}，qmin=${f(c.qmin,1)} kPa（qa=${qa}）${c.ok[3]?'OK':'NG'}`).join('\n');
+  $('w-steps').textContent=s;
+  return {title:`擋土牆 H=${f(H,1)}m B=${f(B,2)}m ${all?'OK':'NG'}`,text:s,val:all};
+ },
+ usle(){
+  const Rm=v('u-R'),K=v('u-K'),l=v('u-l'),s=v('u-s'),C=v('u-C'),P=v('u-P'),ha=v('u-A');
+  const m=s>=5?0.5:s>=3?0.4:s>=1?0.3:0.2,th=Math.atan(s/100),L=(l/22.13)**m,S=65.41*Math.sin(th)**2+4.56*Math.sin(th)+0.065;
+  const Am=Rm*K*L*S*C*P;
+  $('u-big').innerHTML=f(Am,2)+'<small>t/ha·年</small>';
+  $('u-sub').textContent=Number.isFinite(ha)?`面積 ${f(ha,2)} ha，年流失量約 ${f(Am*ha,1)} 公噸`:'';
+  const t=`Rm = ${f(Rm,0)}，Km = ${K}\n坡長 ${f(l,1)} m，坡度 ${f(s,1)}%（θ = ${f(th*180/Math.PI,2)}°），m = ${m}\nL = (λ/22.13)^m = ${f(L,4)}\nS = 65.41sin²θ+4.56sinθ+0.065 = ${f(S,4)}\nC = ${C}，P = ${P}\nAm = ${f(Am,3)} t/ha·年`;
+  $('u-steps').textContent=t;
+  return {title:`土壤流失 ${f(Am,1)} t/ha·年`,text:t,val:Am};
+ },
+ slope(){
+  let p=v('s-p');const d=v('s-d');
+  if(!Number.isFinite(p))p=Number.isFinite(d)?Math.tan(d*Math.PI/180)*100:v('s-h')/v('s-L')*100;
+  const deg=Math.atan(p/100)*180/Math.PI;
+  const lv=[[5,'一級坡'],[15,'二級坡'],[30,'三級坡'],[40,'四級坡'],[55,'五級坡'],[100,'六級坡'],[Infinity,'七級坡']];
+  const i=lv.findIndex(x=>p<=x[0]);
+  $('s-big').innerHTML=f(p,2)+'<small>%</small>';
+  $('s-sub').textContent=`${i>=0?lv[i][1]:'—'}　角度 ${f(deg,2)}°　1 : ${f(100/p,2)}（垂直:水平 = 1:${f(100/p,2)}）`;
+  const lab=['≤5%','5–15%','15–30%','30–40%','40–55%','55–100%','>100%'];
+  $('s-bars').innerHTML=lv.map((x,k)=>`<div class="bar${k===i?' hit':''}"><span>${x[1]}</span><i style="width:${[8,22,40,52,66,86,100][k]}%" title="${lab[k]}"></i></div>`).join('');
+  const s=`坡度 = ${f(p,2)}%，角度 = ${f(deg,2)}°\n分級：${i>=0?lv[i][1]+'（'+lab[i]+'）':'—'}`;
+  $('s-steps').textContent=s;
+  return {title:`坡度 ${f(p,1)}% ${i>=0?lv[i][1]:''}`,text:s,val:p};
+ }
+};
+const ids={rain:'r-',peak:'p-',ditch:'d-',pond:'v-',wall:'w-',usle:'u-',slope:'s-'};
+
+/* C value chips */
+const cs=[['陡峻山地 0.75–0.90',0.85],['山嶺區 0.70–0.80',0.75],['丘陵/森林 0.50–0.75',0.65],['平坦耕地 0.45–0.60',0.5],['非農業使用 0.75–0.95',0.9],['開發中 1.0',1]];
+$('p-chips').innerHTML=cs.map(c=>`<button type="button" data-c="${c[1]}">${c[0]}</button>`).join('');
+$('p-chips').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;$('p-C').value=b.dataset.c;run('peak')});
+
+/* inputs remembered */
+const saved=store.get('swc-in',{});
+document.querySelectorAll('main input[id],main select[id]').forEach(el=>{
+ if(/^(n-|k-|y-|m-|f-|a-|o-|lg-|w2-)/.test(el.id)||el.type==='file')return;
+ if(saved[el.id]!=null)el.value=saved[el.id];
+ el.addEventListener('input',()=>{
+  if(el.id==='s-p'||el.id==='s-d'){/* direct entries override each other */ if(el.id==='s-p'&&el.value)$('s-d').value='';if(el.id==='s-d'&&el.value)$('s-p').value=''}
+  if(el.id==='s-h'||el.id==='s-L'){$('s-p').value='';$('s-d').value=''}
+  saved[el.id]=el.value;store.set('swc-in',saved);
+  const k=Object.keys(ids).find(k=>el.id.startsWith(ids[k]));if(k)run(k);
+ });
+});
+function run(k){try{R[k]=calc[k]()}catch(e){}}
+Object.keys(calc).forEach(run);
+
+/* transfers */
+$('r-to').addEventListener('click',()=>{$('p-I').value=R.rain.val.toFixed(2);saved['p-I']=$('p-I').value;store.set('swc-in',saved);run('peak');location.hash='peak'});
+$('p-to').addEventListener('click',()=>{$('d-Q').value=R.peak.val.toFixed(3);saved['d-Q']=$('d-Q').value;store.set('swc-in',saved);run('ditch');location.hash='ditch'});
+
+$('v-from').addEventListener('click',()=>{const T=$('r-T');T.value='50';saved['r-T']='50';run('rain');$('v-I').value=R.rain.val.toFixed(2);saved['v-I']=$('v-I').value;if(R.usle){$('v-Am').value=R.usle.val.toFixed(2);saved['v-Am']=$('v-Am').value}store.set('swc-in',saved);run('pond')});
+
+/* records */
+let recs=store.get('swc-rec',[]);
+const msg=t=>{$('n-msg').textContent=t};
+const stamp=()=>{const d=new Date(),p=x=>String(x).padStart(2,'0');return `${d.getFullYear()}/${p(d.getMonth()+1)}/${p(d.getDate())} ${p(d.getHours())}:${p(d.getMinutes())}`};
+function list(){
+ const q=$('n-q').value.trim();
+ const r=recs.filter(x=>!q||(x.title+x.text).includes(q));
+ $('n-list').innerHTML=r.length?r.map(x=>`<div class="rec"><h3>${esc(x.title)}</h3><time>${esc(x.at)}</time><pre>${esc(x.text)}</pre><div class="btns"><button class="ghost" data-cp="${x.id}">複製</button><button class="ghost" data-del="${x.id}">刪除</button></div></div>`).join(''):'<p class="note">還沒有紀錄。在任一工具按「存入紀錄」，或在左邊寫筆記。</p>';
+}
+function add(title,text){recs.unshift({id:Date.now()+''+Math.random().toString(36).slice(2,6),title,text,at:stamp()});store.set('swc-rec',recs);list()}
+async function copy(t,el){try{await navigator.clipboard.writeText(t);const o=el.textContent;el.textContent='已複製';setTimeout(()=>el.textContent=o,1200)}catch(e){el.textContent='無法複製'}}
+document.addEventListener('click',e=>{
+ const b=e.target.closest('button');if(!b)return;
+ if(b.dataset.save){const r=R[b.dataset.save];add(r.title,r.text);const o=b.textContent;b.textContent='已存入';setTimeout(()=>b.textContent=o,1200)}
+ if(b.dataset.copy){const r=R[b.dataset.copy];copy(r.title+'\n'+r.text,b)}
+ if(b.dataset.cp){const x=recs.find(r=>r.id===b.dataset.cp);copy(x.title+'\n'+x.text,b)}
+ if(b.dataset.del){if(b.dataset.sure){recs=recs.filter(r=>r.id!==b.dataset.del);store.set('swc-rec',recs);list()}else{b.dataset.sure=1;b.textContent='再按一次刪除'}}
+});
+$('n-add').addEventListener('click',()=>{const t=$('n-t').value.trim(),x=$('n-b').value.trim();if(!t&&!x)return msg('請輸入案名或筆記內容');add(t||'筆記',x);$('n-t').value='';$('n-b').value='';msg('已新增')});
+$('n-q').addEventListener('input',list);
+$('n-bk').addEventListener('click',e=>{const io=$('n-io');io.style.display='block';io.value=bundle();copy(io.value,e.target);msg('備份文字已放在下方並複製。含照片時文字很長，建議改用「下載備份檔」。')});
+$('n-rs').addEventListener('click',()=>{const io=$('n-io');if(io.style.display!=='block'||!io.value.trim()||io.value.trim()===bundle()){io.style.display='block';io.value='';io.focus();return msg('把備份文字貼進下方框內，再按一次「還原」。')}
+ try{const d=JSON.parse(io.value);if(typeof d!=='object'||!d)throw 0;merge(d);msg('已還原並合併資料。');io.value='';io.style.display='none'}catch(e){msg('備份文字格式不正確。')}});
+list();
+
+/* ===== inspection forms ===== */
+const TPL={
+ '土方開挖':[['開挖位置及範圍','依設計圖說'],['開挖坡度','依設計圖說'],['開挖深度／高程','依設計圖說'],['臨時排水及沉砂','已設置且功能正常'],['剩餘土石方處理','運至核定地點']],
+ '土方回填':[['回填材料','無有機物、廢棄物及過大石塊'],['分層厚度','依契約規定'],['夯實度','依契約規定'],['回填高程','依設計圖說']],
+ '模板':[['位置及尺寸','依設計圖說'],['垂直度與平整度','符合容許誤差'],['支撐','穩固無鬆動'],['接縫','密合不漏漿'],['模內清潔','無雜物、積水'],['脫模劑','塗佈均勻']],
+ '鋼筋':[['材料證明','出廠證明及進場檢驗合格'],['號數、支數、間距','依設計圖說'],['搭接長度及位置','依設計圖說'],['保護層厚度','依設計圖說'],['綁紮','牢固無鬆脫，墊塊已設置'],['表面狀況','無油污、鬆鏽']],
+ '混凝土澆置':[['設計強度 fc′','依設計圖說'],['出廠單核對','車號、出廠時間、配比相符'],['坍度','依契約規定範圍'],['氯離子含量','依契約規定'],['試體取樣','依契約規定組數'],['搗實','均勻無蜂窩、冷縫'],['養護','依契約規定方式及天數']],
+ '擋土牆':[['基礎高程及底寬','依設計圖說'],['牆高及頂寬','依設計圖說'],['排水孔','直徑 5 cm 以上，每 2 m² 至少一孔，並有防阻塞設施'],['伸縮縫','依設計圖說間距'],['背填透水材料','依設計圖說'],['外觀','無蜂窩、裂縫']],
+ '排水溝':[['斷面尺寸','依設計圖說'],['溝底高程及縱坡','依設計圖說，無逆坡'],['銜接','與上下游順接無落差'],['出口消能','已設置'],['溝內清潔','無堵塞']],
+ '滯洪沉砂池':[['池體尺寸及容量','依核定計畫'],['出水口孔徑及高程','依設計圖說'],['溢洪口','依設計圖說'],['出水口攔污設施','已設置'],['安全防護','圍籬及警告標誌已設置'],['淤積','已定期清除']],
+ '植生工程':[['坡面整理','平順、無浮石'],['植生材料','種類及數量依設計'],['噴植／鋪植厚度','依設計圖說'],['覆蓋率','依契約規定'],['養護','依契約規定']],
+ '蛇籠／箱籠':[['網材規格','依設計圖說'],['填石粒徑','依設計圖說'],['填石密實度','空隙均勻'],['排列與堆疊','整齊、錯縫'],['綁紮','依規定']],
+ '臨時防災設施':[['臨時排水','暢通'],['臨時沉砂池','功能正常、已清淤'],['裸露面覆蓋','已覆蓋'],['施工便道排水','已處理'],['土石堆置','有覆蓋且不影響排水']]
+};
+/* 監造計畫書（崎林橋上游野溪治理三期工程）附錄二、表6 專案抽查紀錄表：[抽查工程項目, 抽查標準, 實際抽查情形提示] */
+const TPLQ={
+ 'H=4.1m護岸工程':[['施工位置放樣','位置：依設計圖說','位置'],['基礎開挖','高程、深度、長度、寬度依設計圖說','高程／深度／長度／寬度'],['銲接鋼線網尺寸','線徑雙向ψ9mm*9mm，網目大小200mm*200mm（圖24）','線徑 mm／網目 mm'],['銲接鋼線網保護層','7.5cm±0.6cm，間隔器約2㎡一個','實際 cm／間隔器約每 ㎡一個'],['銲接鋼線網搭接','長度≧30cm，搭接是否穩固','長度 cm／是否穩固'],['銲接鋼線網潔淨','無嚴重銹蝕、油污、水泥渣及泥砂粘附或有損其強度之損壞','是否潔淨'],['模板清潔','模板是否清潔','是否清潔'],['模板型式是否符合','軀體模／裸露面造型模','軀體模／裸露面造型模'],['牆身模板組立之斜率','前設計值1：0.3／0（垂直），後設計值1：0（圖24：B線H=4.1m護岸前牆1:0.3）','前實際值1：／後實際值1：'],['模板支撐','外模支撐是否穩固','是否穩固'],['施工縫','剪力榫形式：凸式或凹式','凸式／凹式'],['水平升層模板之處理','預留下一升層模板空間，以求表面之平整，以及升層結合面清潔','是否預留、結合面是否清潔'],['洩水孔排設位置','計畫溪床線往上約20~30cm設置第一層（監造計畫誤植為m，依圖30更正），每往上90cm設置一層，水平間距180cm，呈梅花狀排列，約1.62㎡一孔；3吋PVC厚管（管厚≧5.0mm）平均L=0.6m含排水袋','往上 cm／第 層／水平間距 cm／是否梅花排列'],['伸縮縫設置','約20m設置一道，木心板或保麗龍板，厚1cm（鋼筋不可截斷）','約 m一道／材料／厚 cm'],['構造物回填','回填材料：採現地材料回填，垃圾及廢棄物需清除','是否現地材料、廢棄物是否清除']],
+ '預鑄塊護岸工程':[['施工位置放樣','位置：依設計圖說','位置'],['基礎開挖','高程、深度、長度、寬度依設計圖說','高程／深度／長度／寬度'],['銲接鋼線網尺寸','線徑雙向ψ12mm*12mm，網目大小200mm*200mm（圖15）','線徑 mm／網目 mm'],['銲接鋼線網保護層','7.5cm±0.6cm，間隔器約2㎡一個','實際 cm／間隔器約每 ㎡一個'],['銲接鋼線網搭接','長度≧30cm（監造計畫），搭接是否穩固；圖15說明為「大於20公分」，以較嚴者30cm抽查','長度 cm／是否穩固'],['銲接鋼線網潔淨','無嚴重銹蝕、油污、水泥渣及泥砂粘附或有損其強度之損壞','是否潔淨'],['模板清潔','模板是否清潔','是否清潔'],['模板型式是否符合','軀體模／裸露面造型模','軀體模／裸露面造型模'],['牆身模板組立之斜率','前設計值1：0（垂直），後設計值1：0（垂直）','前實際值1：／後實際值1：'],['模板支撐','外模支撐是否穩固','是否穩固'],['施工縫','剪力榫形式：凸式或凹式','凸式／凹式'],['水平升層模板之處理','預留下一升層模板空間，以求表面之平整，以及升層結合面清潔','是否預留、結合面是否清潔'],['不鏽鋼塑膠包覆踏步梯位置','於固床工處施作，埋入至少70mm，垂直間距約30cm','是否於固床工處／埋入 mm／垂直間距 cm'],['洩水孔排設位置','計畫溪床線往上約40cm設置一層（監造計畫誤植為m，依圖15更正），水平間距180cm；3吋PVC厚管（管厚≧5.0mm）平均L=0.9m含排水袋','往上 cm／水平間距 cm'],['生態孔位置','貼齊計畫溪床線約每10m一孔，30cm HDPE管L=90cm（圖15）','是否貼齊／ m一孔'],['伸縮縫設置','每不大於20m設置一道PS板，厚2cm',' m一道／厚 cm'],['預鑄塊於曲線段施作後外觀','是否平順','是否平順'],['構造物回填','回填材料：採現地材料回填，垃圾及廢棄物需清除','是否現地材料、廢棄物是否清除']],
+ '固床工工程':[['土方開挖','長度、寬度、深度依設計圖說','長／寬／深 m'],['昇層尺寸','高度、寬度依設計圖說（A線圖18：寬600cm；B線圖24：頂寬100cm、底寬145cm、高150cm）','高／寬 m'],['模板清潔','模板是否清潔','是否清潔'],['牆身模板組立之斜率','前牆斜率1：0.3，背牆斜率1：0','前牆實際值1：／背牆實際值1：'],['鋼筋號數及排置','A線固床工∮13mm@20cm（圖18）；B線固床工D13@30cm，每座L=2.5m、2.4m各9支（圖24）','∮ mm@ cm'],['鋼筋保護層','7.5cm±0.6cm，鋼筋間隔器約2㎡一個','實際 cm／間隔器約每 ㎡一個'],['綁紮固定','綁紮是否穩固','是否穩固'],['鋼筋潔淨','無嚴重銹蝕、油污、水泥渣及泥砂粘附或有損其強度之損壞','是否潔淨'],['構造物回填','回填材料：採現地材料回填，垃圾及廢棄物需清除','是否現地材料、廢棄物是否清除']],
+ '端尾處理工程':[['土方開挖','長度、寬度、深度依設計圖說','長／寬／深 m'],['昇層尺寸','高度、寬度依設計圖說','高／寬 m'],['模板清潔','模板是否清潔','是否清潔'],['模板型式是否符合','軀體模／裸露面造型模','軀體模／裸露面造型模'],['牆身模板組立之斜率','依圖19、20收尾工：牆身垂直，厚100cm、高465cm、寬1356cm（監造計畫寫溢洪口前牆1：0.55、基礎前後牆1：0，與圖說不同，請向監造確認）','實際值1：'],['鋼筋號數及排置','依圖20：∮13mm鋼筋20cm*20cm（監造計畫寫@30cm，與圖說不同）','∮ mm@ cm'],['鋼筋保護層','7.5cm±0.6cm，鋼筋間隔器約2㎡一個','實際 cm／間隔器約每 ㎡一個'],['綁紮固定','綁紮是否穩固','是否穩固'],['鋼筋潔淨','無嚴重銹蝕、油污、水泥渣及泥砂粘附或有損其強度之損壞','是否潔淨']],
+ '施工放樣工程':[['現場放樣控制樁','是否有被移動或毀損','是否移動或毀損'],['導線點之樁位','導線點間障礙物應清除','是否清除'],['位置尺寸及高程','依設計圖說所標示尺度為準','長×寬／高程'],['施工環境整理','環境整潔度','是否整潔'],['圖說線型','現場和設計圖說是否相符','是否相符']],
+ '開挖工程':[['地表清除與掘除','雜草、樹木先行清理乾淨','是否清理乾淨'],['開挖順序','自上而下依序開挖','是否自上而下'],['開挖寬度','設計寬度依設計圖說（公尺）','設計＝ m／實際＝ m'],['開挖長度','設計長度依設計圖說（公尺）','設計＝ m／實際＝ m'],['開挖深度','設計深度依設計圖說（公尺）','設計＝ m／實際＝ m']],
+ '模板工程':[['模板型式是否符合','軀體模／造型模','軀體模／造型模'],['組模完成之斜率','依設計圖說所標示尺度為準（前牆、背牆斜率）','前牆實際值1：／背牆實際值1：'],['組模完成之寬度','依設計圖說（公尺）','設計＝ m／實際＝ m'],['組模完成之長度','依設計圖說（公尺）','設計＝ m／實際＝ m'],['組模完成之高度','依設計圖說（公尺）','設計＝ m／實際＝ m'],['支撐穩固狀態','支撐是否穩固，底部確實固定，支撐間距≦90cm','是否穩固／支撐間距 cm'],['繫材材料與方式','螺栓／鐵絲；繫結是否牢固','螺栓／鐵絲；是否牢固'],['脫模劑檢驗','是否適量塗抹','是否適量'],['預埋構件','洩水管水平間距約每1.8公尺一處；生態孔水平間距約每10公尺一處','洩水管／生態孔 每 m一處']],
+ '鋼筋工程':[['鋼筋號數及排置','∮13@20cm','∮ @ cm'],['搭接位置及長度','搭接位置是否交錯排列；長度∮13mm≧52cm','是否交錯／長度 cm'],['保護層厚度','7.5cm±6mm，約2㎡設置鋼筋間格器或同混凝土設計強度之水泥墊塊','實際 cm／每 ㎡一處／墊塊或間格器'],['鋼筋潔淨、無銹','無銹蝕、浮銹、油污、水泥渣及泥砂粘附或有損其強度之損壞','是否潔淨'],['綁紮固定','20公分以下可跳點以單股或雙股鐵絲捆紮或焊接組紮','單股／雙股／焊接；是否跳點；是否牢固']],
+ '銲接鋼線網工程':[['鋼筋號數及排置','依設計：ψ7mm網目100mm；ψ9、12、13mm網目200mm','線徑 mm／網目 mm'],['搭接長度','不得少於網目寬度加5cm，且光面網≧15cm，竹節網≧20cm','光面網／竹節網；搭接 cm'],['保護層厚度','7.5cm±6mm，約2㎡設置鋼筋間格器或同混凝土設計強度之水泥墊塊','實際 cm／每 ㎡一處'],['鋼筋潔淨、無銹','無銹蝕、浮銹、油污、水泥渣及泥砂粘附或有損其強度之損壞','是否潔淨'],['銲接固定','20公分以下可跳點銲接組紮','是否跳點／是否牢固']],
+ '混凝土工程':[['澆置之高度落差','不得高於1.5公尺','落差 m'],['澆置方法澆置順序','由下往上澆置','是否由下往上'],['震動棒之使用','5-10秒/處，每隔50cm/處','每 秒/處，每隔 cm/處'],['施工縫清潔及處理','後續混凝土澆置前應確實清潔，表面須打毛、塗刷水泥漿或設置剪力（止滑）榫','是否確實清潔處理'],['荷重狀態','澆置後翌日禁止人員、車輛等重物進入','有無重物進入'],['澆置前模板內之清潔','模板內無木片、木屑、殘留鐵釘、垃圾雜物','是否清潔'],['澆置準備','澆置前模板是否溼潤','是否溼潤'],['澆置後現場處理','機具設備撤離，場地清潔','是否撤離、清潔'],['拆模後修補作業','蜂窩側漏修補飾平、冷縫飾平、表面龜裂飾平','蜂窩／冷縫／龜裂是否修補'],['混凝土運輸','拌合至澆置完成之時間不超過90分鐘','實際 分鐘'],['澆置後混凝土表面溼潤狀態','是否保持混凝土溼潤','是否保持溼潤'],['下一升層模板繫結用之預埋鐵件','預埋鐵件','是否預埋'],['施工縫打毛及剪力榫','後續混凝土澆置前應於表面打毛處理及清潔並設置剪力榫','是否打毛、清潔、設置剪力榫']],
+ '回填土方工程':[['構造物回填前地表清除與掘除','雜草、樹木、垃圾先行清理乾淨','是否清理乾淨'],['整平','邊坡應平整壓實','是否平整壓實'],['現地（路基）材料','採現地材料回填，不得有不適用材料','是否現地材料'],['填土高度','符合圖說','是否符合']],
+ '預鑄塊單元工程':[['模板型式','鋼模、內層前端表面為布紋造型','是否鋼模／布紋造型'],['鋼模尺寸（第I型預鑄塊）','拆模後尺寸依設計圖說','尺寸'],['鋼模尺寸（第II型預鑄塊）','拆模後尺寸依設計圖說','尺寸'],['點焊鋼絲網','線徑雙向ψ7mm*7mm，網目100mm*100mm；①30*45cm ②20*15cm','線徑 mm／網目 mm／尺寸'],['隅角','約0.5~1cm',' cm']],
+ '預鑄塊堆疊工程':[['吊掛前置作業','機具檢查合格證、操作人員合格證、吊掛作業人員合格證','三證有無'],['預鑄塊吊放','吊放時依據職業安全相關吊升作業辦理','是否依規定'],['預鑄塊堆疊型式','底層為I型，2層以上為II型','是否符合'],['預鑄塊堆疊方式','交錯堆疊，正面平順為原則','是否交錯堆疊'],['預鑄塊堆疊曲線','是否平整、曲線段是否平順','是否平整平順'],['預鑄塊回填','後方生孔隙部分以砂漿填滿','是否填滿'],['預鑄塊間孔隙','以砂漿填滿','是否填滿']]
+};
+/* 附錄五／六 施工安全衛生抽查紀錄表：[抽查工程項目, 抽查標準, 提示] */
+const TPLS={
+ '施工放樣工程':[['作業計畫','事前確認測量範圍及路徑動線','是否確認'],['作業計畫','廠商應依交通維持計畫辦理及檢附廠商交維自主檢查表','是否依計畫辦理及檢附'],['臨路施工交通維持','必要時設置交通導引人員','是否設置'],['臨路施工交通維持','作業人員應戴有反光帶之安全帽及穿著顏色鮮明有反光帶之施工背心','是否穿戴'],['個人安全防護具','測量人員穿戴安全帽、安全鞋、反光背心等防護具，鄰水作業區穿著救生衣，並以兩人一組作業','是否穿戴相應安全護具']],
+ '開挖工程':[['開挖機具檢驗','運輸設備、開挖機具各式機具正常，廠商應辦理自動檢查','是否辦理自主檢查'],['開挖機具檢驗','各式機具倒車或旋轉警示燈及蜂鳴器正常運作','是否裝配且運作正常'],['作業計畫','訂定詳細施工計畫及災害防止計畫','是否訂定'],['作業計畫','垂直開挖深度達1.5公尺以上者，應指定露天開挖作業主管','是否有作業主管'],['作業計畫','垂直開挖深度達1.5公尺以上者，未設擋土支撐處，需做邊坡穩定分析，經技師簽認','是否經技師簽認'],['臨路施工交通維持','廠商應依交通維持計畫辦理及檢附廠商交維自主檢查表','是否依計畫辦理及檢附'],['臨路施工交通維持','必要時設置交通導引人員','是否設置'],['臨路施工交通維持','作業人員應戴有反光帶之安全帽及穿著顏色鮮明有反光帶之施工背心','是否穿戴'],['開挖作業','設置作業警戒區域，嚴禁操作人員以外之勞工進入營建用機械之操作半徑範圍內','是否進行人員管制'],['開挖作業','作業行進後退聽從指揮，注意動線有無人員','是否聽從指揮'],['開挖作業','指派專人指揮、檢點及督導開挖作業','是否指派專員'],['開挖作業','高差大於1.5公尺應設置安全上下設備','是否設置上下設備'],['開挖作業','高差大於2公尺開口邊緣處應依相關規定設置欄杆或安全警示','是否設置護欄及警示'],['開挖作業','作業人員應戴有反光帶之安全帽及穿著顏色鮮明有反光帶之施工背心','是否穿戴'],['開挖作業','開挖邊緣處不得有危及安全之物品堆置，有墜落之虞物品應加以穩固','邊緣是否堆置物品'],['臨時擋土設施（圖27）','H型鋼樁L=8m間距≦1m，於開挖前打設，至少打入≧L/2才可鋪設擋土鋼板；鋼板銜接重疊≧20cm；距結構物≧80cm；擋土支撐計畫經專任工程人員簽認','是否依圖施作'],['臨邊護欄（圖28）','本工區護欄高度至少1m，含上欄杆、中欄杆、腳趾板（高≧10cm、厚≧1cm）；護欄前方2m內不得堆放物料','高度 cm／構材是否齊全'],['臨水作業（圖26）','穿著救生衣；攔截索貼近汛期水位上方30cm、兩端固定，並掛救生圈；第二道攔截索設於下游20m','是否設置']],
+ '模板工程':[['作業計畫','依規定指派模板支撐作業主管指揮監督','是否指派'],['作業計畫','模板支撐依規定委由專業人員妥為設計','是否委由專業人員設計'],['工具檢驗','電動手工具進場前確實實施漏電檢測','是否檢測'],['模板吊掛作業','遵守吊掛安全管制作業','是否遵守'],['模板支撐作業','模板支撐支柱應視土質狀況，襯以墊板、座板或敷設水泥等，以防止支柱之沈陷','是否設置'],['模板支撐作業','混凝土澆築作業前模板支撐作業主管檢查模板支撐各部份之連接及水平繫條設置情形','是否檢查'],['模板支撐作業','廠商對於模板支撐作業辦理自主檢查並留存記錄','是否留存紀錄'],['施工架作業','施工架配組與設計圖說相符，配組時指派施工架作業主管現場監督，並完成自主檢查','是否相符、有主管監督'],['施工架作業','施工架底座基礎穩固','是否穩固'],['施工架作業','施工架依規定固定於結構物或另外加側向支撐','是否固定'],['施工架作業','超過5公尺以上施工架已委由專業人員設計、繪製、簽認詳細施工圖說，並經專任工程人員檢核、簽認','是否簽認'],['個人安全防護具','作業人員穿戴安全帽、安全鞋、反光背心等防護具，鄰水作業區穿著救生衣','是否穿戴'],['個人安全防護具','高空處作業使用施工架、工作梯等應配戴全身背負式安全帶作業','是否配戴']],
+ '鋼筋工程':[['鋼筋加工作業','電氣設備應有漏電斷路器及接地','是否設置'],['鋼筋加工作業','電焊機應有自動電擊防止裝置','是否設置'],['鋼筋加工作業','應使用插頭，不得使用裸線','是否使用插頭'],['鋼筋加工作業','電源線架高，避免潮濕；通路上電線防護','是否架高、防護'],['鋼筋組立作業','服裝避免寬鬆，衣袖扣好紮妥','是否符合'],['鋼筋組立作業','設置警示圈圍設施防止人員進入作業範圍','是否設置'],['鋼筋組立作業','檢查起重機、操作手及吊掛人員合格證照（書）','證照是否齊全'],['鋼筋組立作業','遵守吊掛安全管制作業；設置指揮人員，統一指揮信號','是否遵守、有指揮'],['鋼筋組立作業','確實按施工圖施作，組立用支撐筋綁紮牢固；鋼筋不得任意暫置於完成組立鋼筋之上','是否符合'],['鋼筋組立作業','吊運長度超過5公尺之鋼筋時，應在適當距離之二端以吊鍊鉤住或拉索捆紮拉緊，保持平穩以防擺動','是否符合'],['個人安全防護具','配戴安全帽、安全面罩、防護眼鏡及防護手套等防護具，鄰水作業需穿著救生衣','是否配戴']],
+ '混凝土工程':[['作業計畫','事先確認進出及作業動線；事先擬定澆置計畫','是否確認及擬定'],['作業計畫','廠商應依交通維持計畫辦理及檢附廠商交維自主檢查表','是否依計畫辦理及檢附'],['交通計畫','出入口派訓練合格之交通引導人員指揮交通','是否設置'],['交通計畫','依指定路徑及作業場所地質地形狀況規定車輛行駛速限（如小於20km/hr），並依速限行駛','是否依速限'],['交通計畫','預拌車應具警鳴器等裝置；預拌車、泵浦車停駐應確實設置輪擋','是否具備'],['混凝土澆置作業','應有指揮人員，注意動線無人員','是否有指揮'],['混凝土澆置作業','混凝土輸送管應確實連結鎖固；泵送過程防止軟管脫落、甩動','是否鎖固'],['混凝土澆置作業','混凝土泵攪拌器護蓋網不得開啟','是否關閉'],['混凝土澆置作業','作業區域隔離及警示；注意管路（線）、障礙物','是否隔離警示'],['個人安全防護具','作業人員穿戴安全帽、安全鞋、反光背心等防護具，鄰水作業區穿著救生衣','是否穿戴']],
+ '回填土方工程':[['開挖機具檢驗','運輸設備、開挖機具各式機具正常，廠商應辦理自動檢查','是否辦理自主檢查'],['開挖機具檢驗','各式機具倒車或旋轉警示燈及蜂鳴器正常運作','是否運作正常'],['臨路施工交通維持','廠商應依交通維持計畫辦理及檢附廠商交維自主檢查表','是否依計畫辦理及檢附'],['填土作業','機具依指定路徑緩慢行駛；出入口派員指揮交通','是否符合'],['填土作業','土方裝車應妥善敷蓋','是否敷蓋'],['填土作業','機具應具良好視線，後退應具警鳴器等裝置；行進後退聽從指揮、注意動線有無人員','是否符合'],['個人安全防護具','人員穿戴安全帽、安全鞋、反光背心等防護具，鄰水作業區穿著救生衣','是否穿戴']]
+};
+const PROJ={pj:'崎林橋上游野溪治理三期工程',org:'農業部農村發展及水土保持署臺北分署',sv:'永達技術顧問有限公司',site:'新竹縣寶山鄉'};
+const supTpl=c=>c==='S'?TPLS:TPLQ;
+const toItems=arr=>arr.map(([n,s,h])=>({n,s,h:h||'',d:'',m:'',r:''}));
+
+let chk=store.get('swc-chk',[]),cur=null;
+const today=()=>{const d=new Date(),p=x=>String(x).padStart(2,'0');return `${d.getFullYear()}-${p(d.getMonth()+1)}-${p(d.getDate())}`};
+const KF=['cat','rd','no','pj','ct','sv','wk','tm','lc','dt','wx','hp','df','due','rs','rdt','rjt','by','mg'];
+const kmsg=t=>{$('k-msg').textContent=t};
+const TM={self:['施工前','施工中','完成後'],Q:['檢查停留點','施工中(隨機)抽查','施工完成檢查'],S:['安全衛生查驗點','施工中(隨機)抽查']};
+const RS={self:['合格','不合格，須改善後複查','有條件通過'],sup:['','已完成改善（檢附改善前中後照片）','未完成改善，填具「缺失改善追蹤表」進行追蹤改善']};
+const tplOf=r=>r.kind==='sup'?supTpl(r.cat):TPL;
+function blank(kind,keep,cat){
+ const k=keep||store.get('swc-chk-last',{}),c=cat||'Q',T=kind==='sup'?supTpl(c):TPL,wk=kind==='sup'?Object.keys(T)[0]:'擋土牆';
+ return {id:'',kind,cat:c,pj:k.pj||PROJ.pj,ct:k.ct||'',sv:k.sv||PROJ.sv,wk,tm:kind==='sup'?TM[c][1]:'施工中',lc:'',dt:today(),wx:'晴',hp:'',df:'',due:'',rs:kind==='sup'?'':'合格',rdt:'',rjt:'',by:'',mg:'',rd:'',sg1:'',sg2:'',items:kind==='sup'?toItems(T[wk]):TPL[wk].map(([n,s])=>({n,s,d:'',m:'',r:''})),photos:[],fixed:''};
+}
+function opts(id,list,val){const el=$(id);el.innerHTML=list.map(o=>`<option value="${esc(o)}">${esc(o||'（尚未複查）')}</option>`).join('');if(val&&!list.includes(val))el.insertAdjacentHTML('beforeend',`<option value="${esc(val)}">${esc(val)}</option>`);el.value=val??''}
+function setKind(kind){
+ cur.kind=kind;const sup=kind==='sup',T=tplOf(cur);
+ if(sup&&!cur.cat)cur.cat='Q';
+ opts('k-wk',Object.keys(T),cur.wk);opts('k-tm',sup?TM[cur.cat]:TM.self,cur.tm);opts('k-rs',sup?RS.sup:RS.self,cur.rs);
+ ['k-catw','k-rdtw','k-rjtw'].forEach(i=>$(i).style.display=sup?'':'none');
+ $('k-wkl').textContent=sup?'抽查工程項目（表單）':'工項';$('k-tml').textContent=sup?'抽查時機':'檢查時機';$('k-lcl').textContent=sup?'抽查位置':'位置／樁號';$('k-dtl').textContent=sup?'抽查日期':'日期';
+ $('k-self').setAttribute('aria-pressed',kind==='self');$('k-sup').setAttribute('aria-pressed',kind==='sup');
+ $('k-hpw').style.display='none';$('k-rdw').style.display='none';
+ $('k-rsl').textContent=sup?'缺失複查結果':'檢查結果';
+ $('k-pl').textContent=sup?'監造現場人員':'檢查人員';
+ $('k-ml').textContent=sup?'複查人員':'工地主任／主管';
+ $('k-s1l').textContent=sup?'監造現場人員簽名':'檢查人員簽名';$('k-s2l').textContent=sup?'複查人員簽名':'工地主任簽名';
+ $('k-h2').textContent=sup?(cur.cat==='S'?'監造紀錄表（施工安全衛生抽查）':'監造紀錄表（施工品質抽查）'):'自主檢查表';
+ $('k-ld').textContent=sup?'依本案監造計畫書附錄二、五格式：逐項對照抽查標準填寫實際抽查情形（含檢查數據），判定合格、不合格或無此項；不合格會列入缺失改善紀錄，並可產生不符合事項追蹤改善表。':'承攬廠商施工自主檢查：選工項帶出檢查項目，逐項填實際檢查情形與結果，不合格會自動列入缺失改善紀錄。';
+ $('k-items').classList.remove('two');
+}
+function fill(){
+ setKind(cur.kind);
+ KF.forEach(k=>{$('k-'+k).value=cur[k]??''});items();photos();sum();if(sg1){sg1.draw();sg2.draw()}
+}
+function items(){
+ $('k-items').innerHTML=cur.items.map((x,i)=>`<div class="it ${x.r==='合格'?'pass':x.r==='不合格'?'fail':''}" data-i="${i}">
+  <div><b>${esc(x.n)}</b><small>${esc(x.s)}</small></div>
+  <input class="m" data-f="m" value="${esc((x.d?'設計 '+x.d+'／':'')+x.m)}" placeholder="${esc(cur.kind==='sup'?(x.h||'實際抽查情形（含檢查數據）'):'實際檢查情形')}" aria-label="${esc(x.n)} 實際情形">
+  <select data-f="r" aria-label="${esc(x.n)} 結果"><option value="">結果</option>${[['合格','○ 合格'],['不合格','× 不合格'],['無此項','／ 無此項']].map(([o,l])=>`<option value="${o}"${x.r===o?' selected':''}>${l}</option>`).join('')}</select></div>`).join('');
+}
+function photos(){$('k-ph').innerHTML=cur.photos.map((p,i)=>`<figure><img src="${p}" alt="照片 ${i+1}"><button type="button" data-rp="${i}" aria-label="移除照片">✕</button></figure>`).join('')}
+function sum(){
+ const n=cur.items.length,ok=cur.items.filter(x=>x.r==='合格').length,ng=cur.items.filter(x=>x.r==='不合格'),na=cur.items.filter(x=>x.r==='無此項').length,todo=n-ok-ng.length-na;
+ $('k-big').innerHTML=ng.length?`<span class="ng">${ng.length} 項不合格</span>`:todo?`<span>${todo} 項未填</span>`:'<span class="ok">全部合格</span>';
+ $('k-sub').textContent=`合格 ${ok}　不合格 ${ng.length}　無此項 ${na}　共 ${n} 項`;
+}
+$('k-items').addEventListener('input',e=>{const el=e.target,row=el.closest('.it');if(!row)return;const x=cur.items[row.dataset.i];x[el.dataset.f]=el.value;
+ if(el.dataset.f==='r'){row.className='it '+(x.r==='合格'?'pass':x.r==='不合格'?'fail':'');
+  if(x.r==='不合格'&&!cur.df.includes(x.n)){cur.df=(cur.df?cur.df+'\n':'')+`${x.n}：${x.m||'不符'+x.s}，`;$('k-df').value=cur.df}
+  if(x.r==='不合格'&&cur.kind!=='sup'){cur.rs='不合格，須改善後複查';$('k-rs').value=cur.rs}
+  sum()}});
+KF.forEach(k=>$('k-'+k).addEventListener('input',()=>{cur[k]=$('k-'+k).value;
+ if(k==='wk'){cur.items=cur.kind==='sup'?toItems(tplOf(cur)[cur.wk]):TPL[cur.wk].map(([n,s])=>({n,s,d:'',m:'',r:''}));items();sum()}
+ if(k==='cat'){const T=tplOf(cur);cur.wk=Object.keys(T)[0];cur.tm=TM[cur.cat][1];cur.items=toItems(T[cur.wk]);setKind('sup');$('k-wk').value=cur.wk;$('k-tm').value=cur.tm;items();sum()}}));
+
+$('k-add').addEventListener('click',()=>{const n=$('k-add');if(n.dataset.open)return;n.dataset.open=1;
+ const d=document.createElement('div');d.className='fields';d.style.marginTop='8px';d.innerHTML='<label><span>項目</span><input id="k-nn"></label><label><span>標準</span><input id="k-ns" value="依設計圖說"></label><div class="btns w"><button type="button" id="k-nok">加入</button></div>';
+ n.parentNode.after(d);$('k-nn').focus();
+ $('k-nok').addEventListener('click',()=>{const t=$('k-nn').value.trim();if(t){cur.items.push({n:t,s:$('k-ns').value.trim(),d:'',m:'',r:''});items();sum()}d.remove();delete n.dataset.open});
+});
+$('k-allok').addEventListener('click',()=>{cur.items.forEach(x=>{if(!x.r)x.r='合格'});items();sum()});
+$('k-pf').addEventListener('change',async e=>{
+ for(const file of e.target.files){try{
+  const url=URL.createObjectURL(file),img=new Image();img.src=url;await img.decode();
+  const s=Math.min(1,800/Math.max(img.width,img.height)),c=document.createElement('canvas');c.width=img.width*s;c.height=img.height*s;c.getContext('2d').drawImage(img,0,0,c.width,c.height);
+  cur.photos.push(c.toDataURL('image/jpeg',0.6));URL.revokeObjectURL(url)}catch(err){kmsg('有照片無法讀取')}}
+ e.target.value='';photos();
+});
+$('k-ph').addEventListener('click',e=>{const b=e.target.closest('[data-rp]');if(b){cur.photos.splice(+b.dataset.rp,1);photos()}});
+function text(r){
+ const sup=r.kind==='sup',mk=x=>x==='合格'?'○':x==='不合格'?'×':x==='無此項'?'／':'未填';
+ if(sup){const S=r.cat==='S';return `【${r.wk}${S?'施工安全衛生抽查紀錄表':'抽查紀錄表'}】${r.no?'　編號：'+r.no:''}\n工程名稱：${r.pj}\n施工廠商：${r.ct}\n抽查位置：${r.lc}　抽查日期：${r.dt}\n抽查時機：${r.tm}\n`+r.items.map((x,i)=>`${i+1}. ${x.n}\n　抽查標準：${x.s}\n　實際抽查情形：${(x.d?'設計 '+x.d+'／':'')+(x.m||'—')}\n　抽查結果：${x.r||'未填'}`).join('\n')+`\n缺失複查結果：${r.rs||'—'}${r.rdt?'\n複查日期：'+r.rdt:''}${r.rjt||r.mg?'\n複查人員：'+(r.rjt||'')+' '+(r.mg||''):''}\n監造現場人員：${r.by}${r.df?'\n缺失說明：'+r.df:''}${r.due?'\n限定完成改善日期：'+r.due:''}`}
+ const T='施工自主檢查表';
+ return `【${r.wk}${T}】${r.no?'　編號：'+r.no:''}\n工程名稱：${r.pj}\n承攬廠商：${r.ct}　監造單位：${r.sv}\n分項工程：${r.wk}　檢查時機：${r.tm}　檢查位置：${r.lc}\n日期：${r.dt}　天氣：${r.wx}${r.kind==='sup'&&r.hp?'　檢驗停留點':''}\n`+
+ '檢查項目｜檢查標準｜實際檢查情形｜檢查結果\n'+r.items.map((x,i)=>`${i+1}. ${x.n}｜${x.s}｜${r.kind==='sup'?'設計 '+(x.d||'—')+'／實測 '+(x.m||'—'):(x.m||'—')}｜${mk(x.r)}`).join('\n')+'\n註：合格「○」、不合格「×」、無需檢查「／」'+
+ `\n缺失及改善：${r.df||'無'}${r.due?`（期限 ${r.due}）`:''}\n${r.kind==='sup'?'查驗結果':'檢查結果'}：${r.rs}\n${r.kind==='sup'?'查驗人員':'檢查人員'}：${r.by}　${r.kind==='sup'?'監造主管':'工地主任'}：${r.mg}${r.photos.length?`\n照片 ${r.photos.length} 張`:''}${r.fixed?`\n已改善：${r.fixed}`:''}`;
+}
+function persist(){try{localStorage.setItem('swc-chk',JSON.stringify(chk));return true}catch(e){return false}}
+$('k-save').addEventListener('click',()=>{
+ KF.forEach(k=>cur[k]=$('k-'+k).value);
+ if(!cur.lc&&!cur.pj)return kmsg('請至少填工程名稱或位置');
+ const isNew=!cur.id;if(isNew)cur.id=Date.now()+''+Math.random().toString(36).slice(2,6);
+ cur.at=stamp();
+ const rec=JSON.parse(JSON.stringify(cur)),i=chk.findIndex(r=>r.id===rec.id);
+ i>=0?chk[i]=rec:chk.unshift(rec);
+ if(!persist()){chk=store.get('swc-chk',[]);if(isNew)cur.id='';return kmsg('儲存空間不足：請刪除部分照片或舊表單後再試')}
+ store.set('swc-chk-last',{pj:cur.pj,ct:cur.ct,sv:cur.sv});
+ kmsg(isNew?'已儲存':'已更新');klist();hcount();
+});
+$('k-copy').addEventListener('click',e=>{KF.forEach(k=>cur[k]=$('k-'+k).value);copy(text(cur),e.target)});
+$('k-new').addEventListener('click',()=>{cur=blank(cur.kind);fill();kmsg('')});
+function klist(){
+ const q=$('k-q').value.trim(),fl=$('k-fl').value;
+ const L=chk.filter(r=>(!fl||r.kind===fl)&&(!q||(r.wk+r.lc+r.dt+r.pj).includes(q)));
+ $('k-list').innerHTML=L.length?L.map(r=>{const ng=r.items.filter(x=>x.r==='不合格').length;return `<div class="rec"><h3>${esc(r.wk)}　${esc(r.lc)}</h3><time><span class="tag">${r.kind==='sup'?(r.cat==='S'?'安衛抽查':'品質抽查'):'自主檢查'}</span><span class="tag ${ng&&!r.fixed?'ng':'ok'}">${ng?(r.fixed?'已改善':ng+' 項不合格'):'合格'}</span>${esc(r.dt)}</time><div class="btns" style="margin-top:6px"><button class="ghost" data-kop="${r.id}">開啟編輯</button>${r.kind==='self'?`<button class="ghost" data-ksup="${r.id}">轉施工抽查</button>`:''}<button class="ghost" data-kcp="${r.id}">複製</button><button class="ghost" data-kdel="${r.id}">刪除</button></div></div>`}).join(''):'<p class="note">還沒有表單。</p>';
+}
+const fresh=r=>Object.assign(blank(r.kind,r,r.cat),{pj:r.pj,ct:r.ct,sv:r.sv,wk:r.wk,lc:r.lc,tm:r.tm,items:r.items.map(x=>({n:x.n,s:x.s,d:x.d||'',m:'',r:''}))});
+const goK=k=>{const h=k==='sup'?'inspect':'check';if(location.hash.slice(1)!==h)location.hash=h;else fill();setTimeout(()=>window.scrollTo(0,0),0)};
+document.addEventListener('click',e=>{
+ const b=e.target.closest('button');if(!b)return;const d=b.dataset,find=id=>chk.find(r=>r.id===id);
+ if(d.kop){cur=JSON.parse(JSON.stringify(find(d.kop)));fill();goK(cur.kind);kmsg('已開啟，修改後按「儲存表單」')}
+ if(d.ksup){const r=find(d.ksup);cur=blank('sup',r,'Q');cur.lc=r.lc;const key=Object.keys(TPLQ).find(k=>k.startsWith(r.wk)||r.wk.startsWith(k.replace('工程','')));if(key){cur.wk=key;cur.items=toItems(TPLQ[key])}fill();goK('sup');kmsg(key?'已帶入監造計畫書的「'+key+'抽查紀錄表」，請逐項抽查後填寫':'請選擇抽查工程項目表單後逐項抽查')}
+ if(d.kre){const r=find(d.kre);cur=fresh(r);cur.items=r.items.filter(x=>x.r==='不合格').map(x=>({n:x.n,s:x.s,h:x.h||'',d:'',m:'',r:''}));cur.rd='複驗';cur.df='複查 '+r.dt+(r.no?'（'+r.no+'）':'')+' 缺失';fill();goK(cur.kind);kmsg('已建立複驗表，複驗合格後請回缺失改善紀錄標記已改善')}
+ if(d.kncr){const r=find(d.kncr),S=r.cat==='S',ng=r.items.filter(x=>x.r==='不合格');copy(`【不符合事項追蹤改善表】\n工程名稱：${r.pj}\n工程主辦機關：${PROJ.org}\n檢查表編號：${r.no||'—'}\n監造單位：${r.sv||PROJ.sv}\n抽查日期：${r.dt}\n執行改善單位：${r.ct||'—'}\n限定完成改善日期：${r.due||'—'}\n缺失具體情形（監造單位填寫）：\n${ng.map(x=>'・'+r.wk+' '+r.lc+' '+x.n+'：'+(x.m||'不符')+'（標準：'+x.s+'）').join('\n')}\n要求改善單位採取改善及預防措施（監造單位填寫）：\n${r.df||''}\n缺失發生原因及採取預防措施（施工廠商填寫）：\n採取改善措施（施工廠商填寫）：　改善完成日期：\n施工廠商代表簽名　${S?'安衛人員':'品管人員'}：　工地負責人：\n缺失改善成果確認（監造單位填寫）\n改善複檢日期：${r.fixed||''}\n改善結果確認：${r.fixed?'■改善完成':'□改善完成　□未完成改善（再填寫本表）　□其他'}\n複檢人員簽名：　監造主管簽名：\n備註：本表需併同1.改善後抽查紀錄表 2.改善前、中、後照片 3.原抽查紀錄表存檔`,b)}
+ if(d.kfix){const r=find(d.kfix);r.fixed=today();persist();klist();flist()}
+ if(d.kcp)copy(text(find(d.kcp)),b);
+ if(d.kdel){if(d.sure){chk=chk.filter(r=>r.id!==d.kdel);persist();klist();hcount()}else{d.sure=1;b.textContent='再按一次刪除'}}
+});
+$('k-q').addEventListener('input',klist);$('k-fl').addEventListener('input',klist);
+cur=blank('self');fill();klist();
+
+/* ===== files: PDF / Excel / downloads ===== */
+const libs={};
+function lib(src){return libs[src]||(libs[src]=new Promise((ok,no)=>{const s=document.createElement('script');s.src=src;s.onload=ok;s.onerror=()=>{delete libs[src];no(new Error('load'))};document.head.append(s)}))}
+let dl=null;try{window.claude&&window.claude.use&&window.claude.use('downloads').then(x=>{dl=x}).catch(()=>{})}catch(e){}
+async function saveFile(name,data,say){
+ if(!dl){try{const u=URL.createObjectURL(data instanceof Blob?data:new Blob([data])),a=document.createElement('a');a.href=u;a.download=name;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),30000);say('已下載 '+name)}catch(e){say('下載失敗，請改用「複製文字」')}return}
+ try{await dl.save({filename:name,data});say('已產生 '+name)}
+ catch(e){const c=e&&e.code;say(c==='declined'?'已取消下載':c==='rate_limited'?'下載視窗已開啟，請稍候再試':c==='host_unavailable'?'這個 App 無法存檔，請改用瀏覽器開啟':'下載失敗，請稍後再試')}
+}
+async function makePDF(html,name,btn,say){
+ const o=btn.textContent;btn.disabled=true;btn.textContent='產生中…';
+ try{
+  await Promise.all([lib('https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js'),lib('https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js')]);
+  const box=document.createElement('div');box.className='pdfbox';box.innerHTML=html;document.body.append(box);
+  if(window.swcHydrate)await window.swcHydrate(box);
+  await Promise.all([...box.querySelectorAll('img')].map(i=>i.decode().catch(()=>{})));
+  if(document.fonts)await document.fonts.ready;
+  const cv=await html2canvas(box,{scale:2,backgroundColor:'#ffffff'});box.remove();
+  const doc=new window.jspdf.jsPDF({unit:'mm',format:'a4'}),m=8,w=210-2*m,k=cv.width/w,ph=Math.floor((297-2*m)*k);
+  for(let y=0,i=0;y<cv.height;y+=ph,i++){const h=Math.min(ph,cv.height-y),c=document.createElement('canvas');c.width=cv.width;c.height=h;const g=c.getContext('2d');g.fillStyle='#fff';g.fillRect(0,0,c.width,h);g.drawImage(cv,0,y,cv.width,h,0,0,cv.width,h);if(i)doc.addPage();doc.addImage(c.toDataURL('image/jpeg',0.88),'JPEG',m,m,w,h/k)}
+  await saveFile(name,doc.output('blob'),say);
+ }catch(e){say('PDF 產生失敗，請檢查網路後再試')}
+ btn.disabled=false;btn.textContent=o;
+}
+const fname=s=>String(s).replace(/[\\/:*?"<>|#&']/g,'').replace(/\s+/g,' ').trim().slice(0,80)||'檔案';
+async function shrink(file,max){const url=URL.createObjectURL(file),img=new Image();img.src=url;await img.decode();const s=Math.min(1,max/Math.max(img.width,img.height)),c=document.createElement('canvas');c.width=Math.round(img.width*s);c.height=Math.round(img.height*s);c.getContext('2d').drawImage(img,0,0,c.width,c.height);URL.revokeObjectURL(url);return c.toDataURL('image/jpeg',max>1000?0.7:0.6)}
+const saveKey=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v));return true}catch(e){return false}};
+const thumbs=(arr,attr)=>arr.map((p,i)=>`<figure><img src="${p}" alt="照片 ${i+1}"><button type="button" ${attr}="${i}" aria-label="移除照片">✕</button></figure>`).join('');
+
+/* ===== signatures ===== */
+function pad(cv,get,set){
+ const ctx=()=>cv.getContext('2d');let on=false;
+ const fit=()=>{const r=cv.getBoundingClientRect();if(!r.width)return;cv.width=r.width*2;cv.height=r.height*2;draw()};
+ const draw=()=>{const g=ctx();g.clearRect(0,0,cv.width,cv.height);const s=get();if(s){const i=new Image();i.onload=()=>g.drawImage(i,0,0,cv.width,cv.height);(window.swcImg?window.swcImg(s):Promise.resolve(s)).then(u=>{if(u)i.src=u})}};
+ const pt=e=>{const r=cv.getBoundingClientRect();return[(e.clientX-r.left)*2,(e.clientY-r.top)*2]};
+ cv.addEventListener('pointerdown',e=>{on=true;cv.setPointerCapture(e.pointerId);const g=ctx(),[x,y]=pt(e);g.lineWidth=5;g.lineCap='round';g.lineJoin='round';g.strokeStyle='#111';g.beginPath();g.moveTo(x,y)});
+ cv.addEventListener('pointermove',e=>{if(!on)return;const g=ctx(),[x,y]=pt(e);g.lineTo(x,y);g.stroke()});
+ const end=()=>{if(!on)return;on=false;set(cv.toDataURL('image/png'))};
+ cv.addEventListener('pointerup',end);cv.addEventListener('pointercancel',end);
+ new ResizeObserver(fit).observe(cv);
+ return {draw,clear(){set('');draw()}};
+}
+var sg1=pad($('k-s1'),()=>cur.sg1||'',v=>cur.sg1=v),sg2=pad($('k-s2'),()=>cur.sg2||'',v=>cur.sg2=v);
+document.querySelectorAll('[data-clr]').forEach(b=>b.addEventListener('click',()=>(b.dataset.clr==='1'?sg1:sg2).clear()));
+
+/* ===== check PDF ===== */
+const mk=x=>x==='合格'?'○':x==='不合格'?'×':x==='無此項'?'／':'';
+function supHTML(r){
+ const S=r.cat==='S',ck=(o,v)=>(o===v?'■':'□')+o;
+ return `<h1>${esc(r.wk)}${S?'施工安全衛生抽查紀錄表':'施工抽查紀錄表'}</h1><p style="text-align:right;margin:0">編號：${esc(r.no||'')}</p>
+ <table><tr><th style="width:16%">工程名稱</th><td colspan="3">${esc(r.pj)}</td></tr>
+ <tr><th>施工廠商</th><td colspan="3">${esc(r.ct)}</td></tr>
+ <tr><th>抽查位置</th><td>${esc(r.lc)}</td><th style="width:14%">抽查日期</th><td style="width:22%">${esc(r.dt)}</td></tr>
+ <tr><th>抽查時機</th><td colspan="3">${TM[S?'S':'Q'].map(o=>ck(o,r.tm)).join('　　')}</td></tr></table>
+ <table><tr><th style="width:18%">抽查工程項目</th><th>${S?'抽查標準（定量定性）':'依設計圖說、規範之抽查標準（定量定性）'}</th><th style="width:28%">實際抽查情形<br>（${S?'敘述抽查值':'含檢查數據'}）</th><th style="width:12%">抽查結果</th></tr>
+ ${r.items.map(x=>`<tr><td>${esc(x.n)}</td><td>${esc(x.s)}</td><td>${esc((x.d?'設計 '+x.d+'／':'')+(x.m||''))}</td><td style="font-size:12px;line-height:1.6">${['合格','不合格','無此項'].map(o=>ck(o,x.r)).join('<br>')}</td></tr>`).join('')}</table>
+ ${r.df||r.due?`<table><tr><th style="width:18%">缺失說明</th><td>${esc(r.df||'').replace(/\n/g,'<br>')}${r.due?'<br>限定完成改善日期：'+esc(r.due):''}</td></tr></table>`:''}
+ <table class="sg"><tr><td colspan="2">缺失複查結果：<br>${ck('已完成改善（檢附改善前中後照片）',r.rs)}<br>${ck('未完成改善，填具「缺失改善追蹤表」進行追蹤改善',r.rs)}<br>複查日期：${esc(r.rdt||'　　年　　月　　日')}<br>複查人員職稱：${esc(r.rjt||'')}　　簽名：${r.sg2?`<img src="${r.sg2}">`:''}${esc(r.mg||'')}</td></tr>
+ <tr><td colspan="2">監造現場人員簽名：${r.sg1?`<img src="${r.sg1}">`:''}${esc(r.by||'')}</td></tr></table>
+ ${S?'<small>註：1.監造單位進行安全衛生查驗點或施工中(隨機)抽查時，僅需列出該次抽查之工程項目，尚未使用之工程項目不須臚列。2.本表之抽查工程項目可視實際需要作增修。</small>':''}
+ ${r.photos.length?`<div class="pg">${r.photos.map((p,i)=>`<div><img src="${p}"><small>照片 ${i+1}　${esc(r.lc)}</small></div>`).join('')}</div>`:''}`;
+}
+function kHTML(r){
+ if(r.kind==='sup')return supHTML(r);
+ const sup=false,T='施工自主檢查表';
+ return `<h1>${esc(r.wk)}${T}</h1><p class="s">${sup?esc(r.rd||'初驗')+(r.hp?'　檢驗停留點':''):''}${r.no?'　編號：'+esc(r.no):''}</p>
+ <table><tr><th style="width:16%">工程名稱</th><td colspan="3">${esc(r.pj)}</td></tr>
+ <tr><th>承攬廠商</th><td>${esc(r.ct)}</td><th style="width:16%">監造單位</th><td>${esc(r.sv)}</td></tr>
+ <tr><th>檢查位置</th><td>${esc(r.lc)}</td><th>檢查時機</th><td>${esc(r.tm)}</td></tr>
+ <tr><th>檢查日期</th><td>${esc(r.dt)}</td><th>天氣</th><td>${esc(r.wx)}</td></tr></table>
+ <table><tr><th class="c" style="width:6%">項次</th><th>檢查項目</th><th>檢查標準</th>${sup?'<th>設計值</th><th>實測值</th>':'<th>實際檢查情形</th>'}<th class="c" style="width:10%">檢查結果</th></tr>
+ ${r.items.map((x,i)=>`<tr><td class="c">${i+1}</td><td>${esc(x.n)}</td><td>${esc(x.s)}</td>${sup?`<td>${esc(x.d||'')}</td><td>${esc(x.m)}</td>`:`<td>${esc(x.m)}</td>`}<td class="c" style="font-size:16px">${mk(x.r)}</td></tr>`).join('')}</table>
+ <small>註：檢查結果合格者「○」、不合格者「×」、無需檢查之項目「／」。</small>
+ <table><tr><th style="width:16%">缺失及改善</th><td>${esc(r.df||'無').replace(/\n/g,'<br>')}${r.due?'<br>改善期限：'+esc(r.due):''}</td></tr>
+ <tr><th>${sup?'查驗結果':'檢查結果'}</th><td>${esc(r.rs)}</td></tr></table>
+ <table class="sg"><tr><th style="width:16%">${sup?'查驗人員':'檢查人員'}</th><td>${r.sg1?`<img src="${r.sg1}">`:''}<br>${esc(r.by)}</td><th style="width:16%">${sup?'監造主管':'工地主任'}</th><td>${r.sg2?`<img src="${r.sg2}">`:''}<br>${esc(r.mg)}</td></tr></table>
+ ${r.photos.length?`<div class="pg">${r.photos.map((p,i)=>`<div><img src="${p}"><small>照片 ${i+1}　${esc(r.lc)}</small></div>`).join('')}</div>`:''}`;
+}
+$('k-pdf').addEventListener('click',e=>{KF.forEach(k=>cur[k]=$('k-'+k).value);makePDF(kHTML(cur),fname(`${cur.dt} ${cur.wk}${cur.kind==='sup'?(cur.cat==='S'?'安衛抽查紀錄':'抽查紀錄'):'自主檢查'} ${cur.lc}`)+'.pdf',e.target,kmsg)});
+
+/* ===== daily log ===== */
+let daily=store.get('swc-daily',[]),dy=null;
+const YF=['pj','dt','by','wa','wb','wk','mt','sf','ab'];
+const ymsg=t=>{$('y-msg').textContent=t};
+function yblank(){const l=daily[0]||{};return {id:'',pj:l.pj||store.get('swc-chk-last',{}).pj||'',dt:today(),by:l.by||'',wa:'晴',wb:'晴',man:(l.man||[{t:'技術工',n:''},{t:'普通工',n:''}]).map(x=>({t:x.t,n:''})),eq:(l.eq||[{t:'挖土機',n:''}]).map(x=>({t:x.t,n:''})),wk:'',mt:'',sf:'',ab:'',photos:[]}}
+function yrows(k){$('y-'+k).innerHTML=dy[k].map((x,i)=>`<div class="row" data-i="${i}"><input data-f="t" value="${esc(x.t)}" aria-label="名稱" placeholder="${k==='man'?'工種':'機具'}"><input data-f="n" type="number" inputmode="numeric" value="${esc(x.n)}" aria-label="數量" placeholder="${k==='man'?'人':'台'}"><button type="button" data-f="x" aria-label="移除">✕</button></div>`).join('')}
+function yfill(){YF.forEach(k=>$('y-'+k).value=dy[k]??'');yrows('man');yrows('eq');$('y-ph').innerHTML=thumbs(dy.photos,'data-yrp');ysum()}
+function ysum(){const n=dy.man.reduce((a,x)=>a+(+x.n||0),0),q=dy.eq.reduce((a,x)=>a+(+x.n||0),0);$('y-big').innerHTML=`${n}<small>人</small>`;$('y-sub').textContent=`${dy.dt}　機具 ${q} 台　${dy.wa}／${dy.wb}`}
+['man','eq'].forEach(k=>{
+ $('y-'+k).addEventListener('input',e=>{const r=e.target.closest('.row');if(!r)return;dy[k][r.dataset.i][e.target.dataset.f]=e.target.value;ysum()});
+ $('y-'+k).addEventListener('click',e=>{if(e.target.dataset.f!=='x')return;dy[k].splice(+e.target.closest('.row').dataset.i,1);yrows(k);ysum()});
+ $('y-'+k+'-add').addEventListener('click',()=>{dy[k].push({t:'',n:''});yrows(k);$('y-'+k).lastElementChild.querySelector('input').focus()});
+});
+YF.forEach(k=>$('y-'+k).addEventListener('input',()=>{dy[k]=$('y-'+k).value;ysum()}));
+$('y-pf').addEventListener('change',async e=>{for(const f of e.target.files){try{dy.photos.push(await shrink(f,800))}catch(err){ymsg('有照片無法讀取')}}e.target.value='';$('y-ph').innerHTML=thumbs(dy.photos,'data-yrp')});
+$('y-ph').addEventListener('click',e=>{const b=e.target.closest('[data-yrp]');if(b){dy.photos.splice(+b.dataset.yrp,1);$('y-ph').innerHTML=thumbs(dy.photos,'data-yrp')}});
+const ytext=r=>`【工程每日紀錄】${r.dt}\n工程名稱：${r.pj}\n天氣：上午 ${r.wa}／下午 ${r.wb}\n出工：${r.man.filter(x=>x.t||x.n).map(x=>`${x.t} ${x.n||0} 人`).join('、')||'—'}（合計 ${r.man.reduce((a,x)=>a+(+x.n||0),0)} 人）\n機具：${r.eq.filter(x=>x.t||x.n).map(x=>`${x.t} ${x.n||0} 台`).join('、')||'—'}\n今日施作：${r.wk||'—'}\n材料進場：${r.mt||'—'}\n職安與臨時防災：${r.sf||'—'}\n異常待處理：${r.ab||'無'}\n填表人：${r.by}`;
+function ylist(){$('y-list').innerHTML=daily.length?daily.map(r=>`<div class="rec"><h3>${esc(r.dt)}　${r.man.reduce((a,x)=>a+(+x.n||0),0)} 人</h3><time>${esc(r.wa)}／${esc(r.wb)}${r.ab?'　<span class="ng">有異常</span>':''}</time><pre>${esc((r.wk||'').slice(0,80))}</pre><div class="btns"><button class="ghost" data-yop="${r.id}">開啟</button><button class="ghost" data-ycp="${r.id}">複製</button><button class="ghost" data-ydel="${r.id}">刪除</button></div></div>`).join(''):'<p class="note">還沒有紀錄。</p>'}
+$('y-save').addEventListener('click',()=>{YF.forEach(k=>dy[k]=$('y-'+k).value);const isNew=!dy.id;if(isNew)dy.id=Date.now()+'';const rec=JSON.parse(JSON.stringify(dy)),i=daily.findIndex(r=>r.id===rec.id);i>=0?daily[i]=rec:daily.unshift(rec);daily.sort((a,b)=>b.dt.localeCompare(a.dt));
+ if(!saveKey('swc-daily',daily)){daily=store.get('swc-daily',[]);if(isNew)dy.id='';return ymsg('儲存空間不足：請刪除部分照片或舊紀錄')}ymsg(isNew?'已儲存':'已更新');ylist()});
+$('y-new').addEventListener('click',()=>{dy=yblank();yfill();ymsg('')});
+$('y-copy').addEventListener('click',e=>{YF.forEach(k=>dy[k]=$('y-'+k).value);copy(ytext(dy),e.target)});
+const yHTML=r=>`<h1>工程每日紀錄</h1><table><tr><th style="width:16%">工程名稱</th><td colspan="3">${esc(r.pj)}</td></tr><tr><th>日期</th><td>${esc(r.dt)}</td><th style="width:16%">天氣</th><td>上午 ${esc(r.wa)}／下午 ${esc(r.wb)}</td></tr></table>
+ <table><tr><th>工種</th><th class="c" style="width:16%">人數</th><th>機具</th><th class="c" style="width:16%">數量</th></tr>${Array.from({length:Math.max(r.man.length,r.eq.length)},(_,i)=>`<tr><td>${esc(r.man[i]?.t||'')}</td><td class="c">${esc(r.man[i]?.n||'')}</td><td>${esc(r.eq[i]?.t||'')}</td><td class="c">${esc(r.eq[i]?.n||'')}</td></tr>`).join('')}<tr><th>合計</th><td class="c">${r.man.reduce((a,x)=>a+(+x.n||0),0)}</td><th>合計</th><td class="c">${r.eq.reduce((a,x)=>a+(+x.n||0),0)}</td></tr></table>
+ <table>${[['今日施作',r.wk],['材料進場',r.mt],['職安與臨時防災',r.sf],['異常待處理',r.ab]].map(([a,b])=>`<tr><th style="width:16%">${a}</th><td style="height:60px">${esc(b||'').replace(/\n/g,'<br>')}</td></tr>`).join('')}<tr><th>填表人</th><td>${esc(r.by)}</td></tr></table>
+ ${r.photos.length?`<div class="pg">${r.photos.map((p,i)=>`<div><img src="${p}"><small>照片 ${i+1}</small></div>`).join('')}</div>`:''}`;
+$('y-pdf').addEventListener('click',e=>{YF.forEach(k=>dy[k]=$('y-'+k).value);makePDF(yHTML(dy),fname(`${dy.dt} 工程每日紀錄`)+'.pdf',e.target,ymsg)});
+$('y-xls').addEventListener('click',async e=>{
+ if(!daily.length)return ymsg('還沒有紀錄可匯出');const b=e.target,o=b.textContent;b.disabled=true;b.textContent='產生中…';
+ try{await lib('https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js');
+  const rows=[...daily].sort((a,b)=>a.dt.localeCompare(b.dt)).map(r=>({'日期':r.dt,'工程名稱':r.pj,'上午天氣':r.wa,'下午天氣':r.wb,'出工合計':r.man.reduce((a,x)=>a+(+x.n||0),0),'出工明細':r.man.filter(x=>x.t||x.n).map(x=>`${x.t} ${x.n||0}`).join('、'),'機具明細':r.eq.filter(x=>x.t||x.n).map(x=>`${x.t} ${x.n||0}`).join('、'),'今日施作':r.wk,'材料進場':r.mt,'職安與臨時防災':r.sf,'異常待處理':r.ab,'填表人':r.by}));
+  const ws=XLSX.utils.json_to_sheet(rows);ws['!cols']=[12,24,8,8,8,24,24,40,24,24,24,10].map(w=>({wch:w}));const wb=XLSX.utils.book_new();XLSX.utils.book_append_sheet(wb,ws,'每日紀錄');
+  await saveFile(fname(`工程每日紀錄 ${today()}`)+'.xlsx',new Blob([XLSX.write(wb,{bookType:'xlsx',type:'array'})]),ymsg)}catch(err){ymsg('Excel 產生失敗，請檢查網路後再試')}
+ b.disabled=false;b.textContent=o});
+document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const d=b.dataset,f=id=>daily.find(r=>r.id===id);
+ if(d.yop){dy=JSON.parse(JSON.stringify(f(d.yop)));yfill();ymsg('已開啟，修改後按「儲存」');$('t-daily').scrollIntoView({block:'start'})}
+ if(d.ycp)copy(ytext(f(d.ycp)),b);
+ if(d.ydel){if(d.sure){daily=daily.filter(r=>r.id!==d.ydel);saveKey('swc-daily',daily);ylist()}else{d.sure=1;b.textContent='再按一次刪除'}}});
+dy=yblank();yfill();ylist();
+
+/* ===== plan patrol ===== */
+let plans=store.get('swc-plan',[]),pl=null,pin=null;
+const mmsg=t=>{$('m-msg').textContent=t};
+const psave=()=>{if(!saveKey('swc-plan',plans)){mmsg('儲存空間不足：請刪除部分照片或舊平面圖');return false}return true};
+function popts(){$('m-sel').innerHTML=plans.length?plans.map(p=>`<option value="${p.id}">${esc(p.name)}</option>`).join(''):'<option value="">尚未上傳平面圖</option>';if(pl)$('m-sel').value=pl.id}
+function pdraw(){
+ $('m-box').hidden=!pl;if(!pl){$('m-list').innerHTML='';return}
+ if($('m-img').getAttribute('src')!==pl.img)$('m-img').src=pl.img;
+ $('m-pins').innerHTML=pl.pins.map((p,i)=>`<button type="button" class="pin ${p.st==='done'?'done':p.st==='info'?'info':''}${pin&&pin.id===p.id?' sel':''}" style="left:${p.x}%;top:${p.y}%" data-pin="${p.id}" aria-label="點位 ${i+1}">${i+1}</button>`).join('')+(pin&&!pin.id?`<button type="button" class="pin sel" style="left:${pin.x}%;top:${pin.y}%">＋</button>`:'');
+ $('m-list').innerHTML=pl.pins.length?pl.pins.map((p,i)=>`<div class="rec"><h3>${i+1}. ${esc(p.tx||'（未描述）').slice(0,40)}</h3><time><span class="tag ${p.st==='open'?'ng':'ok'}">${p.st==='open'?'待改善':p.st==='done'?'已改善 '+esc(p.fixed||''):'僅記錄'}</span>${esc(p.dt)}${p.due?'　期限 '+esc(p.due):''}</time><div class="btns" style="margin-top:6px"><button class="ghost" data-pin="${p.id}">編輯</button></div></div>`).join(''):'<p class="note">點圖面任一位置新增第一個點位。</p>';
+}
+function pform(p){pin=p;$('m-form').hidden=!p;if(p){$('m-ft').textContent=p.id?'點位 '+(pl.pins.findIndex(x=>x.id===p.id)+1):'新點位';$('m-tx').value=p.tx||'';$('m-st').value=p.st||'open';$('m-due').value=p.due||'';$('m-ph').innerHTML=thumbs(p.ph,'data-mrp');$('m-del').hidden=!p.id}pdraw()}
+$('m-box').addEventListener('click',e=>{const b=e.target.closest('[data-pin]');if(b){pform(JSON.parse(JSON.stringify(pl.pins.find(p=>p.id===b.dataset.pin))));return}
+ const r=$('m-img').getBoundingClientRect();pform({id:'',x:+((e.clientX-r.left)/r.width*100).toFixed(2),y:+((e.clientY-r.top)/r.height*100).toFixed(2),tx:'',st:'open',ph:[],dt:today(),due:''});$('m-tx').focus()});
+$('m-list').addEventListener('click',e=>{const b=e.target.closest('[data-pin]');if(b){pform(JSON.parse(JSON.stringify(pl.pins.find(p=>p.id===b.dataset.pin))));$('m-box').scrollIntoView({block:'start'})}});
+$('m-pf').addEventListener('change',async e=>{for(const f of e.target.files){try{pin.ph.push(await shrink(f,800))}catch(err){mmsg('有照片無法讀取')}}e.target.value='';$('m-ph').innerHTML=thumbs(pin.ph,'data-mrp')});
+$('m-ph').addEventListener('click',e=>{const b=e.target.closest('[data-mrp]');if(b){pin.ph.splice(+b.dataset.mrp,1);$('m-ph').innerHTML=thumbs(pin.ph,'data-mrp')}});
+$('m-ok').addEventListener('click',()=>{const old=pl.pins.find(p=>p.id===pin.id);pin.tx=$('m-tx').value.trim();pin.due=$('m-due').value;const st=$('m-st').value;if(st==='done'&&pin.st!=='done')pin.fixed=today();if(st!=='done')pin.fixed='';pin.st=st;
+ if(!pin.id){pin.id=Date.now()+'';pl.pins.push(pin)}else pl.pins[pl.pins.indexOf(old)]=pin;if(psave()){mmsg('已儲存點位');pform(null);hcount()}else plans=store.get('swc-plan',[])});
+$('m-cancel').addEventListener('click',()=>pform(null));
+$('m-del').addEventListener('click',e=>{const b=e.target;if(!b.dataset.sure){b.dataset.sure=1;b.textContent='再按一次刪除';return}delete b.dataset.sure;b.textContent='刪除點位';pl.pins=pl.pins.filter(p=>p.id!==pin.id);psave();pform(null);hcount()});
+$('m-sel').addEventListener('input',()=>{pl=plans.find(p=>p.id===$('m-sel').value)||null;pform(null)});
+$('m-up').addEventListener('change',async e=>{const f=e.target.files[0];if(!f)return;try{const img=await shrink(f,1600);const p={id:Date.now()+'',name:f.name.replace(/\.[^.]+$/,'')||'平面圖',img,pins:[]};plans.unshift(p);if(!psave()){plans.shift();return}pl=p;popts();pform(null);mmsg('已加入平面圖，點圖面新增點位')}catch(err){mmsg('圖片無法讀取')}e.target.value=''});
+$('m-rm').addEventListener('click',e=>{if(!pl)return;const b=e.target;if(!b.dataset.sure){b.dataset.sure=1;b.textContent='再按一次刪除（含所有點位）';return}delete b.dataset.sure;b.textContent='刪除此平面圖';plans=plans.filter(p=>p!==pl);pl=plans[0]||null;psave();popts();pform(null);hcount()});
+$('m-pdf').addEventListener('click',e=>{if(!pl)return mmsg('請先上傳平面圖');
+ const html=`<h1>平面圖巡查紀錄</h1><p class="s">${esc(pl.name)}　${today()}</p><div style="position:relative"><img src="${pl.img}" style="width:100%;display:block;border:1px solid #000">${pl.pins.map((p,i)=>`<span style="position:absolute;left:${p.x}%;top:${p.y}%;transform:translate(-50%,-100%);background:${p.st==='done'?'#2d7a2d':p.st==='info'?'#0b6fa8':'#c0261c'};color:#fff;border:2px solid #fff;border-radius:12px;padding:0 6px;font-weight:700;font-size:13px">${i+1}</span>`).join('')}</div>
+ <table><tr><th class="c" style="width:7%">編號</th><th>問題描述</th><th style="width:14%">日期</th><th style="width:14%">期限</th><th style="width:14%">狀態</th></tr>${pl.pins.map((p,i)=>`<tr><td class="c">${i+1}</td><td>${esc(p.tx)}</td><td>${esc(p.dt)}</td><td>${esc(p.due||'')}</td><td>${p.st==='open'?'待改善':p.st==='done'?'已改善 '+esc(p.fixed||''):'僅記錄'}</td></tr>`).join('')}</table>
+ ${pl.pins.some(p=>p.ph.length)?`<div class="pg">${pl.pins.flatMap((p,i)=>p.ph.map(x=>`<div><img src="${x}"><small>點位 ${i+1}</small></div>`)).join('')}</div>`:''}`;
+ makePDF(html,fname(`${today()} 平面圖巡查 ${pl.name}`)+'.pdf',e.target,mmsg)});
+pl=plans[0]||null;popts();pdraw();
+
+/* ===== 職安巡檢 ===== */
+const OSHG=[
+ {g:'出發前',items:[
+  ['已讀施工安全衛生計畫與前次巡檢紀錄（先看未結案、重複缺失）','第一次工地巡檢 p5、6'],
+  ['巡檢表、相機、捲尺、驗電筆、手電筒備妥','巡檢手冊 p2、45'],
+  ['安全帽（帽帶扣緊）、反光背心、安全鞋自檢合格；鄰水作業備救生衣','巡檢手冊 p9'],
+  ['已向工地主任報到，並接受今日危害告知','職安法第26條；巡檢手冊 p10'],
+  ['確認今日作業、高風險區位置（吊掛、開挖、臨水）、緊急聯絡電話與集合點','巡檢手冊 p4、10']]},
+ {g:'出入口、告示與通道',items:[
+  ['圍籬完整無破口，出入口有人管制、車輛引導、警示燈與反光標誌','巡檢手冊 p11'],
+  ['工程告示牌、職業安全衛生告示牌（本日出工人數、緊急電話）設置清楚','圖說35；巡檢手冊 p12'],
+  ['警告標示清楚未被遮擋（禁止紅、警告黃、指示藍）','巡檢手冊 p12'],
+  ['通道暢通可兩人交會、照明充足、人車分道','巡檢手冊 p13、31'],
+  ['物料分類堆放，高度不超過1.8m，遠離開口與開挖邊緣','巡檢手冊 p14']]},
+ {g:'墜落防護',items:[
+  ['開口與邊緣護欄完整：本工區高度至少1m，含中欄杆、腳趾板（≧10cm），任何方向75kg無顯著變形','圖說28；營標第19、20條'],
+  ['開口護蓋釘牢防移位並標示「開口注意」；暫拆護欄處改掛安全帶並設警戒區','常見錯誤速查 05'],
+  ['2m以上有墜落之虞者使用背負式安全帶，掛點高於腰、錨點牢固（2,300kg），移動時至少一鉤掛著','常見錯誤速查 03；設施規則第281條'],
+  ['高差超過1.5m設安全上下設備，不攀爬','圖說31；營標'],
+  ['施工架基礎穩固不積水、工作板滿鋪、護欄齊全、走階梯上下；5m以上經專業設計簽認','巡檢手冊 p19、20；圖說31'],
+  ['合梯梯腳與地面75度以內、有防滑腳座，不站頂板、不在兩梯間架板','常見錯誤速查 04']]},
+ {g:'開挖與擋土（本案護岸基礎）',items:[
+  ['垂直開挖1.5m以上設擋土支撐或依規定放坡，露天開挖作業主管在場','營標第71條；巡檢手冊 p32'],
+  ['臨時擋土依圖說：H型鋼樁L=8m間距≦1m、打入≧L/2才鋪鋼板、鋼板重疊≧20cm、距結構物≧80cm','圖說27'],
+  ['開挖邊緣不堆土、不停放機具；設上下設備','巡檢手冊 p32'],
+  ['支撐無變形、滲水、裂縫（有則立即撤離）；雨後先確認邊坡穩定','巡檢手冊 p32；圖說36風險評估'],
+  ['外露垂直筋、銲接鋼線網加帽套','圖說36；營標第5條']]},
+ {g:'臨水與溪床作業',items:[
+  ['鄰水作業人員穿著救生衣','圖說26；表8-9第9項'],
+  ['攔截索貼近汛期水位上方30cm並掛救生圈，下游20m設第二道','圖說26'],
+  ['指派專責警戒人員監看上游雨量與水位，有聯絡器材與撤離信號','營標第15條'],
+  ['颱風警報或豪雨特報發布時停工撤離人員機具，完成汛期防災自主檢查表','監造計畫表10-1'],
+  ['溪床與路面高差處，機具車輛減速並管制人員','圖說36']]},
+ {g:'吊掛與機具',items:[
+  ['起重機外伸撐座下鋪鋼板，吊物下方與迴轉半徑內禁止通行並設警戒','巡檢手冊 p29'],
+  ['吊具每日使用前檢查：防滑舌片、鋼索無斷絲、卸克、吊帶負荷標示；任一不合格整件停用','巡檢手冊 p30'],
+  ['機具檢查合格證、操作人員與吊掛作業人員證照齊全，有吊掛指揮','監造附錄六；表8-9第14項'],
+  ['強風、雷雨或視線不良時停止吊掛（預鑄塊吊放）','巡檢手冊 p29'],
+  ['挖土機警示燈、蜂鳴器正常，作業半徑內無人','表8-9第18項'],
+  ['倒車派員指揮、嚴禁單人倒車；斜坡停車加輪擋手煞車，禁止人員在車下作業','巡檢手冊 p31；圖說36']]},
+ {g:'感電',items:[
+  ['配電箱密閉防水、接地、上鎖，標示電壓用途與負責人','巡檢手冊 p25'],
+  ['漏電斷路器每月按測試鈕跳脫正常並登記（潮濕場所30mA以下、0.1秒內）','巡檢手冊 p26；常見錯誤速查 06'],
+  ['電線架空絕緣、無破皮，不綁於鋼筋或金屬施工架','巡檢手冊 p27；常見錯誤速查 06'],
+  ['手持電動工具護罩未拆、接漏電斷路器；潮濕處用雙重絕緣或充電式','巡檢手冊 p28；常見錯誤速查 08'],
+  ['電焊機有自動電擊防止裝置並接地','表8-9第12項']]},
+ {g:'消防、急救與健康',items:[
+  ['滅火器壓力在綠區、在有效期限內、放置明顯處不上鎖','巡檢手冊 p15；常見錯誤速查 15'],
+  ['動火作業有許可、清空可燃物、有監火人；鋼瓶直立固定、氧氣乙炔分開','巡檢手冊 p15、16'],
+  ['急救箱藥品齊全未過期、不上鎖並標示負責人；急救人員在場','巡檢手冊 p17；常見錯誤速查 21'],
+  ['熱危害：每15–20分鐘補水、遮陽休息、新進人員減量','巡檢手冊 p36；常見錯誤速查 18'],
+  ['工區無含酒精飲料','表8-9第16項']]},
+ {g:'物體飛落與管理',items:[
+  ['物體飛落防護：護欄或防護網、下方管制區、警告標示；物料不拋擲','巡檢手冊 p34'],
+  ['承攬作業開工前已書面危害告知，並召開協議組織會議','職安法第26、27條；常見錯誤速查 19'],
+  ['自動檢查當場記錄（不事後補簽）、勤前教育有紀錄','常見錯誤速查 20；表8-9第2、6項']]},
+ {g:'離場後',items:[
+  ['缺失已拍照（全景、中景、特寫各一張），已分級並當面告知','巡檢手冊 p38、39'],
+  ['改善通知已發出並由承攬商負責人簽收，副本送原事業單位','巡檢手冊 p42'],
+  ['複查日期已排定（到現場、同角度拍照確認）','巡檢手冊 p43'],
+  ['當天完成巡檢報告：一項缺失一列（事實、依據、責任、期限）','巡檢手冊 p41']]}
+];
+const OIMG=["b5", "b2", "b9", "b10", "b7", "b11", "b12", "c14", "b13", "b14", "d28", "a5", "b22", "b20", "b19", "b21", "b32", "d27", "b32", "b32", "x_rebar", "d26", "d26", "c72", "c73", "b31", "b29", "b30", "b29", "b29", "b31", "b31", "b25", "b26", "b27", "b28", "c70", "b15", "b16", "b17", "b36", "x_alcohol", "b34", "a19", "a20", "b38", "b42", "b43", "b41"];
+const SEV={甲:['甲級　立即危險','立即停工，改善確認後才復工',0],乙:['乙級　限期改善','通常三日內完成',3],丙:['丙級　一般缺失','列入紀錄，約七日內改善',7]};
+const TIPS=[
+ ['安全帽帽帶沒扣','下巴與帽帶間約留一指寬；帽殼裂痕、變形或受重擊即更換。帽帶沒扣，跌倒時安全帽常比頭先落地。'],
+ ['高處沒掛安全帶','高度2m以上且有墜落之虞就要防墜。用背負式（腰帶式無法有效防墜），掛點高於腰、錨點須承受2,300公斤以上，移動時至少一鉤掛著。'],
+ ['合梯當工作平台','合梯只供短時間輕便作業與上下；梯腳與地面角度75度以內、有防滑腳座；禁站頂板、禁在兩座合梯間架板；長時間作業改用移動式施工架或高空工作車。'],
+ ['開口沒設護欄','上欄杆90cm以上（本工區1m）、中欄杆、腳趾板10cm以上，任何方向承受75kg；開口護蓋釘牢並噴字標示；暫拆護欄時改掛安全帶並設警戒區。'],
+ ['電線破皮沒接地','破皮立即停用、由合格電匠更換，不可只纏膠帶；金屬外殼用三孔插頭並確實接地；漏電斷路器30mA以下、0.1秒內跳脫。'],
+ ['停電沒掛牌上鎖','通知停機→切斷開關確認位置→上個人鎖並掛禁止送電牌→驗電確認無電壓。多人作業每人各掛一把鎖，誰上鎖誰解鎖。'],
+ ['濕手操作電鑽','手濕地濕觸電電流大增；潮濕場所移動式電動機具須接漏電斷路器，優先雙重絕緣或充電式。'],
+ ['堆高機載人上升','堆高機不得乘載人員；高處取貨改用高空工作車；1公噸以上須受特殊作業訓練。'],
+ ['護罩拆掉沒裝回','停機上鎖掛牌→確認完全停止→維修→裝回護罩鎖螺絲→人員離開才解鎖→試運轉。轉動部分須設護罩，裝回前不可先試一下。'],
+ ['有機溶劑沒通風','控制順序：密閉設備→局部排氣→整體換氣；使用有機氣體濾毒罐並定期更換；依規定設作業主管。蒸氣比空氣重，會積在低處。'],
+ ['化學品沒標示','分裝到小瓶也要完整標示；安全資料表（SDS）放在現場、至少每三年檢討；絕不可用飲料瓶裝化學品。'],
+ ['打磨沒戴防塵口罩','結晶型二氧化矽會導致矽肺症；先濕式作業、局部排氣，再戴符合國家標準的防塵口罩（不是醫療口罩），並做密合檢查。'],
+ ['滅火器壓力不足','每月看壓力錶，指針不在綠區就換；由消防設備師（士）檢修申報；用過一次即使沒噴完也要重新充填。'],
+ ['噪音區沒戴耳塞','八小時平均85分貝須聽力保護；耳塞搓成細條、拉耳朵向上向後再塞入，塞深才有效。'],
+ ['彎腰硬搬重物','腰挺直、貨物貼近身體、用腿站起、轉身移動雙腳；太重用推車或兩人搬；雇主應訂人因性危害預防計畫。'],
+ ['高溫沒補水休息','每15–20分鐘喝一杯水，依熱指數調整作息；體溫高、意識不清、停止流汗立刻停工，移到陰涼處，必要時撥119。新進或休假回來的人要減量。'],
+ ['承攬作業沒告知','交付承攬前書面告知工作環境、危害因素與應採措施，設協議組織並巡視協調。只口頭講過沒有紀錄，事故時難以證明。'],
+ ['自動檢查用補簽','當場檢查、當場記錄（日期、方法、結果、異常處置），紀錄至少保存三年；事後補簽等於沒做。'],
+ ['急救箱藥品過期','每月檢查數量、有效期限與包裝；急救箱放明顯處、不可上鎖、標示負責人；依規定人數設置受訓急救人員。']
+];
+let osh=store.get('swc-osh',[]),od=null,oOpen=new Set([0,1]);
+const omsg=t=>{$('o-msg').textContent=t};
+const addDays=n=>{const d=new Date();d.setDate(d.getDate()+n);const p=x=>String(x).padStart(2,'0');return `${d.getFullYear()}-${p(d.getMonth()+1)}-${p(d.getDate())}`};
+function oblank(){const l=osh[0]||{};return {id:'',pj:l.pj||PROJ.pj,dt:today(),by:l.by||'',wx:'晴',ct:l.ct||'',work:'',items:OSHG.flatMap((G,gi)=>G.items.map(([n,s])=>({g:gi,n,s,r:'',sev:'',m:'',lc:'',due:''}))),photos:[],fixed:{}}}
+const OF=['pj','dt','by','wx','ct','work'];
+const ONAMES=OSHG.flatMap(G=>G.items.map(t=>t[0]));
+const oimg=x=>{const k=OIMG[ONAMES.indexOf(x.n)];return k?`<button type="button" class="oim" data-zoom="img/osh/${k}.jpg" aria-label="放大圖例"><img src="img/osh/${k}.jpg" alt="" loading="lazy" onerror="this.parentNode.style.visibility='hidden'"></button>`:'<span class="oim"></span>'};
+function orender(){
+ OF.forEach(k=>$('o-'+k).value=od[k]??'');
+ $('o-list').innerHTML=OSHG.map((G,gi)=>{const its=od.items.map((x,i)=>[x,i]).filter(([x])=>x.g===gi);const ng=its.filter(([x])=>x.r==='×').length,done=its.filter(([x])=>x.r).length;
+  return `<details class="og" data-g="${gi}"${oOpen.has(gi)||ng?' open':''}><summary><b>${esc(G.g)}</b><span>${done}/${its.length}${ng?`　<em class="ng">${ng} 項缺失</em>`:''}</span></summary>${gi>0&&gi<OSHG.length-1?`<button type="button" class="ghost na" data-ona="${gi}">本區今日無作業（全部／）</button>`:''}
+  ${its.map(([x,i])=>`<div class="oi ${x.r==='×'?'bad':x.r==='○'?'good':''}" data-i="${i}">${oimg(x)}<div><b>${esc(x.n)}</b><small>${esc(x.s)}</small></div>
+   <div class="ob">${['○','×','／'].map(v=>`<button type="button" data-v="${v}" aria-pressed="${x.r===v}">${v}</button>`).join('')}</div>
+   ${x.r==='×'?`<div class="od"><select data-f="sev" aria-label="分級"><option value="">分級</option>${Object.keys(SEV).map(k=>`<option value="${k}"${x.sev===k?' selected':''}>${SEV[k][0]}</option>`).join('')}</select><input data-f="lc" value="${esc(x.lc)}" placeholder="位置（樁號）"><input data-f="m" value="${esc(x.m)}" placeholder="缺失事實（何處、何物、何狀態）" class="w"><label>改善期限<input data-f="due" type="date" value="${esc(x.due)}"></label></div>`:''}</div>`).join('')}</details>`}).join('');
+ $('o-ph').innerHTML=thumbs(od.photos,'data-orp');osum();
+}
+function osum(){const it=od.items,ng=it.filter(x=>x.r==='×'),a=ng.filter(x=>x.sev==='甲').length,done=it.filter(x=>x.r).length;
+ $('o-big').innerHTML=a?`<span class="ng">${a} 項甲級：立即停工</span>`:ng.length?`<span class="ng">${ng.length} 項缺失</span>`:done===it.length?'<span class="ok">全部完成</span>':`${done}<small>／${it.length} 項</small>`;
+ $('o-sub').textContent=`○ ${it.filter(x=>x.r==='○').length}　× ${ng.length}（甲 ${a}／乙 ${ng.filter(x=>x.sev==='乙').length}／丙 ${ng.filter(x=>x.sev==='丙').length}）　／ ${it.filter(x=>x.r==='／').length}`;
+ $('o-stop').hidden=!a;
+}
+$('o-list').addEventListener('toggle',e=>{const g=+e.target.dataset.g;if(isNaN(g))return;e.target.open?oOpen.add(g):oOpen.delete(g)},true);
+$('o-list').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
+ if(b.dataset.zoom){$('o-zi').src=b.dataset.zoom;$('o-zoom').hidden=false;return}
+ if(b.dataset.ona){od.items.forEach(x=>{if(x.g==+b.dataset.ona&&!x.r)x.r='／'});orender();return}
+ const row=b.closest('.oi');if(!row||!b.dataset.v)return;const x=od.items[row.dataset.i];x.r=x.r===b.dataset.v?'':b.dataset.v;if(x.r!=='×'){x.sev='';x.due=''}orender()});
+$('o-list').addEventListener('input',e=>{const row=e.target.closest('.oi');if(!row)return;const x=od.items[row.dataset.i],f=e.target.dataset.f;x[f]=e.target.value;
+ if(f==='sev'&&x.sev){x.due=addDays(SEV[x.sev][2]);const d=row.querySelector('[data-f=due]');if(d)d.value=x.due}osum()});
+OF.forEach(k=>$('o-'+k).addEventListener('input',()=>od[k]=$('o-'+k).value));
+$('o-pf').addEventListener('change',async e=>{for(const f of e.target.files){try{od.photos.push(await shrink(f,800))}catch(err){omsg('有照片無法讀取')}}e.target.value='';$('o-ph').innerHTML=thumbs(od.photos,'data-orp')});
+$('o-ph').addEventListener('click',e=>{const b=e.target.closest('[data-orp]');if(b){od.photos.splice(+b.dataset.orp,1);$('o-ph').innerHTML=thumbs(od.photos,'data-orp')}});
+const osave=()=>saveKey('swc-osh',osh);
+$('o-save').addEventListener('click',()=>{OF.forEach(k=>od[k]=$('o-'+k).value);const miss=od.items.filter(x=>x.r==='×'&&!x.sev).length;if(miss)return omsg(`還有 ${miss} 項缺失未分級`);
+ const isNew=!od.id;if(isNew)od.id=Date.now()+'';const rec=JSON.parse(JSON.stringify(od)),i=osh.findIndex(r=>r.id===rec.id);i>=0?osh[i]=rec:osh.unshift(rec);
+ if(!osave()){osh=store.get('swc-osh',[]);if(isNew)od.id='';return omsg('儲存空間不足：請刪除部分照片或舊紀錄')}omsg(isNew?'已儲存，缺失已列入缺失改善紀錄':'已更新');olist();hcount()});
+$('o-new').addEventListener('click',()=>{od=oblank();orender();omsg('')});
+const ong=r=>r.items.filter(x=>x.r==='×');
+const otext=r=>`【職業安全衛生巡檢紀錄】${r.dt}\n工程名稱：${r.pj}\n巡檢人員：${r.by}　天氣：${r.wx}　承攬廠商：${r.ct}\n今日作業：${r.work||'—'}\n`+OSHG.map((G,gi)=>`〔${G.g}〕\n`+r.items.filter(x=>x.g===gi).map(x=>`${x.r||'未填'} ${x.n}`).join('\n')).join('\n')+(ong(r).length?'\n\n缺失：\n'+ong(r).map((x,k)=>`${k+1}. [${x.sev}級] ${x.lc} ${x.m||x.n}\n　依據：${x.s}\n　期限：${x.due||'—'}`).join('\n'):'\n\n無缺失');
+$('o-copy').addEventListener('click',e=>{OF.forEach(k=>od[k]=$('o-'+k).value);copy(otext(od),e.target)});
+const oHTML=r=>{const ng=ong(r),A=ng.some(x=>x.sev==='甲');return `<h1>職業安全衛生巡檢紀錄表</h1>
+ <table><tr><th style="width:16%">工程名稱</th><td colspan="3">${esc(r.pj)}</td></tr><tr><th>巡檢日期</th><td>${esc(r.dt)}</td><th style="width:16%">天氣</th><td>${esc(r.wx)}</td></tr><tr><th>巡檢人員</th><td>${esc(r.by)}</td><th>承攬廠商</th><td>${esc(r.ct)}</td></tr><tr><th>今日作業</th><td colspan="3">${esc(r.work||'')}</td></tr></table>
+ ${A?'<p style="border:2px solid #b3261e;padding:6px;font-weight:700">有甲級（立即危險）缺失：已要求立即停止作業、人員撤離、設警戒、通知工地負責人、拍照記錄，改善確認後才可復工（職安法第18條）。</p>':''}
+ <h1 style="font-size:17px;text-align:left;margin-top:10px">缺失一覽（一項缺失一列）</h1>
+ <table><tr><th class="c" style="width:5%">項次</th><th style="width:13%">位置</th><th>缺失事實</th><th style="width:22%">依據</th><th class="c" style="width:7%">分級</th><th style="width:12%">改善期限</th><th style="width:12%">責任單位</th></tr>
+ ${ng.length?ng.map((x,k)=>`<tr><td class="c">${k+1}</td><td>${esc(x.lc)}</td><td>${esc(x.m||x.n)}</td><td>${esc(x.s)}</td><td class="c">${esc(x.sev)}</td><td>${esc(x.due)}</td><td>${esc(r.ct)}</td></tr>`).join(''):'<tr><td colspan="7" class="c">本次無缺失</td></tr>'}</table>
+ <small>分級：甲級立即停工、改善確認後復工；乙級限期改善（通常三日）；丙級列入紀錄（約七日）。拿不準時往高一級判。</small>
+ <h1 style="font-size:17px;text-align:left;margin-top:10px">檢查項目</h1>
+ <table><tr><th>檢查項目</th><th class="c" style="width:10%">結果</th></tr>${OSHG.map((G,gi)=>`<tr><th colspan="2" style="text-align:left">${esc(G.g)}</th></tr>`+r.items.filter(x=>x.g===gi).map(x=>`<tr><td>${esc(x.n)}</td><td class="c" style="font-size:15px">${esc(x.r)}</td></tr>`).join('')).join('')}</table>
+ <small>註：○合格　×缺失　／無此項</small>
+ <table class="sg" style="margin-top:10px"><tr><th style="width:16%">巡檢人員</th><td></td><th style="width:16%">承攬商簽收</th><td></td></tr></table>
+ ${r.photos.length?`<div class="pg">${r.photos.map((p,i)=>`<div><img src="${p}"><small>照片 ${i+1}</small></div>`).join('')}</div>`:''}`};
+$('o-pdf').addEventListener('click',e=>{OF.forEach(k=>od[k]=$('o-'+k).value);makePDF(oHTML(od),fname(`${od.dt} 職安巡檢紀錄`)+'.pdf',e.target,omsg)});
+function olist(){$('o-hist').innerHTML=osh.length?osh.map(r=>{const ng=ong(r),a=ng.filter(x=>x.sev==='甲').length;return `<div class="rec"><h3>${esc(r.dt)}　${esc(r.by||'')}</h3><time>${ng.length?`<span class="tag ng">${ng.length} 項缺失${a?`（甲級 ${a}）`:''}</span>`:'<span class="tag ok">無缺失</span>'}${esc(r.work||'')}</time><div class="btns" style="margin-top:6px"><button class="ghost" data-oop="${r.id}">開啟</button><button class="ghost" data-ocp="${r.id}">複製</button><button class="ghost" data-odel="${r.id}">刪除</button></div></div>`}).join(''):'<p class="note">還沒有巡檢紀錄。</p>'}
+document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const d=b.dataset,f=id=>osh.find(r=>r.id===id);
+ if(d.oop){od=JSON.parse(JSON.stringify(f(d.oop)));if(location.hash!=='#osh')location.hash='osh';orender();omsg('已開啟，修改後按「儲存」');setTimeout(()=>window.scrollTo(0,0),0)}
+ if(d.ocp)copy(otext(f(d.ocp)),b);
+ if(d.odel){if(d.sure){osh=osh.filter(r=>r.id!==d.odel);osave();olist();hcount()}else{d.sure=1;b.textContent='再按一次刪除'}}
+ if(d.ofix){const [rid,ii]=d.ofix.split(':'),r=f(rid);r.fixed=r.fixed||{};r.fixed[ii]=today();osave();flist()}
+});
+$('o-zoom').addEventListener('click',()=>{$('o-zoom').hidden=true});
+addEventListener('keydown',e=>{if(e.key==='Escape')$('o-zoom').hidden=true});
+$('o-tips').innerHTML=TIPS.map(([t,x],i)=>`<details class="tip"><summary>${String(i+1).padStart(2,'0')}　${esc(t)}</summary><p>${esc(x)}</p></details>`).join('');
+od=oblank();orender();olist();
+
+/* ===== defects ===== */
+const fmsg=t=>{$('f-msg').textContent=t};
+function defects(){
+ const a=[];
+ chk.forEach(r=>{const ng=r.items.filter(x=>x.r==='不合格');if(ng.length)a.push({src:'chk',id:r.id,r,kind:r.kind==='sup'?(r.cat==='S'?'監造安衛抽查':'監造品質抽查'):'自主檢查',dt:r.dt,where:`${r.wk}　${r.lc}`,what:ng.map(x=>x.n+(x.m?'：'+x.m:'')),due:r.due,done:!!r.fixed,fixed:r.fixed})});
+ osh.forEach(r=>r.items.forEach((x,i)=>{if(x.r==='×'){const fx=(r.fixed||{})[i];a.push({src:'osh',id:r.id+':'+i,r,kind:'職安巡檢'+(x.sev?' '+x.sev+'級':''),dt:r.dt,where:`${x.lc||'未填位置'}`,what:[(x.m||x.n)+'（'+x.s+'）'],due:x.due,done:!!fx,fixed:fx})}}));
+ plans.forEach(p=>p.pins.forEach((x,i)=>{if(x.st!=='info')a.push({src:'pin',id:x.id,plan:p,kind:'平面圖巡查',dt:x.dt,where:`${p.name}　點位 ${i+1}`,what:[x.tx||'（未描述）'],due:x.due,done:x.st==='done',fixed:x.fixed})}));
+ return a.sort((x,y)=>(x.done-y.done)||y.dt.localeCompare(x.dt));
+}
+function hcount(){const n=defects().filter(d=>!d.done).length;$('h-cnt').textContent=n||''}
+function fview(){const st=$('f-st').value,q=$('f-q').value.trim();return defects().filter(d=>(!st||(st==='open'?!d.done:d.done))&&(!q||(d.where+d.what.join('')+d.dt).includes(q)))}
+function flist(){const L=fview();hcount();
+ $('f-list').innerHTML=L.length?L.map(d=>{const late=!d.done&&d.due&&d.due<today();return `<div class="rec"><h3>${esc(d.where)}</h3><time><span class="tag">${d.kind}</span><span class="tag ${d.done?'ok':'ng'}">${d.done?'已改善 '+esc(d.fixed||''):late?'逾期':'未改善'}</span>${esc(d.dt)}${d.due?'　期限 '+esc(d.due):''}</time><pre>${esc(d.what.map(x=>'・'+x).join('\n'))}</pre><div class="btns">${d.src==='chk'?`<button class="ghost" data-fnt="${d.id}">不符合事項追蹤改善表 PDF</button>${d.done?'':`<button class="ghost" data-kre="${d.id}">建立複驗</button><button class="ghost" data-kfix="${d.id}">標記已改善</button>`}<button class="ghost" data-kncr="${d.id}">複製追蹤改善表文字</button>`:d.src==='osh'?`<button class="ghost" data-oop="${d.r.id}">開啟巡檢</button>${d.done?'':`<button class="ghost" data-ofix="${d.id}">標記已改善</button>`}`:`<button class="ghost" data-fpin="${d.id}">開啟平面圖</button>`}</div></div>`}).join(''):'<p class="note">沒有符合條件的缺失。</p>'}
+$('f-st').addEventListener('input',flist);$('f-q').addEventListener('input',flist);
+const fRows=L=>L.map((d,i)=>`<tr><td class="c">${i+1}</td><td>${d.kind}</td><td>${esc(d.dt)}</td><td>${esc(d.where)}</td><td>${esc(d.what.join('；'))}</td><td>${esc(d.due||'')}</td><td>${d.done?'已改善 '+esc(d.fixed||''):'未改善'}</td></tr>`).join('');
+$('f-pdf').addEventListener('click',e=>{const L=fview();if(!L.length)return fmsg('沒有可列印的缺失');
+ makePDF(`<h1>不符合事項追蹤管制總表</h1><table><tr><th style="width:18%">工程名稱</th><td>${esc(PROJ.pj)}</td><th style="width:12%">日期</th><td style="width:16%">${today()}</td></tr><tr><th>監造單位</th><td>${esc(PROJ.sv)}</td><th>編號</th><td></td></tr></table>
+ <table><tr><th class="c" style="width:6%">項次</th><th style="width:15%">不符合事項追蹤改善表編號</th><th>缺失事項</th><th style="width:11%">抽查日期</th><th style="width:13%">執行改善單位</th><th style="width:11%">限定完成改善日期</th><th style="width:11%">改善複檢日期</th><th style="width:10%">結案日期</th></tr>
+ ${L.map((d,i)=>`<tr><td class="c">${i+1}</td><td>${esc(d.r&&d.r.no||'')}</td><td>${esc(d.where)}：${esc(d.what.join('；'))}</td><td>${esc(d.dt)}</td><td>${esc(d.r&&d.r.ct||'')}</td><td>${esc(d.due||'')}</td><td>${esc(d.fixed||'')}</td><td>${esc(d.fixed||'')}</td></tr>`).join('')}</table>`,fname(`不符合事項追蹤管制總表 ${today()}`)+'.pdf',e.target,fmsg)});
+$('f-copy').addEventListener('click',e=>{const L=fview();copy('【缺失改善追蹤一覽表】'+today()+'\n'+L.map((d,i)=>`${i+1}. [${d.kind}] ${d.dt} ${d.where}：${d.what.join('；')}｜期限 ${d.due||'—'}｜${d.done?'已改善':'未改善'}`).join('\n'),e.target)});
+document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const d=b.dataset;
+ if(d.fnt){const r=chk.find(x=>x.id===d.fnt),S=r.cat==='S',ng=r.items.filter(x=>x.r==='不合格'),box=t=>`<div style="border:1px solid #000;height:230px;display:grid;place-items:center;color:#666">${t}</div>`;
+  makePDF(`<h1>不符合事項追蹤改善表</h1><p class="s">${S?'（施工安全衛生）':''}</p>
+  <table><tr><th style="width:20%">工程名稱</th><td colspan="3">${esc(r.pj)}</td></tr><tr><th>工程主辦機關</th><td colspan="3">${esc(PROJ.org)}</td></tr>
+  <tr><th>日期</th><td>${today()}</td><th style="width:18%">編號</th><td></td></tr><tr><th>檢查表編號</th><td colspan="3">${esc(r.no||'')}</td></tr>
+  <tr><th>監造單位</th><td>${esc(r.sv||PROJ.sv)}</td><th>抽查日期</th><td>${esc(r.dt)}</td></tr>
+  <tr><th>執行改善單位</th><td>${esc(r.ct||'')}</td><th>限定完成改善日期</th><td>${esc(r.due||'')}</td></tr>
+  <tr><td colspan="4"><b>缺失具體情形（由監造單位填寫）：</b><br>${ng.map((x,k)=>`${k+1}. ${esc(r.wk)}　${esc(r.lc)}　${esc(x.n)}：${esc(x.m||'不符')}（抽查標準：${esc(x.s)}）`).join('<br>')}</td></tr>
+  <tr><td colspan="4" style="height:70px"><b>要求改善單位採取改善及預防措施（由監造單位填寫）：</b><br>${esc(r.df||'').replace(/\n/g,'<br>')}<div style="text-align:right">監造人員簽名：${r.sg1?`<img src="${r.sg1}" style="height:40px">`:''}${esc(r.by||'')}</div></td></tr>
+  <tr><td colspan="4" style="height:70px"><b>缺失發生原因及採取預防措施（由施工廠商填寫）：</b></td></tr>
+  <tr><td colspan="4" style="height:70px"><b>採取改善措施（由施工廠商填寫）：</b><div style="text-align:right">改善完成日期：</div></td></tr>
+  <tr><th>施工廠商代表簽名</th><td colspan="3">${S?'安衛人員':'品管人員'}：　　　　　　　　工地負責人：</td></tr>
+  <tr><td colspan="4"><b>缺失改善成果確認（本欄由監造單位填寫）</b><br>改善複檢日期：${esc(r.fixed||'')}<br>改善結果確認：${r.fixed?'■':'□'}改善完成　□未完成改善（再填寫本表）　□其他<br>複檢人員簽名：　　　　　　　　監造主管簽名：</td></tr></table>
+  <small>備註：本表需併同1.改善後抽查紀錄表 2.改善前、中、後照片 3.原抽查紀錄表存檔</small>
+  <h1 style="margin-top:24px">不符合事項追蹤改善表（續）缺失改善前、中、後照片表</h1>
+  <table><tr><th style="width:16%">工程名稱</th><td>${esc(r.pj)}</td></tr><tr><th>缺失事項</th><td>${ng.map(x=>esc(x.n)).join('、')}</td></tr></table>
+  <div style="display:grid;gap:8px">${r.photos[0]?`<div><b>缺失事項（改善前）</b><img src="${r.photos[0]}" style="width:100%;height:230px;object-fit:cover;border:1px solid #000"></div>`:box('改善前　貼照片處')}${box('改善中　貼照片處')}${box('改善後　貼照片處')}</div>
+  <small>註：需貼改善前、中、後同一角度所拍攝之照片</small>`,fname(`${today()} 不符合事項追蹤改善表 ${r.wk} ${r.lc}`)+'.pdf',b,fmsg)}
+ if(d.fpin){pl=plans.find(p=>p.pins.some(x=>x.id===d.fpin));popts();location.hash='plan';setTimeout(()=>pform(JSON.parse(JSON.stringify(pl.pins.find(x=>x.id===d.fpin)))),0)}
+});
+
+/* ===== backup file ===== */
+const bundle=()=>JSON.stringify({app:'swc-toolbox',v:2,at:stamp(),recs,saved,chk,daily,plans,osh});
+$('n-dl').addEventListener('click',()=>saveFile(fname(`水土保持工具箱備份 ${today()}`)+'.json',bundle(),msg));
+$('n-ul').addEventListener('change',async e=>{const f=e.target.files[0];if(!f)return;try{const d=JSON.parse(await f.text());merge(d);msg('已從備份檔還原並合併資料')}catch(err){msg('備份檔格式不正確')}e.target.value=''});
+function merge(d){
+ const ok=x=>typeof x==='string'&&/^data:image\/(png|jpeg);base64,[A-Za-z0-9+\/=]+$/.test(x),imgs=a=>Array.isArray(a)?a.filter(ok):[],one=x=>ok(x)?x:'';
+ (d.chk||[]).forEach(r=>{if(r){r.photos=imgs(r.photos);r.sg1=one(r.sg1);r.sg2=one(r.sg2)}});
+ (d.daily||[]).forEach(r=>{if(r)r.photos=imgs(r.photos)});
+ (d.osh||[]).forEach(r=>{if(r)r.photos=imgs(r.photos)});
+ d.plans=(d.plans||[]).filter(p=>p&&ok(p.img)&&Array.isArray(p.pins));d.plans.forEach(p=>p.pins.forEach(x=>{x.ph=imgs(x.ph);x.x=+x.x||0;x.y=+x.y||0}));
+ const mergeIn=(cur,inc,ok)=>{if(!Array.isArray(inc))return cur;const h=new Set(cur.map(r=>r.id));return [...inc.filter(r=>r&&r.id&&ok(r)&&!h.has(r.id)),...cur]};
+ recs=mergeIn(recs,d.recs,r=>typeof r.title==='string');store.set('swc-rec',recs);list();
+ chk=mergeIn(chk,d.chk,r=>Array.isArray(r.items));persist();klist();
+ daily=mergeIn(daily,d.daily,r=>Array.isArray(r.man)&&Array.isArray(r.eq));saveKey('swc-daily',daily);ylist();
+ plans=mergeIn(plans,d.plans,r=>Array.isArray(r.pins)&&typeof r.img==='string'&&r.img.startsWith('data:image/'));saveKey('swc-plan',plans);pl=pl||plans[0]||null;popts();pdraw();
+ osh=mergeIn(osh,d.osh,r=>Array.isArray(r.items));osave();olist();hcount();
+}
+
+/* ===== weather (db) ===== */
+let wdb=null,wx=null,sites=null;
+const LV={normal:['lv-normal','正常'],watch:['lv-watch','注意'],alert:['lv-alert','警戒']};
+const w2msg=t=>{$('w2-msg').textContent=t};
+const t=s=>esc(s==null?'':s);
+function wrender(){
+ const card=$('h-wx');
+ if(!wx){card.className='wxcard lv-normal';$('h-wxt').textContent=wdb===false?'天氣與防災：此檢視無法讀取':'天氣與防災：等待第一次更新';$('h-wxs').textContent='排程每天更新 3 次';$('h-wxd').innerHTML='';
+  $('w2-hl').textContent=wdb===false?'這個檢視無法讀取天氣資料，請在 claude.ai 登入後開啟':'尚無資料，等待排程第一次更新';return}
+ const lv=LV[wx.level]||LV.normal,old=wx.updatedAt&&(Date.now()-Date.parse(wx.updatedAt))>14*3600e3;
+ card.className='wxcard '+lv[0];$('h-wxt').textContent=`${lv[1]}｜${wx.headline||''}`;
+ $('h-wxs').textContent=`${wx.updated||''} 更新${old?'（資料較舊）':''}`;
+ const s0=(wx.sites||[])[0];
+ $('h-wxd').innerHTML=s0&&s0.days?s0.days.slice(0,7).map(d=>`<span><em>${t(d.d)}</em>${t(d.day)}<br>${t(d.t)}°</span>`).join(''):'';
+ $('w2-ban').className='wxban '+lv[0];$('w2-hl').textContent=`${lv[1]}｜${wx.headline||''}`;$('w2-up').textContent=`更新時間 ${wx.updated||''}${old?'　⚠ 超過 14 小時未更新':''}`;
+ const warn=[...(wx.typhoon&&wx.typhoon.active?[`颱風：${wx.typhoon.text||''}`]:[]),...(wx.warnings||[])];
+ $('w2-warn').innerHTML=warn.length?`<div class="out" style="border-top-color:#b3261e;margin-bottom:10px">${warn.map(x=>`<p style="margin:4px 0"><b>${t(x)}</b></p>`).join('')}</div>`:'<p class="note">目前沒有涵蓋工區的颱風警報或豪大雨特報。</p>';
+ $('w2-sites').innerHTML=(wx.sites||[]).map(s=>{
+  const r=s.rain||{};
+  return `<div class="site"><h3 style="font-size:20px">${t(s.name)}</h3><p class="note" style="margin:2px 0 6px">${t(s.area)}　預報範圍：${t(s.forecastArea)}</p>
+  <div class="week">${(s.days||[]).map(d=>`<div class="wd${/雨/.test((d.day||'')+(d.night||''))?' rain':''}"><b>${t(d.d)}<small>${t(d.w)}</small></b><span>${t(d.day)}<small>白天</small></span><span class="n">${t(d.night)}<small>晚上</small></span><span>${t(d.t)}°C${d.pop!=null&&d.pop!==''?`<small>降雨 ${t(d.pop)}%</small>`:''}</span></div>`).join('')}</div>
+  <h3 class="k" style="font-size:16px">工區周邊雨量</h3>
+  ${(r.stations||[]).map(st=>`<div class="wd" style="grid-template-columns:minmax(0,1fr) repeat(3,minmax(0,1fr))"><b>${t(st.name)}<small>${t(st.id||'')}</small></b><span>${t(st.h1??'—')}<small>1 小時 mm</small></span><span>${t(st.h24??'—')}<small>24 小時 mm</small></span><span>${t(st.eff??'—')}<small>有效累積 mm</small></span></div>`).join('')||'<p class="note">尚無雨量站資料</p>'}
+  ${(r.debris||[]).map(df=>{const p=df.alert?Math.min(100,df.eff/df.alert*100):0;return `<div style="margin-top:10px"><b>土石流潛勢溪流 ${t(df.no)}</b>　${t(df.state||'未發布警戒')}<div class="gauge ${p>=100?'max':p>=60?'hi':''}"><i style="width:${p.toFixed(1)}%"></i></div><small class="note">有效累積雨量 ${t(df.eff)} mm ／ 警戒基準值 ${t(df.alert)} mm（${p.toFixed(0)}%）</small></div>`}).join('')}
+  ${s.note?`<p>${t(s.note)}</p>`:''}</div>`}).join('');
+ $('w2-adv').innerHTML=(wx.advice||[]).map(x=>`<li>${t(x)}</li>`).join('')||'<li>無</li>';
+ $('w2-src').innerHTML=(wx.sources||[]).map(x=>/^https:\/\//.test(x.url||'')?`<li><a href="${t(x.url)}" target="_blank" rel="noopener">${t(x.name)}</a></li>`:`<li>${t(x.name)}</li>`).join('');
+}
+function cfgRender(){$('w2-cfg').innerHTML=(sites||[]).map((s,i)=>`<div class="fields" data-i="${i}" style="padding:10px;background:var(--card);border-radius:10px;margin-bottom:8px">
+ <label class="w"><span>工區名稱</span><input data-f="name" value="${t(s.name)}"></label>
+ <label><span>縣市</span><input data-f="county" value="${t(s.county)}" placeholder="新竹縣"></label><label><span>鄉鎮市區</span><input data-f="town" value="${t(s.town)}" placeholder="北埔鄉"></label>
+ <label><span>村里（選填）</span><input data-f="vill" value="${t(s.vill)}"></label><div class="btns" style="align-items:end"><button type="button" class="ghost" data-wrm="${i}">移除</button></div></div>`).join('')||'<p class="note">尚未設定工區</p>'}
+$('w2-cfg').addEventListener('input',e=>{const b=e.target.closest('[data-i]');if(b&&e.target.dataset.f)sites[b.dataset.i][e.target.dataset.f]=e.target.value});
+$('w2-cfg').addEventListener('click',e=>{const b=e.target.closest('[data-wrm]');if(b){sites.splice(+b.dataset.wrm,1);cfgRender()}});
+$('w2-add').addEventListener('click',()=>{if(!sites)sites=[];sites.push({name:'',county:'',town:'',vill:''});cfgRender()});
+$('w2-save').addEventListener('click',async()=>{if(!wdb)return w2msg('這個檢視無法儲存，請在 claude.ai 登入後開啟');if(!sites)return w2msg('工區設定還在讀取');
+ const clean=sites.map(s=>({name:String(s.name||'').trim(),county:String(s.county||'').trim(),town:String(s.town||'').trim(),vill:String(s.vill||'').trim()})).filter(s=>s.county&&s.town);
+ try{await wdb.doc('settings/sites').set({sites:clean,updated:stamp()});sites=clean;cfgRender();w2msg('已儲存，下次排程更新會套用')}catch(e){w2msg('儲存失敗，請稍後再試')}});
+(async()=>{
+ const to=setTimeout(()=>{if(!wx&&wdb==null){wdb=false;wrender()}},10000);
+ try{const u=window.claude&&window.claude.use?await window.claude.use('db'):null;if(!u){wdb=false;wrender();return}wdb=u}catch(e){wdb=false;wrender();return}
+ wdb.doc('weather/latest').onSnapshot(s=>{clearTimeout(to);if(s.exists){wx=s.data()}wrender()},()=>{clearTimeout(to);wrender()});
+ try{const s=await wdb.doc('settings/sites').get();if(s.exists||!s.metadata?.fromCache){sites=s.exists&&Array.isArray(s.data().sites)?s.data().sites.map(x=>({...x})):[{name:'竹37-1線3.2K工區',county:'新竹縣',town:'北埔鄉',vill:'外坪村'}];cfgRender()}}catch(e){w2msg('無法讀取工區設定')}
+})();
+wrender();
+
+/* ===== AI photo safety check ===== */
+let aiFiles=[],aiRes=null,aiCtl=null,aiHist=store.get('swc-ai',[]),sampleFn=null;
+const amsg=t=>{$('a-msg').textContent=t};
+const RISK={high:['ng','高風險'],medium:['ng','需改善'],low:['','輕微'],none:['ok','未見明顯問題']};
+(async()=>{try{sampleFn=window.claude&&window.claude.use?await window.claude.use('sample'):null;const lim=sampleFn?await sampleFn.limits().catch(()=>null):null;if(!sampleFn||!lim||!lim.images){$('a-go').disabled=true;amsg('這個檢視無法使用影像判讀，請在 claude.ai 登入後開啟此頁。')}}catch(e){$('a-go').disabled=true;amsg('這個檢視無法使用影像判讀')}})();
+function aiThumbs(){$('a-ph').innerHTML=aiFiles.map((f,i)=>`<figure><img src="${f.url}" alt="照片 ${i+1}"><button type="button" data-arp="${i}" aria-label="移除照片">✕</button></figure>`).join('')}
+$('a-pf').addEventListener('change',e=>{for(const f of e.target.files){if(aiFiles.length>=4){amsg('一次最多 4 張');break}aiFiles.push({file:f,url:URL.createObjectURL(f)})}e.target.value='';aiThumbs()});
+$('a-ph').addEventListener('click',e=>{const b=e.target.closest('[data-arp]');if(b){URL.revokeObjectURL(aiFiles[+b.dataset.arp].url);aiFiles.splice(+b.dataset.arp,1);aiThumbs()}});
+function aiShow(r){
+ const k=RISK[r.risk]||RISK.low;
+ $('a-big').innerHTML=`<span class="${k[0]}">${k[1]}</span>`;$('a-sub').textContent=r.summary||'';
+ $('a-res').innerHTML=(r.findings&&r.findings.length?r.findings.map((f,i)=>`<div class="it fail" style="grid-template-columns:1fr;margin-top:8px"><div><b>${i+1}. ${t(f.issue)}</b><small>${t(f.rule||'')}</small><p style="margin:4px 0 0;font-size:14px">改善：${t(f.action||'')}</p></div></div>`).join(''):'<p>沒有發現明顯的職安問題。</p>')+(r.ok&&r.ok.length?`<p class="note">做得好的地方：${t(r.ok.join('、'))}</p>`:'')+(r.limits?`<p class="note">判讀限制：${t(r.limits)}</p>`:'');
+ $('a-def').hidden=!(r.findings&&r.findings.length);$('a-copy').hidden=false;
+}
+const aiText=r=>`【職安影像判讀】${today()} ${$('a-lc').value||''}\n風險：${(RISK[r.risk]||RISK.low)[1]}\n${r.summary||''}\n`+(r.findings||[]).map((f,i)=>`${i+1}. ${f.issue}\n　依據：${f.rule||'—'}\n　改善：${f.action||'—'}`).join('\n')+'\n（AI 判讀僅供參考，請現場確認）';
+$('a-go').addEventListener('click',async()=>{
+ if(!sampleFn)return;if(!aiFiles.length)return amsg('請先選照片');
+ aiCtl=new AbortController();$('a-go').disabled=true;$('a-stop').hidden=false;$('a-big').textContent='判讀中…';$('a-sub').textContent='通常需要 20～60 秒';$('a-res').innerHTML='';amsg('');
+ const prompt=`你是臺灣營造與水土保持工程的職業安全衛生檢查員。請判讀附上的 ${aiFiles.length} 張工地照片${$('a-wk').value?'（作業類型：'+$('a-wk').value+'）':''}，位置：${$('a-lc').value||'未提供'}。${$('a-nt').value?'現場補充：'+$('a-nt').value:''}
+只根據照片看得到的內容判斷，看不清楚或無法判斷的不要列為缺失，寫在 limits。重點檢查：
+- 墜落：高度約 2 公尺以上的開口、邊緣、擋土牆頂、施工架未設護欄（上欄杆 90 公分以上、中欄杆、腳趾板）或未使用安全帶；施工架上使用梯子；上下設備
+- 倒崩塌：開挖深度約 1.5 公尺以上且有人在開挖面內卻無擋土支撐；邊坡浮石、土石堆置於開挖邊緣
+- 機具：挖土機等迴轉或作業半徑內有人、吊掛下方有人、無指揮人員
+- 溪床河床施工：水位上漲、無警戒人員或撤離路線、在可能土石流處作業
+- 個人防護：未戴安全帽、反光背心
+- 其他：突出鋼筋未加護套、感電、物料堆放、交通維持
+依據請引用營造安全衛生設施標準或職業安全衛生設施規則的條號（不確定就只寫法規名稱，不要編造條號）。
+只回覆 JSON，格式：{"risk":"high|medium|low|none","summary":"一句話總結","findings":[{"issue":"看到的問題（指出在照片哪裡）","rule":"法規依據","action":"具體改善做法"}],"ok":["做得好的地方"],"limits":"判讀限制，可空字串"}`;
+ try{const r=await sampleFn.json(prompt,{images:aiFiles.map(f=>f.file),signal:aiCtl.signal,cache:false});
+  if(!r||typeof r!=='object'||!Array.isArray(r.findings))throw {code:'invalid_json'};
+  aiRes=r;aiShow(r);
+  let th='';try{th=await shrink(aiFiles[0].file,240)}catch(e){}
+  aiHist.unshift({id:Date.now()+'',dt:today(),lc:$('a-lc').value,res:r,th});aiHist=aiHist.slice(0,30);saveKey('swc-ai',aiHist);alist();
+ }catch(e){const c=e&&e.code;$('a-big').textContent='—';$('a-sub').textContent='';
+  amsg(c==='cancelled'?'已停止':c==='not_granted'?'未允許使用 Claude，無法判讀':c==='rate_limited'?'使用太頻繁或已達用量上限，請稍後再試':c==='image_rejected'?'照片格式或大小不支援，請換一張':c==='refused'?'這張照片無法判讀':c==='invalid_json'?'回覆格式有誤，請再按一次判讀':'判讀失敗，請稍後再試')}
+ $('a-go').disabled=false;$('a-stop').hidden=true;
+});
+$('a-stop').addEventListener('click',()=>aiCtl&&aiCtl.abort());
+$('a-copy').addEventListener('click',e=>aiRes&&copy(aiText(aiRes),e.target));
+$('a-def').addEventListener('click',async()=>{if(!aiRes)return;const photos=[];for(const f of aiFiles){try{photos.push(await shrink(f.file,800))}catch(e){}}
+ const r=Object.assign(blank('self'),{id:Date.now()+''+Math.random().toString(36).slice(2,6),wk:'職安巡查（影像判讀）',lc:$('a-lc').value,tm:'施工中',items:aiRes.findings.map(f=>({n:String(f.issue||''),s:String(f.rule||''),d:'',m:String(f.action||''),r:'不合格'})),df:aiRes.findings.map(f=>`${f.issue}：${f.action}`).join('\n'),rs:'不合格，須改善後複查',photos,at:stamp()});
+ chk.unshift(r);if(!persist()){chk.shift();return amsg('儲存空間不足，請刪除部分舊資料')}hcount();amsg('已轉入缺失改善紀錄，可在那裡開改善通知單');});
+function alist(){$('a-list').innerHTML=aiHist.length?aiHist.map(h=>{const k=RISK[h.res.risk]||RISK.low;return `<div class="rec" style="display:grid;grid-template-columns:${h.th?'72px ':''}1fr;gap:10px">${h.th&&/^data:image\/jpeg;base64,/.test(h.th)?`<img src="${h.th}" alt="" style="width:72px;height:72px;object-fit:cover;border-radius:6px">`:''}<div><h3>${t(h.lc||'未填位置')}</h3><time><span class="tag ${k[0]}">${k[1]}</span>${t(h.dt)}　${(h.res.findings||[]).length} 項</time><pre>${t(h.res.summary||'')}</pre></div></div>`}).join(''):'<p class="note">還沒有判讀紀錄。</p>'}
+alist();
+
+/* ===== 共用資料同步（Google Apps Script 後台）===== */
+const API=typeof window.SWC_API==='string'&&/^https:\/\/script\.google\.com\/macros\/s\/[\w-]+\/exec$/.test(window.SWC_API)?window.SWC_API:'';
+const SH={'swc-chk':'chk','swc-daily':'daily','swc-plan':'plan','swc-osh':'osh'};
+const ROLE={sup:'監造單位',con:'施工廠商',own:'業主'};
+let me=store.get('swc-me',null),sent=store.get('swc-sent',{}),since=+store.get('swc-since',0)||0,busy=false,again=false,pend=new Set();
+const pcache=new Map(),rev=new Map();
+const fnv=s=>{let h=0x811c9dc5;for(let i=0;i<s.length;i++){h^=s.charCodeAt(i);h=Math.imul(h,16777619)}return (h>>>0).toString(36)};
+const rawSet=Storage.prototype.setItem;
+const keep=(k,v)=>{try{rawSet.call(localStorage,k,JSON.stringify(v))}catch(e){}};
+async function call(o){const r=await fetch(API,{method:'POST',body:JSON.stringify({...o,code:me&&me.code,by:me&&me.name})});const j=await r.json();if(!j.ok){const e=new Error(j.err||'error');e.code=j.err;throw e}return j}
+const sbar=(t,cls)=>{const b=$('sync');if(!b)return;b.hidden=false;b.className='syncbar'+(cls?' '+cls:'');b.textContent=t};
+const roleLine=()=>me?`${ROLE[me.role]}・${me.name}`:'';
+function arrOf(k){return k==='swc-chk'?chk:k==='swc-daily'?daily:k==='swc-plan'?plans:osh}
+function setArr(k,a){if(k==='swc-chk')chk=a;else if(k==='swc-daily')daily=a;else if(k==='swc-plan'){const id=pl&&pl.id;plans=a;pl=plans.find(p=>p.id===id)||plans[0]||null}else osh=a}
+function redraw(){try{klist()}catch(e){}try{ylist()}catch(e){}try{popts();pdraw()}catch(e){}try{olist()}catch(e){}try{hcount();if(document.body.dataset.v==='defect')flist()}catch(e){}}
+async function upPhotos(o){
+ if(typeof o==='string')return o;
+ if(Array.isArray(o)){for(let i=0;i<o.length;i++)o[i]=await upPh(o[i]);return o}
+ if(o&&typeof o==='object'){for(const k of Object.keys(o))o[k]=await upPh(o[k]);return o}
+ return o;
+}
+async function upPh(v){if(typeof v==='string'&&/^data:image\/(jpeg|png);base64,/.test(v)){const h=fnv(v)+v.length;if(rev.has(h))return 'drv:'+rev.get(h);const j=await call({a:'photo_put',data:v});pcache.set(j.id,v);rev.set(h,j.id);return 'drv:'+j.id}return upPhotos(v)}
+async function push(){
+ for(const k of [...pend]){pend.delete(k);const col=SH[k],arr=arrOf(k),s=sent[col]||(sent[col]={}),ids=new Set();
+  for(const r of arr){if(!r||!r.id)continue;ids.add(r.id);const h=fnv(JSON.stringify(r));if(s[r.id]===h)continue;
+   await upPhotos(r);const json=JSON.stringify(r);await call({a:'put',col,json});s[r.id]=fnv(json);keep(k,arr);keep('swc-sent',sent)}
+  for(const id of Object.keys(s))if(!ids.has(id)){await call({a:'del',col,id});delete s[id];keep('swc-sent',sent)}
+ }
+}
+async function pull(){
+ const j=await call({a:'list',since:Math.max(0,since-60000)});let changed=false;
+ for(const [k,col] of Object.entries(SH)){const L=j.cols[col]||[];if(!L.length)continue;let arr=arrOf(k).slice();const s=sent[col]||(sent[col]={});
+  for(const x of L){const i=arr.findIndex(r=>r&&r.id===x.id);
+   if(x.deleted){if(i>=0){arr.splice(i,1);changed=true}delete s[x.id];continue}
+   let r;try{r=JSON.parse(x.json)}catch(e){continue}const h=fnv(JSON.stringify(r));if(s[x.id]===h&&i>=0)continue;
+   s[x.id]=h;if(i>=0)arr[i]=r;else arr.push(r);changed=true}
+  if(k!=='swc-plan')arr.sort((a,b)=>String(b.id).localeCompare(String(a.id),'en',{numeric:true}));
+  setArr(k,arr);keep(k,arr)}
+ since=j.now;keep('swc-since',since);keep('swc-sent',sent);if(changed)redraw();
+}
+async function sync(){
+ if(!API||!me)return;if(busy){again=true;return}busy=true;
+ try{if(navigator.onLine===false)throw new Error('offline');await push();await pull();
+  const t=new Date();sbar(`● 已同步　${roleLine()}　${String(t.getHours()).padStart(2,'0')}:${String(t.getMinutes()).padStart(2,'0')}`)}
+ catch(e){const c=e.code;
+  if(c==='forbidden'){sbar(`你的身分（${ROLE[me.role]}）不能修改這筆資料，已還原成雲端版本`,'bad');pend.clear();for(const col of Object.values(SH))sent[col]={};since=0;keep('swc-sent',sent);busy=false;try{await pull()}catch(x){}}
+  else if(c==='bad_code'){sbar('身分代碼已失效，請重新登入','bad');me=null;keep('swc-me',null);showLogin()}
+  else if(c==='too_big')sbar('這筆資料太大，無法上傳：請減少照片或文字','bad');
+  else sbar(`尚未同步（${navigator.onLine===false?'目前離線':'連線失敗'}），資料已存在本機，連線後會自動上傳`,'warn')}
+ busy=false;if(again){again=false;sync()}
+}
+let tq=null;
+if(API){
+ Storage.prototype.setItem=function(k,v){rawSet.call(this,k,v);if(this===localStorage&&SH[k]&&me&&me.role!=='own'){pend.add(k);clearTimeout(tq);tq=setTimeout(sync,400)}};
+ if(me)for(const k of Object.keys(SH))pend.add(k);
+}
+async function getPhotos(ids){const need=ids.filter(id=>!pcache.has(id));for(let i=0;i<need.length;i+=6){const j=await call({a:'photo_get',ids:need.slice(i,i+6)});for(const [id,d] of Object.entries(j.photos||{}))if(/^data:image\/(jpeg|png);base64,/.test(d))pcache.set(id,d)}}
+async function hydrate(root){if(!API||!me)return;const imgs=[...root.querySelectorAll('img')].filter(i=>(i.getAttribute('src')||'').startsWith('drv:'));if(!imgs.length)return;
+ try{await getPhotos([...new Set(imgs.map(i=>i.getAttribute('src').slice(4)))])}catch(e){}
+ for(const i of imgs){const d=pcache.get(i.getAttribute('src').slice(4));if(d)i.src=d}}
+window.swcHydrate=hydrate;
+window.swcImg=async s=>{if(typeof s==='string'&&s.startsWith('drv:')&&API&&me){try{await getPhotos([s.slice(4)])}catch(e){}return pcache.get(s.slice(4))||''}return s};
+let ht=null;new MutationObserver(()=>{clearTimeout(ht);ht=setTimeout(()=>hydrate(document),50)}).observe(document.body,{subtree:true,childList:true,attributes:true,attributeFilter:['src']});
+function applyRole(){document.body.dataset.role=me?me.role:'';$('lg-who').textContent=me?`目前身分：${roleLine()}`:''}
+function showLogin(){$('login').hidden=false;$('lg-name').value=(me&&me.name)||store.get('swc-lastname','')||''}
+$('lg-go').addEventListener('click',async()=>{const name=$('lg-name').value.trim(),code=$('lg-code').value.trim();if(!name)return $('lg-msg').textContent='請填姓名（會記在紀錄上）';if(code.length<8)return $('lg-msg').textContent='請輸入身分代碼';
+ $('lg-go').disabled=true;$('lg-msg').textContent='驗證中…';
+ try{const r=await fetch(API,{method:'POST',body:JSON.stringify({a:'login',code})});const j=await r.json();
+  if(!j.ok){$('lg-msg').textContent=j.err==='bad_code'?'代碼不正確':'登入失敗，請稍後再試'}
+  else{me={name,code,role:j.role};keep('swc-me',me);keep('swc-lastname',name);$('login').hidden=true;$('lg-code').value='';applyRole();for(const k of Object.keys(SH))pend.add(k);sync()}}
+ catch(e){$('lg-msg').textContent='無法連線，請確認網路'}
+ $('lg-go').disabled=false});
+$('lg-out').addEventListener('click',()=>{me=null;keep('swc-me',null);applyRole();showLogin()});
+if(API){$('lg-box').hidden=false;applyRole();if(!me)showLogin();else{sbar('同步中…　'+roleLine());sync()}
+ setInterval(sync,120000);addEventListener('online',sync);document.addEventListener('visibilitychange',()=>{if(!document.hidden)sync()})}
+if(!window.claude){document.body.classList.add('noclaude');const w=$('h-wx');if(w){w.href='https://www.cwa.gov.tw/V8/C/W/County/County.html?CID=10004';w.target='_blank';w.rel='noopener';$('h-wxt').textContent='天氣預報（中央氣象署 新竹縣）';$('h-wxs').textContent='颱風、豪雨時請同時注意水保署土石流防災資訊網';$('h-wxd').innerHTML=''}}
+
+
+/* routing */
+const TT={home:'',weather:'天氣與防災',calc:'水土保持計算',daily:'工程每日紀錄',check:'自主檢查表',inspect:'監造紀錄表',defect:'缺失改善紀錄',plan:'平面圖巡查',osh:'職安巡檢',ai:'職安影像判讀',log:'紀錄與備份',rain:'降雨強度',peak:'洪峰流量',ditch:'排水斷面',pond:'滯洪沉砂池',wall:'擋土牆穩定',usle:'土壤流失',slope:'坡度分級'};
+const CALC=['rain','peak','ditch','pond','wall','usle','slope'];
+let lastV='';
+function route(){const h=location.hash.slice(1),k=h in TT?h:'home',sec=k==='inspect'?'check':k;
+ document.querySelectorAll('section.tool').forEach(x=>x.classList.toggle('on',x.id==='t-'+sec));
+ document.body.dataset.v=k;$('vt').textContent=TT[k];
+ const up=CALC.includes(k)?'calc':'home';$('back').href='#'+up;$('back').textContent=up==='calc'?'‹ 水保計算':'‹ 首頁';
+ if(k==='check'||k==='inspect'){const kind=k==='inspect'?'sup':'self';if(cur.kind!==kind){cur=blank(kind);fill()}$('k-fl').value=kind;klist()}
+ if(k==='defect')flist();
+ if(k==='plan')pdraw();
+ if(k==='osh')olist();
+ if(k!==lastV)window.scrollTo(0,0);lastV=k;hcount();
+}
+addEventListener('hashchange',route);route();
+}
+</script>
+</body>
+</html>
