@@ -129,6 +129,7 @@ th{color:var(--mut);font-weight:500}
 </style>
 <section class="tool" id="t-home">
  <a class="wxcard lv-normal" id="h-wx" href="#weather"><b id="h-wxt">天氣與防災</b><small id="h-wxs"></small><span class="days" id="h-wxd"></span></a>
+ <a class="heatcard hl0" id="h-heat" href="#heat"><span><b id="h-heatt">熱危害預警</b><br><small id="h-heats">讀取中…</small></span><span aria-hidden="true">›</span></a>
  <div class="cards">
   <a class="card" href="#calc"><i style="--c:#0b6fa8">算</i><span><b>水土保持計算</b><small>降雨強度・洪峰流量・排水斷面・滯洪沉砂池・擋土牆・土壤流失・坡度</small></span></a>
   <a class="card" href="#daily"><i style="--c:#6b4c33">日</i><span><b>工程每日紀錄</b><small>天氣・出工人數・機具・今日施作・異常待處理・照片・Excel 匯出</small></span></a>
@@ -138,6 +139,7 @@ th{color:var(--mut);font-weight:500}
   <a class="card" href="#plan"><i style="--c:#8a6a1e">圖</i><span><b>平面圖巡查</b><small>在平面圖上點位置記問題・照片・追蹤改善</small></span></a>
   <a class="card" href="#osh"><i style="--c:#c25a00">安</i><span><b>職安巡檢</b><small>出發前・現場・離場三階段逐項打勾・缺失甲乙丙分級・立即停工提醒・常見錯誤速查・PDF</small></span></a>
   <a class="card" href="#ai"><i style="--c:#7a2e8a">影</i><span><b>職安影像判讀</b><small>拍照或監視器截圖・AI 判讀墜落、倒崩塌、機具、溪流水位等職安問題・轉入缺失紀錄</small></span></a>
+  <a class="card" href="#mtg"><i style="--c:#2f6f73">會</i><span><b>會議紀錄</b><small>施工協調會議・工具箱會議（勤前教育）・協議組織會議・一般會議・手機簽到・PDF</small></span></a>
   <a class="card" href="#log"><i style="--c:#5e5a55">存</i><span><b>紀錄與備份</b><small>計算紀錄・筆記・備份檔下載與還原</small></span></a>
  </div>
 </section>
@@ -158,6 +160,36 @@ th{color:var(--mut);font-weight:500}
 .gauge{height:14px;border-radius:7px;background:var(--line);overflow:hidden;margin:4px 0}.gauge i{display:block;height:100%;background:var(--water)}
 .gauge.hi i{background:#b86e00}.gauge.max i{background:#b3261e}
 .site{margin-top:22px;padding-top:6px;border-top:2px solid var(--line)}
+</style>
+<section class="tool" id="t-heat">
+ <h2>熱危害預警</h2>
+ <p class="lead">依勞動部「高氣溫作業熱危害預防指引」：以工區溫度與相對濕度算出熱指數，對照第一至第四級熱危害風險，並列出該級應採取的措施。</p>
+ <label class="hup"><input type="checkbox" id="ht-up"> 陽光直射下作業，或穿著不透氣、厚重防護衣（第一至第三級自動提升一級）</label>
+ <div class="hban" id="ht-ban"><b id="ht-big">讀取中…</b><small id="ht-sub"></small></div>
+ <h3 style="margin-top:16px">今日作業時段（06–18 時）</h3>
+ <div class="hhrs" id="ht-hrs"></div>
+ <h3 style="margin-top:16px">未來 7 天（每日最高）</h3>
+ <div class="hdays" id="ht-days"></div>
+ <h3 style="margin-top:16px" id="ht-mt">應採取的措施</h3>
+ <ul class="hmeas" id="ht-meas"></ul>
+ <details class="tip" style="margin-top:12px"><summary>熱疾病緊急處置</summary><p>出現頭暈、噁心、抽筋、大量出汗或停止流汗、意識不清：立即停止作業，移到陰涼處，鬆開衣物，用水擦拭身體並搧風降溫，意識清楚者小口補充水分或電解質飲料。意識不清、體溫很高或停止流汗，立刻撥 119，並持續降溫直到救護車抵達。</p></details>
+ <details class="tip"><summary>熱危害風險等級對照（附表二）</summary><p>第一級：熱指數 26.7 以上，未達 32.2<br>第二級：32.2 以上，未達 40.6<br>第三級：40.6 以上，未達 54.4<br>第四級：54.4 以上<br>陽光直射或穿著不透氣、厚重防護衣作業時，第一至第三級提升一級。氣象署發布高溫資訊（36°C 以上）時，通常已達第三級以上。</p></details>
+ <p class="note" id="ht-src"></p>
+ <p class="note">官方查詢：<a href="https://hiosha.osha.gov.tw/" target="_blank" rel="noopener">勞動部職安署 高氣溫作業防護資訊網</a>（可定位查詢工區熱指數）</p>
+</section>
+<style>
+.hup{display:flex;gap:8px;align-items:flex-start;font-size:15px;margin:10px 0}
+.hup input{width:22px;height:22px;flex:none;margin-top:1px}
+.hban{padding:16px;border-radius:12px;color:#fff;background:var(--hl,#5e7f5e)}.hban b{font-size:22px;display:block}.hban small{display:block;margin-top:4px;font-size:14px;opacity:.95}
+.hl0{--hl:#5e7f5e}.hl1{--hl:#b8962e}.hl2{--hl:#d07a1a}.hl3{--hl:#c4441c}.hl4{--hl:#8e1d1d}
+.hhrs{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px}
+.hhrs span{border-radius:8px;padding:6px 2px;text-align:center;font-size:12px;color:#fff;background:var(--hl)}
+.hhrs span b{display:block;font-size:14px}
+.hdays{display:grid;gap:6px}.hdays div{display:grid;grid-template-columns:5.5em 1fr auto;gap:8px;align-items:center;padding:8px 10px;border-radius:10px;background:var(--card)}
+.hdays i{font-style:normal;color:#fff;border-radius:999px;padding:2px 10px;font-size:13px;background:var(--hl)}
+.hmeas{margin:6px 0 0 1.2em;padding:0;line-height:1.7}.hmeas li{margin-bottom:4px}
+.heatcard{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:12px 16px;border-radius:14px;margin-bottom:12px;text-decoration:none;color:#fff;background:var(--hl,#5e7f5e)}
+.heatcard b{font-size:17px}.heatcard small{font-size:13px;opacity:.95}
 </style>
 <section class="tool" id="t-weather">
  <div class="wxban lv-normal" id="w2-ban"><b id="w2-hl">讀取中…</b><span id="w2-up"></span></div>
@@ -582,6 +614,67 @@ h3.k{font-size:18px;margin:22px 0 6px}
  <div id="a-list"></div>
 </section>
 
+<section class="tool" id="t-mtg">
+ <h2>會議紀錄</h2>
+ <p class="lead">依會議種類切換格式：施工協調會議（本案樣板）、工具箱會議（勤前教育）、協議組織會議（職安法第 27 條）及一般會議。出席人員可在手機上直接簽名，輸出 PDF 含簽到表。</p>
+ <div class="seg mseg" role="group" aria-label="會議種類" id="g-types"></div>
+ <div class="grid">
+  <div>
+   <div class="fields">
+    <label class="w"><span>工程名稱</span><input id="g-pj"></label>
+    <label class="w" id="g-tiw"><span>會議名稱</span><input id="g-ti" placeholder="例：第 3 次施工協調會議"></label>
+    <label><span>日期</span><input id="g-dt" type="date"></label>
+    <label><span>地點</span><input id="g-loc"></label>
+    <label><span>開始時間</span><input id="g-st" type="time"></label>
+    <label><span>結束時間</span><input id="g-et" type="time"></label>
+    <label><span id="g-hostl">主持人</span><input id="g-host"></label>
+    <label><span>紀錄</span><input id="g-rec"></label>
+   </div>
+   <div id="g-body" style="margin-top:14px"></div>
+  </div>
+  <div>
+   <div class="out">
+    <h3 id="g-atth">參加單位及人員</h3>
+    <div id="g-att"></div>
+    <div class="btns" style="margin-top:8px"><button type="button" class="ghost" id="g-addatt">新增</button><button type="button" class="ghost" id="g-defu">設為此類會議預設單位</button></div>
+    <label class="w" style="display:block;margin-top:12px"><span>會議照片（可多張）</span><input id="g-pf" type="file" accept="image/jpeg,image/png" multiple capture="environment"></label>
+    <div class="ph" id="g-ph"></div>
+    <div class="btns" style="margin-top:12px"><button type="button" id="g-save">儲存</button><button type="button" class="ghost" id="g-pdf">會議紀錄 PDF</button><button type="button" class="ghost" id="g-copy">複製文字</button><button type="button" class="ghost" id="g-new">新紀錄</button></div>
+    <p class="note" id="g-msg" role="status"></p>
+   </div>
+   <h3 style="margin-top:20px">已存紀錄</h3>
+   <div id="g-list"></div>
+  </div>
+ </div>
+ <div class="sgm" id="g-sgm" hidden><div class="sgbox"><b id="g-sgt">請簽名</b><canvas id="g-sgc" width="600" height="240"></canvas><div class="btns"><button type="button" id="g-sgok">完成</button><button type="button" class="ghost" id="g-sgclr">清除</button><button type="button" class="ghost" id="g-sgx">取消</button></div></div></div>
+</section>
+<style>
+.mseg{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0 14px}
+.mseg button{flex:1 1 auto;min-height:44px}
+.gsec{background:var(--card);border-radius:12px;padding:12px;margin-bottom:12px}
+.gsec h3{font-size:16px;margin-bottom:8px}
+.gck{display:grid;grid-template-columns:repeat(auto-fill,minmax(9.5em,1fr));gap:6px}
+.gck label{display:flex;gap:6px;align-items:center;font-size:14px;padding:6px 8px;border:1px solid var(--line);border-radius:8px;background:var(--bg,#fff)}
+.gck input{width:20px;height:20px;flex:none}
+.gitem{border-top:1px solid var(--line);padding:10px 0;display:grid;gap:6px}
+.gitem:first-of-type{border-top:0}
+.gitem textarea,.gitem input{width:100%}
+.gitem .r2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) auto;gap:6px;align-items:end}
+.gorg{border-top:1px solid var(--line);padding:8px 0}
+.gorg>label{display:flex;gap:8px;align-items:flex-start;font-size:14px;font-weight:600}
+.gorg>label input{width:20px;height:20px;flex:none;margin-top:2px}
+.gorg .gx{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);gap:6px;margin:6px 0 0 28px}
+.gatt{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr) 84px 30px;gap:6px;align-items:center;padding:6px 0;border-top:1px solid var(--line)}
+.gatt:first-child{border-top:0}
+.gatt input{min-width:0}
+.gatt .sgb{min-height:44px;padding:0;border:1px dashed var(--line);background:#fff;color:#555;border-radius:8px;font-size:13px;overflow:hidden}
+.gatt .sgb img{width:100%;height:40px;object-fit:contain;display:block}
+.gatt .x{min-height:44px;padding:0;background:transparent;color:var(--mut);border:0;font-size:18px}
+.sgm{position:fixed;inset:0;z-index:70;background:#000b;display:grid;place-items:center;padding:12px}.sgm[hidden]{display:none}
+.sgbox{background:#fff;color:#000;border-radius:14px;padding:14px;width:min(640px,100%);display:grid;gap:10px}
+.sgbox canvas{width:100%;height:auto;border:1px solid #999;border-radius:8px;touch-action:none;background:#fff}
+body[data-role=own] #t-mtg :is(#g-save,#g-addatt,#g-defu,[data-gdel]){display:none}
+</style>
 <section class="tool" id="t-log">
  <h2>紀錄與備份</h2>
  <p class="lead">存下的計算與現場筆記。資料只存在這台裝置，換手機前請下載備份檔（含檢查表、每日紀錄、平面圖）。</p>
@@ -738,7 +831,7 @@ $('p-chips').addEventListener('click',e=>{const b=e.target.closest('button');if(
 /* inputs remembered */
 const saved=store.get('swc-in',{});
 document.querySelectorAll('main input[id],main select[id]').forEach(el=>{
- if(/^(n-|k-|y-|m-|f-|a-|o-|lg-|w2-)/.test(el.id)||el.type==='file')return;
+ if(/^(n-|k-|y-|m-|f-|a-|o-|lg-|w2-|g-|ht-)/.test(el.id)||el.type==='file')return;
  if(saved[el.id]!=null)el.value=saved[el.id];
  el.addEventListener('input',()=>{
   if(el.id==='s-p'||el.id==='s-d'){/* direct entries override each other */ if(el.id==='s-p'&&el.value)$('s-d').value='';if(el.id==='s-d'&&el.value)$('s-p').value=''}
@@ -1275,7 +1368,7 @@ document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)r
 });
 
 /* ===== backup file ===== */
-const bundle=()=>JSON.stringify({app:'swc-toolbox',v:2,at:stamp(),recs,saved,chk,daily,plans,osh});
+const bundle=()=>JSON.stringify({app:'swc-toolbox',v:2,at:stamp(),recs,saved,chk,daily,plans,osh,mtg});
 $('n-dl').addEventListener('click',()=>saveFile(fname(`水土保持工具箱備份 ${today()}`)+'.json',bundle(),msg));
 $('n-ul').addEventListener('change',async e=>{const f=e.target.files[0];if(!f)return;try{const d=JSON.parse(await f.text());merge(d);msg('已從備份檔還原並合併資料')}catch(err){msg('備份檔格式不正確')}e.target.value=''});
 function merge(d){
@@ -1283,13 +1376,15 @@ function merge(d){
  (d.chk||[]).forEach(r=>{if(r){r.photos=imgs(r.photos);r.sg1=one(r.sg1);r.sg2=one(r.sg2)}});
  (d.daily||[]).forEach(r=>{if(r)r.photos=imgs(r.photos)});
  (d.osh||[]).forEach(r=>{if(r)r.photos=imgs(r.photos)});
+ (d.mtg||[]).forEach(r=>{if(r){r.photos=imgs(r.photos);if(Array.isArray(r.att))r.att.forEach(a=>{if(a)a.sg=one(a.sg)})}});
  d.plans=(d.plans||[]).filter(p=>p&&ok(p.img)&&Array.isArray(p.pins));d.plans.forEach(p=>p.pins.forEach(x=>{x.ph=imgs(x.ph);x.x=+x.x||0;x.y=+x.y||0}));
  const mergeIn=(cur,inc,ok)=>{if(!Array.isArray(inc))return cur;const h=new Set(cur.map(r=>r.id));return [...inc.filter(r=>r&&r.id&&ok(r)&&!h.has(r.id)),...cur]};
  recs=mergeIn(recs,d.recs,r=>typeof r.title==='string');store.set('swc-rec',recs);list();
  chk=mergeIn(chk,d.chk,r=>Array.isArray(r.items));persist();klist();
  daily=mergeIn(daily,d.daily,r=>Array.isArray(r.man)&&Array.isArray(r.eq));saveKey('swc-daily',daily);ylist();
  plans=mergeIn(plans,d.plans,r=>Array.isArray(r.pins)&&typeof r.img==='string'&&r.img.startsWith('data:image/'));saveKey('swc-plan',plans);pl=pl||plans[0]||null;popts();pdraw();
- osh=mergeIn(osh,d.osh,r=>Array.isArray(r.items));osave();olist();hcount();
+ osh=mergeIn(osh,d.osh,r=>Array.isArray(r.items));osave();olist();
+ mtg=mergeIn(mtg,d.mtg,r=>Array.isArray(r.att)&&r.type in MT);gsaveK();glist();hcount();
 }
 
 /* ===== weather (db) ===== */
@@ -1297,7 +1392,8 @@ let wdb=null,wx=null,sites=null;
 const LV={normal:['lv-normal','正常'],watch:['lv-watch','注意'],alert:['lv-alert','警戒']};
 const w2msg=t=>{$('w2-msg').textContent=t};
 const t=s=>esc(s==null?'':s);
-function wrender(){
+function wrender(){try{if(typeof hrender==='function')setTimeout(hrender,0)}catch(e){}
+
  const card=$('h-wx');
  if(!wx){card.className='wxcard lv-normal';$('h-wxt').textContent=wdb===false?'天氣與防災：此檢視無法讀取':'天氣與防災：等待第一次更新';$('h-wxs').textContent='排程每天更新 3 次';$('h-wxd').innerHTML='';
   $('w2-hl').textContent=wdb===false?'這個檢視無法讀取天氣資料，請在 claude.ai 登入後開啟':'尚無資料，等待排程第一次更新';return}
@@ -1383,9 +1479,61 @@ $('a-def').addEventListener('click',async()=>{if(!aiRes)return;const photos=[];f
 function alist(){$('a-list').innerHTML=aiHist.length?aiHist.map(h=>{const k=RISK[h.res.risk]||RISK.low;return `<div class="rec" style="display:grid;grid-template-columns:${h.th?'72px ':''}1fr;gap:10px">${h.th&&/^data:image\/jpeg;base64,/.test(h.th)?`<img src="${h.th}" alt="" style="width:72px;height:72px;object-fit:cover;border-radius:6px">`:''}<div><h3>${t(h.lc||'未填位置')}</h3><time><span class="tag ${k[0]}">${k[1]}</span>${t(h.dt)}　${(h.res.findings||[]).length} 項</time><pre>${t(h.res.summary||'')}</pre></div></div>`}).join(''):'<p class="note">還沒有判讀紀錄。</p>'}
 alist();
 
+/* heat */
+/* ===== 熱危害預警（高氣溫作業熱危害預防指引）===== */
+const HLOC={lat:24.74,lon:121.03,name:'新竹縣寶山鄉'};
+const HLV=['未達第一級','第一級','第二級','第三級','第四級'];
+const HNOTE=['熱指數未達 26.7，一般作業','基本防護：重體力作業時提高警覺','實施危害預防措施並提升危害認知','避免高溫時段戶外作業，注意勞工身體狀況','應避免戶外作業，必要時加強緊急應變'];
+const HMEAS=[
+ ['依天候正常作業，仍備妥飲用水。'],
+ ['現場提供飲用水與電解質，每 15–20 分鐘補充一杯，不要等口渴才喝。','穿淺色、寬鬆、透氣排汗工作服，戴透氣遮陽帽。','設置鄰近、有遮陽的休息場所。','作業前與作業中派員巡視，留意勞工身體狀況。','重體力作業（如搬運預鑄塊、人工開挖）每小時至少休息 20 分鐘。'],
+ ['第一級各項措施全部落實。','新進或休假回來的勞工實施熱適應，第一天約一半工作量，再逐日增加。','調整作業時間，混凝土澆置等重體力作業排在上午或傍晚。','增加巡視頻率，現場備冰水、毛巾。','重體力作業每小時至少休息 20 分鐘。'],
+ ['第二級各項措施全部落實。','避免在高溫時段（約 11:00–14:00）從事戶外作業，改排其他時段。','採二人一組互相留意，出現頭暈、噁心立即休息。','注意勞工身體狀況（必要時量體溫、心跳），身體不適者暫停作業。','休息場所加設風扇或噴霧降溫；必要時使用降溫背心等防護具。'],
+ ['應避免戶外作業；除緊急搶修外，停止重體力作業與穿著不透氣防護衣之作業。','必須作業時：設遮陽並以風扇或噴霧降溫，休息場所要有降溫設備並提供充足飲用水（職安設施規則第 303 條之 1）。','縮短連續作業時間、增加休息次數，專人全程監看。','加強緊急應變：確認急救人員、冰敷用品、聯絡電話與送醫路線。']];
+function hiC(tc,rh){const T=tc*9/5+32;let hi=0.5*(T+61+(T-68)*1.2+rh*0.094);
+ if((hi+T)/2>=80){hi=-42.379+2.04901523*T+10.14333127*rh-.22475541*T*rh-.00683783*T*T-.05481717*rh*rh+.00122874*T*T*rh+.00085282*T*rh*rh-.00000199*T*T*rh*rh;
+  if(rh<13&&T>=80&&T<=112)hi-=((13-rh)/4)*Math.sqrt((17-Math.abs(T-95))/17);if(rh>85&&T>=80&&T<=87)hi+=((rh-85)/10)*((87-T)/5)}
+ return (hi-32)*5/9}
+const hlev=c=>c>=54.4?4:c>=40.6?3:c>=32.2?2:c>=26.7?1:0;
+const hup=l=>$('ht-up')&&$('ht-up').checked&&l>=1&&l<=3?l+1:l;
+let hdata=null,hsrc='',htried=false;
+try{$('ht-up').checked=store.get('swc-hup',true)}catch(e){}
+$('ht-up').addEventListener('change',()=>{keep2('swc-hup',$('ht-up').checked);hrender()});
+function keep2(k,v){try{Storage.prototype.setItem.call(localStorage,k,JSON.stringify(v))}catch(e){}}
+async function hload(){
+ htried=true;
+ try{const c=new AbortController(),t=setTimeout(()=>c.abort(),9000);
+  const r=await fetch(`https://api.open-meteo.com/v1/forecast?latitude=${HLOC.lat}&longitude=${HLOC.lon}&hourly=temperature_2m,relative_humidity_2m&timezone=Asia%2FTaipei&forecast_days=7`,{signal:c.signal});clearTimeout(t);
+  const j=await r.json();const H=j.hourly;if(!H||!Array.isArray(H.time))throw 0;
+  hdata=H.time.map((dt,i)=>({dt,t:+H.temperature_2m[i],rh:+H.relative_humidity_2m[i]})).filter(x=>isFinite(x.t)&&isFinite(x.rh));
+  hsrc=`資料：Open-Meteo 數值預報（${HLOC.name} 附近網格），${new Date().toLocaleString('zh-TW',{hour12:false})} 讀取。正式判定請以勞動部高氣溫作業防護資訊網為準。`}
+ catch(e){hdata=null}
+ hrender()}
+function hfromWx(){try{const h=typeof wx!=='undefined'&&wx&&wx.heat;if(h&&Array.isArray(h.hours)&&h.hours.length){hsrc=`資料：${String(h.src||'中央氣象署鄉鎮預報')}（${String(h.updated||'')} 更新）。正式判定請以勞動部高氣溫作業防護資訊網為準。`;return h.hours.map(x=>({dt:String(x.dt),t:+x.t,rh:+x.rh})).filter(x=>isFinite(x.t)&&isFinite(x.rh))}}catch(e){}return null}
+function hrender(){
+ const D=hdata||hfromWx();const ban=$('ht-ban'),hc=$('h-heat');
+ if(!D){const msg=htried?'目前無法取得預報資料':'讀取中…';$('ht-big').textContent=msg;$('ht-sub').textContent='請改用下方勞動部高氣溫作業防護資訊網查詢';ban.className='hban hl0';$('ht-hrs').innerHTML='';$('ht-days').innerHTML='';$('ht-meas').innerHTML='';if(hc){hc.className='heatcard hl0';$('h-heatt').textContent='熱危害預警';$('h-heats').textContent=msg}$('ht-src').textContent='';return}
+ const rows=D.map(x=>{const hi=hiC(x.t,x.rh);return {...x,day:x.dt.slice(0,10),h:+x.dt.slice(11,13),hi,lv:hup(hlev(hi)),base:hlev(hi)}}).filter(x=>x.h>=6&&x.h<=18);
+ const days=[...new Set(rows.map(x=>x.day))].sort().slice(0,7),td=today();
+ const dayMax=d=>rows.filter(x=>x.day===d).reduce((a,b)=>b.hi>a.hi?b:a,{hi:-99,lv:0});
+ const cur=days.includes(td)?td:days[0];const m=dayMax(cur),lv=m.lv;
+ const now=new Date().getHours(),nowR=rows.find(x=>x.day===td&&x.h===now);
+ ban.className='hban hl'+lv;$('ht-big').textContent=`${cur===td?'今日':cur.slice(5)} 最高 ${HLV[lv]}`;
+ $('ht-sub').textContent=`最高熱指數 ${m.hi.toFixed(1)}（${String(m.h).padStart(2,'0')} 時，氣溫 ${m.t.toFixed(1)}°C、濕度 ${Math.round(m.rh)}%）${lv>m.base?'，已依陽光直射提升一級':''}${nowR?`｜目前 ${HLV[nowR.lv]}（熱指數 ${nowR.hi.toFixed(1)}）`:''}。${HNOTE[lv]}`;
+ $('ht-hrs').innerHTML=rows.filter(x=>x.day===cur&&x.h%2===0).map(x=>`<span class="hl${x.lv}"><b>${String(x.h).padStart(2,'0')}</b>${x.hi.toFixed(0)}<br>${x.lv?x.lv+'級':'—'}</span>`).join('');
+ const W='日一二三四五六';
+ $('ht-days').innerHTML=days.map(d=>{const x=dayMax(d),dt=new Date(d+'T12:00:00');return `<div><b>${d.slice(5).replace('-','/')}（${W[dt.getDay()]}）</b><span>熱指數 ${x.hi.toFixed(1)}・${x.t.toFixed(0)}°C／${Math.round(x.rh)}%</span><i class="hl${x.lv}">${HLV[x.lv]}</i></div>`}).join('');
+ $('ht-mt').textContent=`${HLV[lv]}應採取的措施`;$('ht-meas').innerHTML=HMEAS[lv].map(t=>`<li>${esc(t)}</li>`).join('');
+ $('ht-src').textContent=hsrc;
+ if(hc){hc.className='heatcard hl'+lv;$('h-heatt').textContent=`熱危害 ${HLV[lv]}`;const nx=days.slice(1,3).map(d=>dayMax(d)).reduce((a,b)=>b.lv>a.lv?b:a,{lv:0});
+  $('h-heats').textContent=lv>=3?'今日避免 11–14 時戶外作業，點此看措施':lv>=1?`最高熱指數 ${m.hi.toFixed(0)}，點此看應採取措施`:nx.lv>=2?`未來兩天將達${HLV[nx.lv]}`:'今日無熱危害疑慮'}
+}
+function hTodayText(){const D=hdata||hfromWx();if(!D)return '';const td=today();const rows=D.filter(x=>x.dt.slice(0,10)===td&&+x.dt.slice(11,13)>=6&&+x.dt.slice(11,13)<=18).map(x=>{const hi=hiC(x.t,x.rh);return {hi,lv:hup(hlev(hi)),b:hlev(hi)}});if(!rows.length)return '';const m=rows.reduce((a,b)=>b.hi>a.hi?b:a);return `${HLV[m.lv]}（最高熱指數 ${m.hi.toFixed(1)}${m.lv>m.b?'，已依陽光直射提升一級':''}）`}
+hload();setInterval(hload,3*3600*1000);
+
 /* ===== 共用資料同步（Google Apps Script 後台）===== */
 const API=typeof window.SWC_API==='string'&&/^https:\/\/script\.google\.com\/macros\/s\/[\w-]+\/exec$/.test(window.SWC_API)?window.SWC_API:'';
-const SH={'swc-chk':'chk','swc-daily':'daily','swc-plan':'plan','swc-osh':'osh'};
+const SH={'swc-chk':'chk','swc-daily':'daily','swc-plan':'plan','swc-osh':'osh','swc-mtg':'mtg'};
 const ROLE={sup:'監造單位',con:'施工廠商',own:'業主'};
 let me=store.get('swc-me',null),sent=store.get('swc-sent',{}),since=+store.get('swc-since',0)||0,busy=false,again=false,pend=new Set();
 const pcache=new Map(),rev=new Map();
@@ -1395,9 +1543,9 @@ const keep=(k,v)=>{try{rawSet.call(localStorage,k,JSON.stringify(v))}catch(e){}}
 async function call(o){const r=await fetch(API,{method:'POST',body:JSON.stringify({...o,code:me&&me.code,by:me&&me.name})});const j=await r.json();if(!j.ok){const e=new Error(j.err||'error');e.code=j.err;throw e}return j}
 const sbar=(t,cls)=>{const b=$('sync');if(!b)return;b.hidden=false;b.className='syncbar'+(cls?' '+cls:'');b.textContent=t};
 const roleLine=()=>me?`${ROLE[me.role]}・${me.name}`:'';
-function arrOf(k){return k==='swc-chk'?chk:k==='swc-daily'?daily:k==='swc-plan'?plans:osh}
-function setArr(k,a){if(k==='swc-chk')chk=a;else if(k==='swc-daily')daily=a;else if(k==='swc-plan'){const id=pl&&pl.id;plans=a;pl=plans.find(p=>p.id===id)||plans[0]||null}else osh=a}
-function redraw(){try{klist()}catch(e){}try{ylist()}catch(e){}try{popts();pdraw()}catch(e){}try{olist()}catch(e){}try{hcount();if(document.body.dataset.v==='defect')flist()}catch(e){}}
+function arrOf(k){return k==='swc-chk'?chk:k==='swc-daily'?daily:k==='swc-plan'?plans:k==='swc-mtg'?mtg:osh}
+function setArr(k,a){if(k==='swc-chk')chk=a;else if(k==='swc-daily')daily=a;else if(k==='swc-plan'){const id=pl&&pl.id;plans=a;pl=plans.find(p=>p.id===id)||plans[0]||null}else if(k==='swc-mtg')mtg=a;else osh=a}
+function redraw(){try{klist()}catch(e){}try{ylist()}catch(e){}try{popts();pdraw()}catch(e){}try{olist()}catch(e){}try{glist()}catch(e){}try{hcount();if(document.body.dataset.v==='defect')flist()}catch(e){}}
 async function upPhotos(o){
  if(typeof o==='string')return o;
  if(Array.isArray(o)){for(let i=0;i<o.length;i++)o[i]=await upPh(o[i]);return o}
@@ -1446,7 +1594,7 @@ async function hydrate(root){if(!API||!me)return;const imgs=[...root.querySelect
 window.swcHydrate=hydrate;
 window.swcImg=async s=>{if(typeof s==='string'&&s.startsWith('drv:')&&API&&me){try{await getPhotos([s.slice(4)])}catch(e){}return pcache.get(s.slice(4))||''}return s};
 let ht=null;new MutationObserver(()=>{clearTimeout(ht);ht=setTimeout(()=>hydrate(document),50)}).observe(document.body,{subtree:true,childList:true,attributes:true,attributeFilter:['src']});
-function applyRole(){document.body.dataset.role=me?me.role:'';$('lg-who').textContent=me?`目前身分：${roleLine()}`:''}
+function applyRole(){setTimeout(()=>{try{grender()}catch(e){}},0);document.body.dataset.role=me?me.role:'';$('lg-who').textContent=me?`目前身分：${roleLine()}`:''}
 function showLogin(){$('login').hidden=false;$('lg-name').value=(me&&me.name)||store.get('swc-lastname','')||''}
 $('lg-go').addEventListener('click',async()=>{const name=$('lg-name').value.trim(),code=$('lg-code').value.trim();if(!name)return $('lg-msg').textContent='請填姓名（會記在紀錄上）';if(code.length<8)return $('lg-msg').textContent='請輸入身分代碼';
  $('lg-go').disabled=true;$('lg-msg').textContent='驗證中…';
@@ -1461,8 +1609,130 @@ if(API){$('lg-box').hidden=false;applyRole();if(!me)showLogin();else{sbar('同�
 if(!window.claude){document.body.classList.add('noclaude');const w=$('h-wx');if(w){w.href='https://www.cwa.gov.tw/V8/C/W/County/County.html?CID=10004';w.target='_blank';w.rel='noopener';$('h-wxt').textContent='天氣預報（中央氣象署 新竹縣）';$('h-wxs').textContent='颱風、豪雨時請同時注意水保署土石流防災資訊網';$('h-wxd').innerHTML=''}}
 
 
+
+/* ===== 會議紀錄 ===== */
+const MT={
+ coord:{n:'施工協調會議紀錄',s:'施工協調會議',host:'主持人',att:'unit',body:'items',ti:false,
+  units:['立法委員林思銘國會辦公室','新竹縣政府','新竹縣寶山鄉公所','農業部農村發展及水土保持署臺北分署','設計監造單位（永達技術顧問有限公司）','施工廠商（勇翔營造有限公司）','地方人士及地主']},
+ tbm:{n:'工具箱會議（勤前教育）紀錄表',s:'工具箱會議',host:'主持人（工地主任／職安人員）',att:'person',body:'tbm',ti:false,units:[]},
+ org:{n:'協議組織會議紀錄',s:'協議組織會議',host:'召集人（原事業單位）',att:'unit',body:'org',ti:false,
+  units:['原事業單位（勇翔營造有限公司）','承攬人','再承攬人','設計監造單位（永達技術顧問有限公司）']},
+ gen:{n:'會議紀錄',s:'一般會議',host:'主持人',att:'unit',body:'items',ti:true,units:['農業部農村發展及水土保持署臺北分署','設計監造單位（永達技術顧問有限公司）','施工廠商（勇翔營造有限公司）']}
+};
+const HZ=['墜落、滾落','感電','倒塌、崩塌（開挖）','物體飛落','被撞（車輛、機具）','被夾、被捲','溺水（臨水作業）','熱危害','吊掛作業','其他'];
+const MS=['安全帽帽帶扣緊','高處作業確實鉤掛安全帶','開挖擋土支撐已檢查','臨水作業穿救生衣','機具作業半徑管制、倒車有人指揮','吊掛區設警戒、吊具已檢查','臨時用電經漏電斷路器','定時補水與休息','開口與邊緣護欄完整','颱風豪雨撤離路線已告知'];
+const PPE=['安全帽','反光背心','安全鞋','手套','救生衣','安全帶','護目鏡','耳塞','口罩'];
+const ORG9=['安全衛生管理之實施及配合','勞工作業安全衛生及健康管理規範','動火、高架、開挖、爆破、高壓電活線等危險作業之管制','進入局限空間、危險物及有害物作業等作業環境之管制','引進或修改製程、作業程序、材料及設備等之變更管理','危險性機械操作信號、工作場所標示、有害物空容器放置、警報、緊急避難方法及訓練等之統一','使用打樁機、電動機械、熔接裝置、施工架等機械設備或構造物時，協調使用上之安全措施','高溫、低溫或其他不利氣候條件作業衍生風險之預防措施','其他認有必要之協調事項'];
+let mtg=store.get('swc-mtg',[]),gt='coord',gd=null,gdu=store.get('swc-mtg-units',{});
+const gmsg=t=>{$('g-msg').textContent=t};
+const GF=['pj','ti','dt','loc','st','et','host','rec'];
+const unitsOf=t=>Array.isArray(gdu[t])&&gdu[t].length?gdu[t]:MT[t].units;
+function gblank(t){const l=mtg.find(r=>r.type===t)||{};const o={id:'',type:t,pj:PROJ.pj,ti:'',dt:today(),loc:t==='tbm'?(l.loc||'工地現場'):'工地現場',st:t==='tbm'?'07:30':'',et:'',host:l.host||'',rec:l.rec||'',
+ att:MT[t].att==='unit'?unitsOf(t).map(u=>({u,n:'',sg:''})):[{u:'',n:'',sg:''}],photos:[]};
+ if(MT[t].body==='items')o.items=[{t:'',d:'',r:'',o:'',due:''}];
+ if(t==='tbm')Object.assign(o,{work:'',lc:'',num:'',wx:'晴',heat:'',hz:[],ms:[],ppe:['安全帽','反光背心','安全鞋'],talk:'',ok:false});
+ if(t==='org')Object.assign(o,{no:'',prev:'',og:ORG9.map(()=>({on:false,c:'',o:''})),other:''});
+ return o}
+function gtypes(){$('g-types').innerHTML=Object.entries(MT).map(([k,v])=>`<button type="button" data-gt="${k}" aria-pressed="${k===gt}">${v.s}</button>`).join('')}
+const can=()=>!me||!API?true:me.role==='sup'||(me.role==='con'&&(gt==='tbm'||gt==='org'));
+function grender(){
+ gtypes();const T=MT[gt];GF.forEach(k=>$('g-'+k).value=gd[k]??'');$('g-tiw').hidden=!T.ti;$('g-hostl').textContent=T.host;
+ $('g-atth').textContent=T.att==='person'?'參加人員簽到':'參加單位及人員';
+ $('g-defu').hidden=T.att!=='unit';
+ $('g-att').innerHTML=gd.att.map((a,i)=>`<div class="gatt" data-i="${i}"><input data-f="u" value="${esc(a.u)}" placeholder="${T.att==='person'?'公司／工班':'單位'}"><input data-f="n" value="${esc(a.n)}" placeholder="${T.att==='person'?'姓名':'出席人員'}"><button type="button" class="sgb" data-sg="${i}">${a.sg?`<img src="${a.sg}" alt="簽名">`:'簽名'}</button><button type="button" class="x" data-gx="${i}" aria-label="刪除">✕</button></div>`).join('');
+ let h='';
+ if(T.body==='items')h=`<div class="gsec"><h3>${gt==='coord'?'四、會議內容':'會議內容'}</h3>${gd.items.map((x,i)=>`<div class="gitem" data-i="${i}"><b>${i+1}.</b><input data-f="t" value="${esc(x.t)}" placeholder="案由"><textarea data-f="d" rows="2" placeholder="說明">${esc(x.d)}</textarea><textarea data-f="r" rows="2" placeholder="決議">${esc(x.r)}</textarea><div class="r2"><input data-f="o" value="${esc(x.o)}" placeholder="辦理單位"><input data-f="due" type="date" value="${esc(x.due)}"><button type="button" class="ghost" data-gix="${i}">刪除</button></div></div>`).join('')}<button type="button" class="ghost" id="g-addit" style="margin-top:6px">新增議題</button></div>`;
+ if(T.body==='tbm'){const ck=(arr,key)=>`<div class="gck">${arr.map(v=>`<label><input type="checkbox" data-ck="${key}" value="${esc(v)}"${gd[key].includes(v)?' checked':''}>${esc(v)}</label>`).join('')}</div>`;
+  h=`<div class="gsec"><h3>今日作業</h3><div class="fields"><label class="w"><span>作業內容</span><textarea data-g="work" rows="2" placeholder="例：A0K+060～080 護岸基礎塊吊放、回填">${esc(gd.work)}</textarea></label><label><span>作業地點／樁號</span><input data-g="lc" value="${esc(gd.lc)}"></label><label><span>作業人數</span><input data-g="num" inputmode="numeric" value="${esc(gd.num)}"></label><label><span>天氣</span><select data-g="wx">${['晴','陰','雨'].map(v=>`<option${gd.wx===v?' selected':''}>${v}</option>`).join('')}</select></label><label><span>熱危害等級</span><input data-g="heat" value="${esc(gd.heat)}" placeholder="按右側帶入"></label></div><button type="button" class="ghost" id="g-hin" style="margin-top:6px">帶入今日熱危害等級</button></div>
+  <div class="gsec"><h3>危害因素</h3>${ck(HZ,'hz')}</div><div class="gsec"><h3>防護措施</h3>${ck(MS,'ms')}</div><div class="gsec"><h3>個人防護具確認</h3>${ck(PPE,'ppe')}</div>
+  <div class="gsec"><h3>宣導及注意事項</h3><textarea data-g="talk" rows="4" style="width:100%" placeholder="例：今日吊放預鑄塊，吊物下方禁止人員進入；下午熱指數高，14 時前後輪流休息">${esc(gd.talk)}</textarea>
+  <label class="hup" style="margin-top:8px"><input type="checkbox" data-gok${gd.ok?' checked':''}> 已確認作業人員身體狀況良好、未飲酒</label></div>`}
+ if(T.body==='org')h=`<div class="gsec"><div class="fields"><label><span>會議次別</span><input data-g="no" value="${esc(gd.no)}" placeholder="例：第 2 次"></label><label class="w"><span>前次決議執行情形</span><textarea data-g="prev" rows="2">${esc(gd.prev)}</textarea></label></div></div>
+  <div class="gsec"><h3>協議事項（職安法施行細則第 38 條）</h3>${gd.og.map((x,i)=>`<div class="gorg" data-i="${i}"><label><input type="checkbox" data-f="on"${x.on?' checked':''}>${i+1}. ${esc(ORG9[i])}</label>${x.on?`<div class="gx"><textarea data-f="c" rows="2" placeholder="協議內容">${esc(x.c)}</textarea><input data-f="o" value="${esc(x.o)}" placeholder="負責單位"></div>`:''}</div>`).join('')}</div>
+  <div class="gsec"><h3>其他決議</h3><textarea data-g="other" rows="3" style="width:100%">${esc(gd.other)}</textarea></div>`;
+ $('g-body').innerHTML=h;$('g-ph').innerHTML=thumbs(gd.photos,'data-grp');
+ $('g-save').disabled=!can();if(!can())gmsg(`你的身分（${ROLE[me.role]}）只能檢視此類會議紀錄`);else if($('g-msg').textContent.startsWith('你的身分'))gmsg('');
+}
+GF.forEach(k=>$('g-'+k).addEventListener('input',()=>gd[k]=$('g-'+k).value));
+$('g-types').addEventListener('click',e=>{const b=e.target.closest('[data-gt]');if(!b||b.dataset.gt===gt)return;gt=b.dataset.gt;gd=gblank(gt);gmsg('');grender();glist()});
+$('t-mtg').addEventListener('input',e=>{const el=e.target;
+ const a=el.closest('.gatt');if(a&&el.dataset.f){gd.att[a.dataset.i][el.dataset.f]=el.value;return}
+ const it=el.closest('.gitem');if(it&&el.dataset.f){gd.items[it.dataset.i][el.dataset.f]=el.value;return}
+ const og=el.closest('.gorg');if(og&&el.dataset.f){const x=gd.og[og.dataset.i];if(el.dataset.f==='on'){x.on=el.checked;grender()}else x[el.dataset.f]=el.value;return}
+ if(el.dataset.g){gd[el.dataset.g]=el.value;return}
+ if(el.dataset.ck){const L=gd[el.dataset.ck],v=el.value;if(el.checked&&!L.includes(v))L.push(v);if(!el.checked)L.splice(L.indexOf(v),1);return}
+ if(el.hasAttribute('data-gok'))gd.ok=el.checked});
+$('t-mtg').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const d=b.dataset;
+ if(d.gx!=null){gd.att.splice(+d.gx,1);grender()}
+ if(d.gix!=null){gd.items.splice(+d.gix,1);if(!gd.items.length)gd.items.push({t:'',d:'',r:'',o:'',due:''});grender()}
+ if(b.id==='g-addit'){gd.items.push({t:'',d:'',r:'',o:'',due:''});grender()}
+ if(b.id==='g-hin'){const t=typeof hTodayText==='function'?hTodayText():'';if(t){gd.heat=t;grender()}else gmsg('目前沒有熱危害預報資料')}
+ if(d.sg!=null){const i=+d.sg,a=gd.att[i];gsign(`${a.n||'出席人員'}　簽名`,u=>{a.sg=u;grender()})}
+ if(d.grp!=null){gd.photos.splice(+d.grp,1);$('g-ph').innerHTML=thumbs(gd.photos,'data-grp')}});
+$('g-addatt').addEventListener('click',()=>{gd.att.push({u:MT[gt].att==='person'?(gd.att.at(-1)||{}).u||'':'',n:'',sg:''});grender()});
+$('g-defu').addEventListener('click',()=>{const u=[...new Set(gd.att.map(a=>a.u.trim()).filter(Boolean))];if(!u.length)return gmsg('沒有可設定的單位');gdu[gt]=u;store.set('swc-mtg-units',gdu);gmsg(`已設為「${MT[gt].s}」預設單位，之後新紀錄會自動帶入`)});
+$('g-pf').addEventListener('change',async e=>{for(const f of e.target.files){try{gd.photos.push(await shrink(f,800))}catch(err){gmsg('有照片無法讀取')}}e.target.value='';$('g-ph').innerHTML=thumbs(gd.photos,'data-grp')});
+/* signature modal */
+let gsgcb=null,gsgdirty=false;const gcv=$('g-sgc'),gcx=gcv.getContext('2d');
+function gsign(title,cb){gsgcb=cb;gsgdirty=false;$('g-sgt').textContent=title;gcx.fillStyle='#fff';gcx.fillRect(0,0,gcv.width,gcv.height);gcx.lineWidth=3.2;gcx.lineCap='round';gcx.lineJoin='round';gcx.strokeStyle='#111';$('g-sgm').hidden=false}
+let gdraw=false;const gpt=e=>{const r=gcv.getBoundingClientRect();return [(e.clientX-r.left)*gcv.width/r.width,(e.clientY-r.top)*gcv.height/r.height]};
+gcv.addEventListener('pointerdown',e=>{gdraw=true;gcv.setPointerCapture(e.pointerId);const [x,y]=gpt(e);gcx.beginPath();gcx.moveTo(x,y)});
+gcv.addEventListener('pointermove',e=>{if(!gdraw)return;const [x,y]=gpt(e);gcx.lineTo(x,y);gcx.stroke();gsgdirty=true});
+gcv.addEventListener('pointerup',()=>{gdraw=false});
+$('g-sgclr').addEventListener('click',()=>{gcx.fillStyle='#fff';gcx.fillRect(0,0,gcv.width,gcv.height);gsgdirty=false});
+$('g-sgx').addEventListener('click',()=>{$('g-sgm').hidden=true});
+$('g-sgok').addEventListener('click',()=>{$('g-sgm').hidden=true;if(gsgdirty&&gsgcb){const c=document.createElement('canvas');c.width=300;c.height=120;c.getContext('2d').drawImage(gcv,0,0,300,120);gsgcb(c.toDataURL('image/jpeg',.7))}});
+/* save / list */
+const gsaveK=()=>saveKey('swc-mtg',mtg);
+$('g-save').addEventListener('click',()=>{if(!can())return;GF.forEach(k=>gd[k]=$('g-'+k).value);if(!gd.dt)return gmsg('請填日期');
+ const isNew=!gd.id;if(isNew)gd.id=Date.now()+'';const rec=JSON.parse(JSON.stringify(gd)),i=mtg.findIndex(r=>r.id===rec.id);i>=0?mtg[i]=rec:mtg.unshift(rec);
+ if(!gsaveK()){mtg=store.get('swc-mtg',[]);if(isNew)gd.id='';return gmsg('儲存空間不足：請刪除部分照片或舊紀錄')}gmsg(isNew?'已儲存':'已更新');glist()});
+$('g-new').addEventListener('click',()=>{gd=gblank(gt);gmsg('');grender()});
+const gname=r=>r.type==='gen'&&r.ti?r.ti:MT[r.type].s;
+const gnorm=r=>{const b=gblank(r.type in MT?r.type:'gen');const o={...b,...r};['att','photos','items','hz','ms','ppe','og'].forEach(k=>{if(k in b&&!Array.isArray(o[k]))o[k]=b[k]});return o};
+function glist(){const L=mtg.filter(r=>r&&r.type===gt).map(gnorm);$('g-list').innerHTML=L.length?L.map(r=>`<div class="rec"><h3>${esc(r.dt)}　${esc(gname(r))}${r.no?'　'+esc(r.no):''}</h3><time>${esc(r.loc||'')}　出席 ${r.att.filter(a=>a.n||a.sg).length} 人${r.type==='tbm'&&r.work?'　'+esc(r.work.slice(0,24)):''}</time><div class="btns" style="margin-top:6px"><button class="ghost" data-gop="${r.id}">開啟</button><button class="ghost" data-gpdf="${r.id}">PDF</button><button class="ghost" data-gdel="${r.id}">刪除</button></div></div>`).join(''):'<p class="note">這類會議還沒有紀錄。</p>'}
+document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const d=b.dataset,f=id=>mtg.find(r=>r.id===id);
+ if(d.gop){gd=gnorm(JSON.parse(JSON.stringify(f(d.gop))));gt=gd.type;grender();glist();gmsg('已開啟，修改後按「儲存」');window.scrollTo(0,0)}
+ if(d.gpdf){const r=gnorm(f(d.gpdf));makePDF(gHTML(r),fname(`${r.dt} ${gname(r)}`)+'.pdf',b,gmsg)}
+ if(d.gdel){if(d.sure){mtg=mtg.filter(r=>r.id!==d.gdel);gsaveK();glist()}else{d.sure=1;b.textContent='再按一次刪除'}}});
+/* output */
+const roc=s=>{if(!s)return '　　年　　月　　日';const [y,m,d]=s.split('-').map(Number);return `${y-1911}年${m}月${d}日`};
+const ap=s=>{if(!s)return '　　時　　分';let [h,m]=s.split(':').map(Number);const p=h<12?'上午':'下午';const hh=h>12?h-12:h;return `${p} ${hh} 時 ${m} 分`};
+const nl=s=>esc(s||'').replace(/\n/g,'<br>');
+const sgImg=a=>a.sg?`<img src="${a.sg}" style="height:34px">`:'';
+function gHTML(r){const T=MT[r.type],tt=r.type==='gen'&&r.ti?r.ti:T.n;
+ const sheet=`<h1 style="margin-top:22px">簽到表</h1><p class="s">${esc(r.pj)}　${esc(tt)}　${roc(r.dt)}</p><table><tr><th style="width:8%">項次</th><th style="width:38%">${T.att==='person'?'公司／工班':'單位'}</th><th style="width:22%">姓名／職稱</th><th>簽名</th></tr>${r.att.map((a,i)=>`<tr><td class="c">${i+1}</td><td>${esc(a.u)}</td><td>${esc(a.n)}</td><td style="height:40px">${sgImg(a)}</td></tr>`).join('')}${Array.from({length:Math.max(0,4-r.att.length)},()=>'<tr><td style="height:40px"></td><td></td><td></td><td></td></tr>').join('')}</table>`;
+ const pics=r.photos.length?`<h1 style="margin-top:22px;font-size:18px">會議照片</h1><div class="pg">${r.photos.map((p,i)=>`<div><img src="${p}"><small>照片 ${i+1}</small></div>`).join('')}</div>`:'';
+ if(T.body==='items'){const sec=['一','二','三','四','五','六'];
+  return `<div style="font-size:15px;line-height:1.9"><h1>「${esc(r.pj)}」</h1><p class="s" style="font-size:18px;font-weight:700">${esc(tt)}</p>
+  <p>${sec[0]}、時間：${roc(r.dt)} ${ap(r.st)}</p><p>${sec[1]}、地點：${esc(r.loc)}</p>
+  <p>${sec[2]}、參加單位及人員：<span style="float:right">${r.host?`主持人：${esc(r.host)}　`:''}紀錄：${esc(r.rec)}</span></p>
+  <div style="margin-left:2em">${r.att.map(a=>`<p style="margin:0">${esc(a.u)}：${esc(a.n)}</p>`).join('')}</div>
+  <p>${sec[3]}、會議內容：</p><div style="margin-left:2em">${r.items.filter(x=>x.t||x.d||x.r).map((x,i)=>`<p style="margin:0 0 6px"><b>（${i+1}）${esc(x.t||'')}</b>${x.d?`<br>說明：${nl(x.d)}`:''}${x.r?`<br>決議：${nl(x.r)}`:''}${x.o||x.due?`<br><span style="color:#333">辦理單位：${esc(x.o||'—')}　期限：${x.due?roc(x.due):'—'}</span>`:''}</p>`).join('')||'<p>（無）</p>'}</div>
+  <p>${sec[4]}、散會：${r.et?ap(r.et):''}</p></div>${sheet}${pics}`}
+ if(T.body==='tbm'){const bx=(arr,sel)=>arr.map(v=>`${sel.includes(v)?'■':'□'}${esc(v)}`).join('　');
+  return `<h1>${esc(T.n)}</h1><table><tr><th style="width:16%">工程名稱</th><td colspan="3">${esc(r.pj)}</td></tr><tr><th>日期</th><td>${roc(r.dt)}</td><th style="width:16%">時間</th><td>${esc(r.st)}～${esc(r.et)}</td></tr>
+  <tr><th>地點</th><td>${esc(r.loc)}</td><th>天氣</th><td>${esc(r.wx)}</td></tr><tr><th>主持人</th><td>${esc(r.host)}</td><th>作業人數</th><td>${esc(r.num)}</td></tr>
+  <tr><th>作業內容</th><td colspan="3">${nl(r.work)}${r.lc?`（${esc(r.lc)}）`:''}</td></tr><tr><th>熱危害等級</th><td colspan="3">${esc(r.heat||'—')}</td></tr>
+  <tr><th>危害因素</th><td colspan="3">${bx(HZ,r.hz)}</td></tr><tr><th>防護措施</th><td colspan="3">${bx(MS,r.ms)}</td></tr><tr><th>防護具確認</th><td colspan="3">${bx(PPE,r.ppe)}</td></tr>
+  <tr><th>宣導及注意事項</th><td colspan="3" style="height:80px">${nl(r.talk)}</td></tr><tr><th>健康狀況</th><td colspan="3">${r.ok?'■':'□'}已確認作業人員身體狀況良好、未飲酒</td></tr>
+  <tr><th>紀錄</th><td>${esc(r.rec)}</td><th>主持人簽名</th><td></td></tr></table>${sheet.replace('<h1 style="margin-top:22px">簽到表</h1>','<h1 style="margin-top:14px;font-size:18px">參加人員簽到</h1>')}${pics}`}
+ if(T.body==='org')return `<h1>${esc(T.n)}</h1><p class="s">（職業安全衛生法第 27 條、同法施行細則第 38 條）</p>
+  <table><tr><th style="width:16%">工程名稱</th><td colspan="3">${esc(r.pj)}</td></tr><tr><th>會議次別</th><td>${esc(r.no)}</td><th style="width:16%">日期時間</th><td>${roc(r.dt)} ${esc(r.st)}</td></tr><tr><th>地點</th><td>${esc(r.loc)}</td><th>召集人</th><td>${esc(r.host)}</td></tr><tr><th>前次決議執行情形</th><td colspan="3">${nl(r.prev)||'—'}</td></tr></table>
+  <table><tr><th style="width:6%">項次</th><th style="width:34%">協議事項</th><th>協議內容</th><th style="width:16%">負責單位</th></tr>${ORG9.map((t,i)=>{const x=r.og[i]||{};return `<tr><td class="c">${i+1}</td><td>${x.on?'■':'□'}${esc(t)}</td><td>${nl(x.c)}</td><td>${esc(x.o)}</td></tr>`}).join('')}</table>
+  <table><tr><th style="width:16%">其他決議</th><td style="height:60px">${nl(r.other)}</td></tr><tr><th>紀錄</th><td>${esc(r.rec)}</td></tr></table>${sheet}${pics}`;
+}
+const gtext=r=>{const T=MT[r.type];let s=`【${r.type==='gen'&&r.ti?r.ti:T.n}】${r.pj}\n時間：${roc(r.dt)} ${r.st||''}　地點：${r.loc}\n${T.host}：${r.host}　紀錄：${r.rec}\n出席：${r.att.map(a=>(a.u?a.u+' ':'')+a.n).filter(x=>x.trim()).join('、')}\n`;
+ if(T.body==='items')s+=r.items.filter(x=>x.t||x.r).map((x,i)=>`${i+1}. ${x.t}\n　說明：${x.d}\n　決議：${x.r}${x.o?`（${x.o}${x.due?'，'+x.due:''}）`:''}`).join('\n');
+ if(T.body==='tbm')s+=`作業：${r.work}（${r.lc}）人數 ${r.num}\n熱危害：${r.heat||'—'}\n危害：${r.hz.join('、')}\n措施：${r.ms.join('、')}\n防護具：${r.ppe.join('、')}\n宣導：${r.talk}`;
+ if(T.body==='org')s+=r.og.map((x,i)=>x.on?`${i+1}. ${ORG9[i]}：${x.c}（${x.o}）`:'').filter(Boolean).join('\n')+(r.other?`\n其他：${r.other}`:'');
+ return s};
+$('g-copy').addEventListener('click',e=>{GF.forEach(k=>gd[k]=$('g-'+k).value);copy(gtext(gd),e.target)});
+$('g-pdf').addEventListener('click',e=>{GF.forEach(k=>gd[k]=$('g-'+k).value);makePDF(gHTML(gd),fname(`${gd.dt} ${gname(gd)}`)+'.pdf',e.target,gmsg)});
+gd=gblank(gt);grender();glist();
+
 /* routing */
-const TT={home:'',weather:'天氣與防災',calc:'水土保持計算',daily:'工程每日紀錄',check:'自主檢查表',inspect:'監造紀錄表',defect:'缺失改善紀錄',plan:'平面圖巡查',osh:'職安巡檢',ai:'職安影像判讀',log:'紀錄與備份',rain:'降雨強度',peak:'洪峰流量',ditch:'排水斷面',pond:'滯洪沉砂池',wall:'擋土牆穩定',usle:'土壤流失',slope:'坡度分級'};
+const TT={home:'',weather:'天氣與防災',heat:'熱危害預警',calc:'水土保持計算',daily:'工程每日紀錄',check:'自主檢查表',inspect:'監造紀錄表',defect:'缺失改善紀錄',plan:'平面圖巡查',mtg:'會議紀錄',osh:'職安巡檢',ai:'職安影像判讀',log:'紀錄與備份',rain:'降雨強度',peak:'洪峰流量',ditch:'排水斷面',pond:'滯洪沉砂池',wall:'擋土牆穩定',usle:'土壤流失',slope:'坡度分級'};
 const CALC=['rain','peak','ditch','pond','wall','usle','slope'];
 let lastV='';
 function route(){const h=location.hash.slice(1),k=h in TT?h:'home',sec=k==='inspect'?'check':k;
@@ -1472,6 +1742,8 @@ function route(){const h=location.hash.slice(1),k=h in TT?h:'home',sec=k==='insp
  if(k==='check'||k==='inspect'){const kind=k==='inspect'?'sup':'self';if(cur.kind!==kind){cur=blank(kind);fill()}$('k-fl').value=kind;klist()}
  if(k==='defect')flist();
  if(k==='plan')pdraw();
+ if(k==='heat')hrender();
+ if(k==='mtg')glist();
  if(k==='osh')olist();
  if(k!==lastV)window.scrollTo(0,0);lastV=k;hcount();
 }
