@@ -1,0 +1,12 @@
+{
+ "items": [
+  {
+   "name": "試作樣板（臺中霧峰，非本工區）",
+   "date": "",
+   "note": "僅供測試功能，之後換成崎林橋工區模型",
+   "lite": "site-lite.glb",
+   "full": "site-full.glb",
+   "fullMB": 12
+  }
+ ]
+}
