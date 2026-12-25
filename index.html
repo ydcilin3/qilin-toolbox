@@ -7,7 +7,7 @@
 <title>崎林橋上游三期治理工程</title>
 <meta name="claude:search" content="崎林橋上游三期治理工程（116年金安獎參賽工程）的工地手機工具箱，首頁是卡片選單：水土保持計算（降雨強度、洪峰流量、排水斷面、滯洪沉砂池、擋土牆穩定、土壤流失、坡度）、工程每日紀錄、自主檢查表、監造紀錄表、缺失改善紀錄與平面圖巡查。可手寫簽名、附照片、匯出 PDF 與 Excel。深土色與水藍配色，類似工地管理 App。">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&family=LXGW+WenKai+TC:wght@400;700&display=swap" rel="stylesheet">
 <style>
 :root{color-scheme:light dark;--bg:light-dark(#fff,#15110d);--ink:light-dark(#1d1812,#efe8df);--soil:light-dark(#3d2b1d,#2a1e14);--soil2:light-dark(#6b4c33,#8a6a4e);--water:light-dark(#0b6fa8,#4fb3e8);--line:light-dark(#e4dcd2,#3a3128);--card:light-dark(#f7f3ee,#1f1913);--mut:light-dark(#6a5f53,#b3a798)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
@@ -129,7 +129,7 @@ th{color:var(--mut);font-weight:500}
 </style>
 <section class="tool" id="t-home">
  <a class="wxcard lv-normal" id="h-wx" href="#weather"><b id="h-wxt">天氣與防災</b><small id="h-wxs"></small><span class="days" id="h-wxd"></span></a>
- <a class="heatcard hl0" id="h-heat" href="#heat"><span><b id="h-heatt">熱危害預警</b><br><small id="h-heats">讀取中…</small></span><span aria-hidden="true">›</span></a>
+ <a class="heatcard hl0" id="h-heat" href="#heat"><span><b id="h-heatt">熱危害預警</b><br><small id="h-heats">讀取中…</small></span><span class="hnow"><span id="h-heatn" aria-live="polite"></span><span aria-hidden="true" class="hgo">›</span></span></a>
  <div class="cards">
   <a class="card" href="#calc"><i style="--c:#0b6fa8">算</i><span><b>水土保持計算</b><small>降雨強度・洪峰流量・排水斷面・滯洪沉砂池・擋土牆・土壤流失・坡度</small></span></a>
   <a class="card" href="#daily"><i style="--c:#6b4c33">日</i><span><b>工程每日紀錄</b><small>天氣・出工人數・機具・今日施作・異常待處理・照片・Excel 匯出</small></span></a>
@@ -140,6 +140,8 @@ th{color:var(--mut);font-weight:500}
   <a class="card" href="#osh"><i style="--c:#c25a00">安</i><span><b>職安巡檢</b><small>出發前・現場・離場三階段逐項打勾・缺失甲乙丙分級・立即停工提醒・常見錯誤速查・PDF</small></span></a>
   <a class="card" href="#ai"><i style="--c:#7a2e8a">影</i><span><b>職安影像判讀</b><small>拍照或監視器截圖・AI 判讀墜落、倒崩塌、機具、溪流水位等職安問題・轉入缺失紀錄</small></span></a>
   <a class="card" href="#mtg"><i style="--c:#2f6f73">會</i><span><b>會議紀錄</b><small>施工協調會議・工具箱會議（勤前教育）・協議組織會議・一般會議・手機簽到・PDF</small></span></a>
+  <a class="card" href="#model"><i style="--c:#3b6e4f">模</i><span><b>3D 模型</b><small>工區空拍實景模型・手機可旋轉、縮放、看細部</small></span></a>
+  <a class="card" href="#line"><i style="--c:#06a14a">群</i><span><b>LINE 群組紀錄</b><small>工程群組對話與照片自動存檔・依日期瀏覽・關鍵字搜尋・每日摘要</small></span></a>
   <a class="card" href="#log"><i style="--c:#5e5a55">存</i><span><b>紀錄與備份</b><small>計算紀錄・筆記・備份檔下載與還原</small></span></a>
  </div>
 </section>
@@ -174,6 +176,19 @@ th{color:var(--mut);font-weight:500}
  <ul class="hmeas" id="ht-meas"></ul>
  <details class="tip" style="margin-top:12px"><summary>熱疾病緊急處置</summary><p>出現頭暈、噁心、抽筋、大量出汗或停止流汗、意識不清：立即停止作業，移到陰涼處，鬆開衣物，用水擦拭身體並搧風降溫，意識清楚者小口補充水分或電解質飲料。意識不清、體溫很高或停止流汗，立刻撥 119，並持續降溫直到救護車抵達。</p></details>
  <details class="tip"><summary>熱危害風險等級對照（附表二）</summary><p>第一級：熱指數 26.7 以上，未達 32.2<br>第二級：32.2 以上，未達 40.6<br>第三級：40.6 以上，未達 54.4<br>第四級：54.4 以上<br>陽光直射或穿著不透氣、厚重防護衣作業時，第一至第三級提升一級。氣象署發布高溫資訊（36°C 以上）時，通常已達第三級以上。</p></details>
+ <details class="tip" open><summary>第二～四級緊急處置措施</summary>
+  <p><b>第二級（熱指數 32.2–40.6）：早期發現、立即處理</b><br>・作業前告知熱疾病症狀：大量出汗、頭暈、噁心、肌肉抽筋、疲倦無力。<br>・出現症狀立即停止作業，移到遮陰通風處，鬆開衣物，小口補充水分或電解質飲料，休息至症狀完全緩解；未緩解即送醫。<br>・確認當班急救人員、急救箱與緊急聯絡電話，張貼於休息區。</p>
+  <p><b>第三級（熱指數 40.6–54.4）：備妥降溫、隨時可送醫</b><br>・二人一組互相觀察，工地主任或職安人員每小時巡視並詢問身體狀況。<br>・現場備妥冰塊、冰水、冰毛巾與噴水降溫器材，放在休息區立即可取用。<br>・出現熱衰竭症狀者，當日停止戶外作業，並由專人陪同觀察，不可單獨離開或自行開車。<br>・確認下方急救責任醫院的送醫路線，並設定救護車可到達的會合點。</p>
+  <p><b>第四級（熱指數 54.4 以上）：啟動緊急應變</b><br>・原則停止戶外作業；必要作業時由專人全程監看，縮短每次作業時間。<br>・緊急應變人員待命，車輛停在可立即出發的位置。<br>・疑似熱中暑（體溫很高、意識混亂或不清、停止流汗、抽搐）：立即撥 119，同時持續降溫：移到陰涼處，以冰敷頸部、腋下、鼠蹊，全身噴水搧風；意識不清者不要灌水，側躺保持呼吸道暢通，直到救護人員到達。<br>・事後填寫事故紀錄並檢討作業安排。</p>
+  <p class="note" style="margin-top:6px">依勞動部「高氣溫作業熱危害預防指引」各級措施整理；陽光直射作業時以提升後的等級辦理。</p>
+ </details>
+ <details class="tip" open><summary>急救責任醫院名單</summary>
+  <div class="scroll"><table class="hosp"><tr><th>醫院名稱</th><th>急救能力分級</th><th>車程參考</th><th>聯絡電話</th><th>地址</th></tr>
+   <tr><td><b>新竹國泰綜合醫院</b></td><td>中度級</td><td>約 13 分鐘</td><td><a href="tel:035278999">03-527-8999</a></td><td>新竹市東區中華路二段678號</td></tr>
+   <tr><td><b>新竹馬偕紀念醫院</b></td><td>重度級</td><td>約 15 分鐘</td><td><a href="tel:036119595">03-611-9595</a></td><td>新竹市東區光復路二段690號</td></tr>
+   <tr><td><b>新竹臺大分院新竹醫院</b></td><td>重度級</td><td>約 15～18 分鐘</td><td><a href="tel:035326151">03-532-6151</a></td><td>新竹市北區經國路一段442巷25號</td></tr></table></div>
+  <p class="note" style="margin-top:4px">疑似熱中暑、意識不清時先撥 119，由救護人員決定後送醫院；重症優先送重度級醫院。車程依路況而異。手機上可直接點電話撥打。</p>
+ </details>
  <p class="note" id="ht-src"></p>
  <p class="note">官方查詢：<a href="https://hiosha.osha.gov.tw/" target="_blank" rel="noopener">勞動部職安署 高氣溫作業防護資訊網</a>（可定位查詢工區熱指數）</p>
 </section>
@@ -190,6 +205,10 @@ th{color:var(--mut);font-weight:500}
 .hmeas{margin:6px 0 0 1.2em;padding:0;line-height:1.7}.hmeas li{margin-bottom:4px}
 .heatcard{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:12px 16px;border-radius:14px;margin-bottom:12px;text-decoration:none;color:#fff;background:var(--hl,#5e7f5e)}
 .heatcard b{font-size:17px}.heatcard small{font-size:13px;opacity:.95}
+.hnow{display:flex;align-items:center;gap:10px;flex:none;text-align:right}
+#h-heatn b{display:block;font-size:24px;line-height:1.1;font-weight:900}#h-heatn small{display:block;font-size:12px;white-space:nowrap}#h-heatn .hix{font-size:11px;opacity:.85}
+.hgo{font-size:22px}
+.hosp{font-size:14px;min-width:560px}.hosp td,.hosp th{vertical-align:top}.hosp a{color:var(--water);font-weight:700;white-space:nowrap}
 </style>
 <section class="tool" id="t-weather">
  <div class="wxban lv-normal" id="w2-ban"><b id="w2-hl">讀取中…</b><span id="w2-up"></span></div>
@@ -212,7 +231,7 @@ th{color:var(--mut);font-weight:500}
   <a class="card" href="#peak"><i style="--c:#0b6fa8">洪</i><span><b>洪峰流量</b><small>合理化公式 Q = CIA/360</small></span></a>
   <a class="card" href="#ditch"><i style="--c:#0b6fa8">溝</i><span><b>排水斷面</b><small>曼寧公式・矩形／梯形・通水檢核</small></span></a>
   <a class="card" href="#pond"><i style="--c:#0b6fa8">池</i><span><b>滯洪沉砂池</b><small>三角形歷線法（規範第 96 條）・沉砂量</small></span></a>
-  <a class="card" href="#wall"><i style="--c:#0b6fa8">牆</i><span><b>擋土牆穩定</b><small>重力式・滑動／傾倒／偏心／承載・常時與地震</small></span></a>
+  <a class="card" href="#wall"><i style="--c:#0b6fa8">牆</i><span><b>擋土牆穩定</b><small>重力式含基腳・試誤土楔・傾倒／滑動／承載力（Meyerhof）・常時與地震</small></span></a>
   <a class="card" href="#usle"><i style="--c:#0b6fa8">蝕</i><span><b>土壤流失</b><small>通用土壤流失公式 USLE</small></span></a>
   <a class="card" href="#slope"><i style="--c:#0b6fa8">坡</i><span><b>坡度分級</b><small>一～七級坡・角度與比例換算</small></span></a>
  </div>
@@ -308,32 +327,60 @@ th{color:var(--mut);font-weight:500}
 </section>
 
 <section class="tool" id="t-wall">
- <h2>重力式擋土牆穩定</h2>
- <p class="lead">牆背垂直、牆面斜坡的重力式斷面，倫金主動土壓力；地震時用 Mononobe-Okabe 法。依規範第 120 條檢核滑動、傾倒、合力位置與基礎應力。</p>
+ <h2>重力式擋土牆穩定（含基腳）</h2>
+ <p class="lead">依本案「支線護岸結構計算書」格式：牆身＋基腳斷面，主動土壓力以試誤土楔法（含背填土凝聚力、牆背水壓力與上浮力），地震時以擬靜態土楔求增量（作用於 0.6H）；檢核傾倒、滑動（含牆前被動土壓力）與基礎承載力（Meyerhof 承載力公式）。單位：t、m。</p>
  <div class="grid">
   <div>
+   <h3 class="k" style="margin-top:0">斷面尺寸</h3>
    <div class="fields">
-    <label><span>牆高 H（m）</span><input id="w-H" type="number" step="0.1" inputmode="decimal" value="3"></label>
-    <label><span>頂寬 a（m）</span><input id="w-a" type="number" step="0.05" inputmode="decimal" value="0.6"></label>
-    <label><span>底寬 B（m）</span><input id="w-B" type="number" step="0.05" inputmode="decimal" value="2.2"></label>
-    <label><span>牆體單位重 γc（kN/m³）</span><input id="w-gc" type="number" step="0.5" inputmode="decimal" value="23.5"></label>
-    <label><span>背填土單位重 γ（kN/m³）</span><input id="w-gs" type="number" step="0.5" inputmode="decimal" value="18"></label>
-    <label><span>背填土內摩擦角 φ（°）</span><input id="w-ph" type="number" step="1" inputmode="decimal" value="30"></label>
-    <label><span>上載荷重 q（kPa）</span><input id="w-q" type="number" step="1" inputmode="decimal" value="10"></label>
-    <label><span>牆底摩擦係數 μ</span><input id="w-mu" type="number" step="0.05" inputmode="decimal" value="0.6"></label>
-    <label><span>水平地震係數 kh</span><input id="w-kh" type="number" step="0.01" inputmode="decimal" value="0.15"></label>
-    <label><span>基礎容許承載力 qa（kPa）</span><input id="w-qa" type="number" step="10" inputmode="decimal" value="200"></label>
-    <label class="w"><span>基礎</span><select id="w-fd"><option value="soil">土層（合力在底寬中段 1/3 內）</option><option value="rock">岩盤（合力在底寬中段 1/2 內）</option></select></label>
+    <label><span>牆高 H（含基腳，m）</span><input id="rw-H" type="number" step="0.01" inputmode="decimal" value="4.08"></label>
+    <label><span>基腳厚度 d（m）</span><input id="rw-d" type="number" step="0.05" inputmode="decimal" value="0.5"></label>
+    <label><span>牆頂寬 S3（m）</span><input id="rw-a" type="number" step="0.05" inputmode="decimal" value="0.3"></label>
+    <label><span>牆面坡度 1:S1</span><input id="rw-S1" type="number" step="0.05" inputmode="decimal" value="0.3"></label>
+    <label><span>牆背坡度 1:S2</span><input id="rw-S2" type="number" step="0.05" inputmode="decimal" value="0"></label>
+    <label><span>基腳底寬 B（m）</span><input id="rw-B" type="number" step="0.01" inputmode="decimal" value="2.37"></label>
+    <label><span>基腳趾長 f（m）</span><input id="rw-f" type="number" step="0.05" inputmode="decimal" value="0.5"></label>
+    <label><span>牆趾處土深 D（m）</span><input id="rw-D" type="number" step="0.05" inputmode="decimal" value="1.5"></label>
+    <label><span>牆背水位高 Hw（m）</span><input id="rw-Hw" type="number" step="0.05" inputmode="decimal" value="1.3"></label>
+    <label><span>上載荷重 q（t/m²）</span><input id="rw-q" type="number" step="0.1" inputmode="decimal" value="0"></label>
+    <label><span>止滑榫厚度 b（水平向，m）</span><input id="rw-kb" type="number" step="0.05" inputmode="decimal" value="0"></label>
+    <label><span>止滑榫深度 a（基腳底以下，m）</span><input id="rw-ka" type="number" step="0.05" inputmode="decimal" value="0"></label>
+    <label class="w"><span>止滑榫位置（榫前緣距牆趾，m；0 寬或 0 深表示無止滑榫）</span><input id="rw-kx" type="number" step="0.05" inputmode="decimal" value="0.5"></label>
    </div>
-   <svg id="w-svg" viewBox="0 0 300 200" style="width:100%;max-width:420px;margin-top:14px" role="img" aria-label="擋土牆斷面示意"></svg>
+   <h3 class="k">土壤與材料</h3>
+   <div class="fields">
+    <label><span>背填土凝聚力 cb（t/m²）</span><input id="rw-cb" type="number" step="0.05" inputmode="decimal" value="0.3"></label>
+    <label><span>背填土內摩擦角 φb（°）</span><input id="rw-pb" type="number" step="1" inputmode="decimal" value="30"></label>
+    <label><span>背填土單位重 γb（t/m³）</span><input id="rw-gb" type="number" step="0.05" inputmode="decimal" value="1.95"></label>
+    <label><span>基礎土凝聚力 c（t/m²）</span><input id="rw-c" type="number" step="0.05" inputmode="decimal" value="0"></label>
+    <label><span>基礎土內摩擦角 φ（°）</span><input id="rw-ph" type="number" step="1" inputmode="decimal" value="30"></label>
+    <label><span>基礎土單位重 γ（t/m³）</span><input id="rw-gs" type="number" step="0.05" inputmode="decimal" value="1.95"></label>
+    <label><span>混凝土單位重 γc（t/m³）</span><input id="rw-gc" type="number" step="0.05" inputmode="decimal" value="2.3"></label>
+    <label><span>水平地震係數 Kh</span><input id="rw-kh" type="number" step="0.01" inputmode="decimal" value="0.12"></label>
+    <label><span>垂直地震係數 Kv</span><input id="rw-kv" type="number" step="0.01" inputmode="decimal" value="0.08"></label>
+    <label><span>計入踵版上方土重</span><select id="rw-heel"><option value="1">計入（假想牆背在基腳踵端）</option><option value="0">不計入（較保守）</option></select></label>
+    <label class="w"><span>滑動計入牆前被動土壓力（有止滑榫時算至榫底）</span><select id="rw-pas"><option value="1">計入 Pp（Rankine，牆趾處土深 D）</option><option value="0">不計入（牆前土可能被沖刷時）</option></select></label>
+   </div>
+   <h3 class="k">配筋設計（USD，ACI）</h3>
+   <div class="fields">
+    <label><span>混凝土強度 fc′（kgf/cm²）</span><input id="rw-fc" type="number" step="10" inputmode="decimal" value="280"></label>
+    <label><span>鋼筋降伏強度 fy（kgf/cm²）</span><input id="rw-fy" type="number" step="100" inputmode="decimal" value="2800"></label>
+    <label><span>保護層（cm）</span><input id="rw-cov" type="number" step="0.5" inputmode="decimal" value="7.5"></label>
+    <label><span>主筋號數</span><select id="rw-bar"><option>D13</option><option selected>D16</option><option>D19</option><option>D22</option><option>D25</option></select></label>
+    <label><span>常時載重因數（土壓力）</span><input id="rw-LFn" type="number" step="0.1" inputmode="decimal" value="1.7"></label>
+    <label><span>地震時載重因數</span><input id="rw-LFe" type="number" step="0.05" inputmode="decimal" value="1.3"></label>
+   </div>
+   <svg id="rw-svg" viewBox="0 0 320 230" style="width:100%;max-width:440px;margin-top:14px;color:var(--ink)" role="img" aria-label="擋土牆含基腳斷面示意"></svg>
   </div>
   <div class="out">
-   <div class="big" id="w-big"></div>
-   <div class="sub" id="w-sub"></div>
-   <div class="scroll"><table id="w-tb"></table></div>
-   <div class="steps" id="w-steps"></div>
-   <div class="btns"><button data-save="wall">存入紀錄</button><button class="ghost" data-copy="wall">複製計算書</button></div>
-   <p class="note">假設牆背排水良好、不計水壓力與牆前被動土壓力；地震時土壓力增量作用於 0.6H。qa 請輸入已除以安全係數 3 的容許值。正式設計請另行核算牆身應力與整體穩定。</p>
+   <div class="big" id="rw-big"></div>
+   <div class="sub" id="rw-sub"></div>
+   <div class="scroll"><table id="rw-tb"></table></div>
+   <h3 class="k" style="font-size:17px">配筋結果（每 1 m 寬）</h3>
+   <div class="scroll"><table id="rw-rc"></table></div>
+   <div class="steps" id="rw-steps"></div>
+   <div class="btns"><button data-save="wall">存入紀錄</button><button type="button" class="ghost" id="rw-copy">複製計算書（貼到 Excel）</button><button type="button" class="ghost" id="rw-xls">下載 Excel 計算書</button><button type="button" class="ghost" id="rw-dxf">下載 CAD 圖（DXF，ZIP 壓縮）</button></div><p class="note" id="rw-msg" role="status"></p>
+   <p class="note">安全係數：傾倒 常時 2.0／地震 1.5；滑動 1.5／1.2；承載力 3.0／2.0（同計算書設定）。滑動 Fs＝(2c/3·B＋ΣV·tan(2φ/3)＋Pp)／ΣH；牆背摩擦角 δ＝2φb/3；上浮力以牆踵水位 Hw 至牆趾為 0 的三角形分布計。合力偏出底寬中段 1/3 時，承載力以有效寬 B′＝B−2e 計算。配筋：Mu、Vu＝載重因數 × 工作載重（常時、地震取大者）；φ＝0.9（撓曲）、0.85（剪力，φVc＝0.85×0.53√fc′·bd）；ρmax＝0.75ρb，ρmin＝14/fy（不超過計算量的 4/3），並不少於溫度鋼筋 0.002bh（fy&lt;4200）或 0.0018bh 的一半（每面）。臨界斷面取在構件面（偏保守）。正式設計請另行核算整體邊坡穩定，並由技師簽證。</p>
   </div>
  </div>
 </section>
@@ -394,7 +441,8 @@ th{color:var(--mut);font-weight:500}
 .pin.done{background:#2d7a2d}.pin.info{background:#0b6fa8}
 .pin.sel{outline:3px solid #ffd400}
 .legend{font-size:13px;color:var(--mut);margin-top:6px}
-.pdfbox{position:fixed;left:-12000px;top:0;width:794px;background:#fff;color:#000;font:14px/1.5 "Noto Sans TC",sans-serif;padding:30px 34px}
+.pdfbox{position:fixed;left:-12000px;top:0;width:794px;background:#fff;color:#000;font:15px/1.5 "標楷體","DFKai-SB","BiauKai","Kaiti TC","STKaiti","LXGW WenKai TC",serif;padding:30px 34px}
+.pdfbox *{font-family:inherit}.pdfbox .kf th,.pdfbox .kf td{font-size:15px;padding:6px 8px}.pdfbox .kf .rs{font-size:14px;line-height:1.7;white-space:nowrap}.pdfbox h1{font-size:24px;letter-spacing:.05em}
 .pdfbox h1{font-size:22px;text-align:center;margin:0 0 4px}.pdfbox .s{text-align:center;margin:0 0 12px}
 .pdfbox table{width:100%;border-collapse:collapse;margin:8px 0}.pdfbox th,.pdfbox td{border:1px solid #000;padding:5px 7px;font-size:13px;color:#000;vertical-align:top}
 .pdfbox th{background:#eee;font-weight:700}.pdfbox .c{text-align:center}
@@ -438,11 +486,13 @@ th{color:var(--mut);font-weight:500}
 .seg button{flex:1;border-radius:0;background:transparent;color:var(--ink);font-weight:700}
 .seg button[aria-pressed=true]{background:var(--soil);color:#fff}
 .items{display:grid;gap:8px;margin-top:14px}
-.it{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr) 7.5em;gap:8px;align-items:center;padding:10px;background:var(--card);border-radius:10px;border-left:5px solid var(--line)}
+.it{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1.5fr) 7.5em;gap:8px;align-items:center;padding:10px;background:var(--card);border-radius:10px;border-left:5px solid var(--line)}
 .items.two .it{grid-template-columns:minmax(0,1.3fr) minmax(0,.8fr) minmax(0,.8fr) 7.5em}
 @media(max-width:600px){.items.two .it{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.items.two .it>div{grid-column:1/-1}}
 .it.pass{border-left-color:light-dark(#2d7a2d,#7fd37f)}.it.fail{border-left-color:light-dark(#c0261c,#ff8a80)}
-.it b{display:block;font-size:15px}.it small{color:var(--mut);font-size:13px}
+.it b{display:block;font-size:15px}
+.flds{display:flex;flex-wrap:wrap;gap:6px 10px;align-items:center}.flds .fd{display:flex;align-items:center;gap:4px;font-size:14px;color:var(--ink);margin:0}.flds .fd span{white-space:nowrap}
+.flds input,.flds select{min-height:38px;padding:4px 8px;width:auto}.flds input.n{width:5.2em}.flds .fd.wide{flex:1 1 12em}.flds .fd.wide input{width:100%}.it small{color:var(--mut);font-size:13px}
 @media(max-width:600px){.it{grid-template-columns:minmax(0,1fr) 7.5em}.it .m{grid-column:1/-1}}
 .ph{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}.ph figure{margin:0;position:relative}.ph img{width:88px;height:88px;object-fit:cover;border-radius:6px;display:block}
 .ph button{position:absolute;top:2px;right:2px;min-height:28px;padding:0 8px;font-size:13px;background:#000a}
@@ -675,6 +725,55 @@ h3.k{font-size:18px;margin:22px 0 6px}
 .sgbox canvas{width:100%;height:auto;border:1px solid #999;border-radius:8px;touch-action:none;background:#fff}
 body[data-role=own] #t-mtg :is(#g-save,#g-addatt,#g-defu,[data-gdel]){display:none}
 </style>
+<section class="tool" id="t-line">
+ <h2>LINE 群組紀錄</h2>
+ <p class="lead">「崎林橋上游野溪治理三期工程」LINE 群組的對話與照片，由機器人自動存檔；每天 18:30 自動整理當日摘要。</p>
+ <p class="note" id="l-off" hidden>LINE 群組紀錄只能在三方共用網址版登入後使用。</p>
+ <div id="l-on">
+  <div class="lnav"><button type="button" class="ghost" id="l-prev" aria-label="前一個有紀錄的日期">‹</button><input type="date" id="l-dt" aria-label="日期"><button type="button" class="ghost" id="l-next" aria-label="下一個有紀錄的日期">›</button></div>
+  <div class="lsearch"><input id="l-q" type="search" aria-label="搜尋群組訊息" placeholder="搜尋關鍵字或人名（例：混凝土、王主任）"><button type="button" class="ghost" id="l-go">搜尋</button></div>
+  <div class="lsum" id="l-sum" hidden></div>
+  <div class="lmsgs" id="l-msgs"></div>
+  <p class="note" id="l-msg" role="status"></p>
+ </div>
+ <div class="ozoom" id="l-zoom" hidden><div><img id="l-zi" alt="照片"><p>點一下關閉</p></div></div>
+</section>
+<style>
+.lnav{display:grid;grid-template-columns:52px 1fr 52px;gap:8px;margin:10px 0}
+.lnav input{text-align:center;font-size:17px}
+.lsearch{display:grid;grid-template-columns:1fr auto;gap:8px;margin-bottom:12px}
+.lsum{background:var(--card);border-radius:12px;padding:14px;border-top:5px solid #06c755;margin-bottom:14px}
+.lsum h3{font-size:16px;margin-bottom:6px}.lsum pre{white-space:pre-wrap;font:inherit;margin:0;line-height:1.7}
+.lmsgs{display:grid;gap:8px}
+.lm{background:var(--card);border-radius:12px;padding:10px 12px}
+.lmh{display:flex;justify-content:space-between;gap:8px;font-size:13px;color:var(--mut);margin-bottom:4px}
+.lmh b{color:var(--ink);font-size:14px}
+.lm p{margin:0;white-space:pre-wrap;word-break:break-word;line-height:1.6}
+.lm .lph{display:block;padding:0;border:0;background:none;min-height:0;margin-top:4px}
+.lm .lph img{max-width:220px;max-height:220px;border-radius:8px;display:block;background:#eee;min-width:80px;min-height:60px}
+.lm .lfile{margin-top:6px}.lm video{display:block;width:100%;max-height:60vh;border-radius:8px;background:#000}
+.lm .ldt{font-size:12px;color:var(--water);margin-bottom:2px}
+</style>
+<style>
+#d-pickw[hidden],#d-hi[hidden],#d-msg[hidden]{display:none}
+.d3{position:relative;height:min(70vh,640px);min-height:340px;border-radius:12px;overflow:hidden;background:#cfdde6}
+.d3 model-viewer{width:100%;height:100%;--poster-color:transparent;--progress-bar-height:0px;background:linear-gradient(#bcd3e2,#eef3f5)}
+.d3.full{position:fixed;inset:0;z-index:60;height:auto;border-radius:0}
+.d3 .dbt{position:absolute;right:10px;top:10px;display:grid;gap:8px}
+.d3 .dbt button{width:52px;min-height:44px;padding:4px;background:rgba(20,16,12,.78);color:#fff;font-size:14px}
+.d3 .dld{position:absolute;left:0;right:0;bottom:0;padding:8px 12px;background:rgba(20,16,12,.78);color:#fff;font-size:14px}
+</style>
+<section class="tool" id="t-model">
+ <h2>3D 模型</h2>
+ <p class="lead">以空拍照片建立的現場實景模型，可旋轉、放大查看細部。</p>
+ <label id="d-pickw" hidden><span>選擇模型</span><select id="d-pick"></select></label>
+ <p id="d-note" class="note"></p>
+ <div class="d3" id="d-box"><div id="d-view" style="height:100%"></div>
+  <div class="dbt"><button type="button" data-d3="in" aria-label="放大">＋</button><button type="button" data-d3="out" aria-label="縮小">－</button><button type="button" data-d3="all">全景</button><button type="button" data-d3="top">俯視</button><button type="button" data-d3="full" id="d-full">全螢幕</button></div>
+  <div class="dld" id="d-msg" role="status">讀取中…</div></div>
+ <div class="btns" style="margin-top:10px"><button type="button" class="ghost" id="d-hi" hidden>載入精細版</button></div>
+ <p class="note">單指拖曳旋轉，雙指縮放與平移（電腦：左鍵旋轉、滾輪縮放、右鍵平移）。點一下模型，畫面會以該處為中心。模型由照片推算，僅供查看現況，不可用來量測或計算數量。</p>
+</section>
 <section class="tool" id="t-log">
  <h2>紀錄與備份</h2>
  <p class="lead">存下的計算與現場筆記。資料只存在這台裝置，換手機前請下載備份檔（含檢查表、每日紀錄、平面圖）。</p>
@@ -718,6 +817,194 @@ const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'
 const R={};
 const store={get(k,d){try{return JSON.parse(localStorage.getItem(k))??d}catch(e){return d}},set(k,x){try{localStorage.setItem(k,JSON.stringify(x))}catch(e){}}};
 
+function rwCalc(p){
+ const R=Math.PI/180,gw=1.0,tan=Math.tan,cos=Math.cos,sin=Math.sin;
+ const {H,d,a,S1,S2,B,f,D,Hw,q,cb,pb,gb,c,ph,gs,gc,kh,kv,heel,pas}=p,kb=Math.max(0,p.kb||0),ka=Math.max(0,p.ka||0),kx=isFinite(p.kx)?p.kx:f,key=kb>0&&ka>0;
+ const H2=H-d,fb=S1*H2,bb=S2*H2,sw=a+fb+bb,B3=B-f-sw,del=2/3*pb*R;
+ if(!(H2>0&&B3>=-1e-9&&sw>0))return {err:'斷面尺寸不合理：底寬 B 需 ≥ 趾長 f + 牆身底寬（'+(f+sw).toFixed(3)+' m）'};
+ const Pw=0.5*gw*Hw*Hw;
+ const wedge=(k1,k2)=>{let best={P:-1e9,t:0};
+  for(let i=1;i<=890;i++){const t=i/10*R,W=0.5*gb*H*H*tan(t)+q*H*tan(t),L=H/cos(t),U=Pw/cos(t);
+   const nx=-cos(t),ny=sin(t),tx=sin(t),ty=cos(t),mu=tan(pb*R);
+   const a11=cos(del),a21=sin(del),a12=nx+mu*tx,a22=ny+mu*ty;
+   const b1=-(Pw+U*nx+cb*L*tx+k1*0-k1*W),b2=-(U*ny+cb*L*ty+2/3*cb*H-(1-k2)*W);
+   const P=(b1*a22-b2*a12)/(a11*a22-a21*a12);if(P>best.P)best={P,t:i/10}}
+  return best};
+ const st=wedge(0,0),eq=wedge(kh,kv);
+ /* 牆體與土重：x 由牆趾起算 */
+ const parts=[];
+ const add=(n,A,g,x,y)=>{if(A>1e-12)parts.push({n,V:A*g,x,y,A,g})};
+ add('基腳',B*d,gc,B/2,d/2);
+ add('牆身（頂寬矩形）',a*H2,gc,f+fb+a/2,d+H2/2);
+ add('牆身（牆面斜坡三角形）',0.5*fb*H2,gc,f+2/3*fb,d+H2/3);
+ add('牆身（牆背斜坡三角形）',0.5*bb*H2,gc,f+fb+a+bb/3,d+H2/3);
+ if(key)add('止滑榫',kb*ka,gc,kx+kb/2,-ka/2);
+ add('牆趾上方土重',Math.max(0,f)*Math.max(0,D-d),gs,f/2,d+Math.max(0,D-d)/2);
+ if(heel){add('踵版上方土重',Math.max(0,B3)*H2,gb,B-B3/2,d+H2/2);add('牆背斜坡上方土重',0.5*bb*H2,gb,f+fb+a+2/3*bb,d+2/3*H2);if(q>0)add('上載荷重',(Math.max(0,B3)+bb)*1,q,B-(Math.max(0,B3)+bb)/2,H)}
+ const Wsum=parts.reduce((s,x)=>s+x.V,0),Mw=parts.reduce((s,x)=>s+x.V*x.x,0),My=parts.reduce((s,x)=>s+x.V*x.y,0);
+ const Kp=tan((45+ph/2)*R)**2,Dp=D+(key?ka:0),Pp=pas?0.5*Kp*gs*Dp*Dp+2*c*Math.sqrt(Kp)*Dp:0;
+ const Uup=0.5*gw*Hw*B,xU=2/3*B,Cv=2/3*cb*H;
+ const one=(name,Pa,dPa,seis,FS)=>{
+  const Pah=Pa*cos(del),Pav=Pa*sin(del),dh=dPa*cos(del),dv=dPa*sin(del);
+  const kvW=seis?kv*Wsum:0,khW=seis?kh*Wsum:0;
+  const V=Wsum+Pav+dv+Cv-Uup-kvW, Hs=Pah+dh+Pw+khW;
+  const Mr=Mw+Pav*B+dv*B+Cv*B, Mo=Pah*H/3+dh*0.6*H+Pw*Hw/3+Uup*xU+khW*(My/Wsum)+kvW*(Mw/Wsum);
+  const FSo=Mr/Mo,FSs=(2/3*c*B+V*tan(2/3*ph*R)+Pp)/Hs,dd=(Mr-Mo)/V,e=B/2-dd;
+  const Bp=Math.abs(e)<=B/6?B:B-2*Math.abs(e);
+  const qmax=Math.abs(e)<=B/6?V/B*(1+6*Math.abs(e)/B):(dd>0?2*V/(3*dd):Infinity),qmin=Math.abs(e)<=B/6?V/B*(1-6*Math.abs(e)/B):0;
+  const f_=ph*R,Nq=Math.exp(Math.PI*tan(f_))*tan(Math.PI/4+f_/2)**2,Nc=f_>0?(Nq-1)/tan(f_):5.14,Ng=2*(Nq+1)*tan(f_);
+  const DB=D/Bp,k=DB<=1?DB:Math.atan(DB),Fqd=1+2*tan(f_)*(1-sin(f_))**2*k,Fcd=1+0.4*k,Fgd=1;
+  const psi=Math.atan(Hs/V)/R,Fci=(1-psi/90)**2,Fqi=Fci,Fgi=ph>0?Math.max(0,1-psi/ph)**2:0;
+  const qs=gs*D,qu=c*Nc*Fcd*Fci+qs*Nq*Fqd*Fqi+0.5*gs*Bp*Ng*Fgd*Fgi,FSb=qu/qmax;
+  return {name,Pa,dPa,Pah,Pav,dh,dv,V,Hs,Mr,Mo,FSo,FSs,dd,e,Bp,qmax,qmin,Nc,Nq,Ng,Fcd,Fqd,Fci,Fgi,psi,qu,FSb,khW,kvW,FS,ok:[FSo>=FS[0],FSs>=FS[1],FSb>=FS[2]]};
+ };
+ const cs=one('常時',st.P,0,false,p.FSn),ce=one('地震時',st.P,Math.max(0,eq.P-st.P),true,p.FSe);
+ return {H2,fb,bb,sw,B3,Pw,st,eq,parts,Wsum,Kp,Pp,Dp,Uup,Cv,cases:[cs,ce],del:del/R,key,kb,ka,kx};
+}
+const RB={D13:[1.267,1.27],D16:[1.986,1.59],D19:[2.865,1.91],D22:[3.871,2.22],D25:[5.067,2.54]};
+function rcSec(name,Mu,Vu,h,o){/* Mu t·m/m, Vu t/m, h m */
+ const fc=o.fc,fy=o.fy,[Ab,db]=RB[o.bar]||RB.D16,hc=h*100,dd=hc-o.cov-db/2,b=100;
+ const b1=fc<=280?0.85:Math.max(0.65,0.85-0.05*(fc-280)/70),rb=0.85*b1*fc/fy*6120/(6120+fy),rmax=0.75*rb,rmin=14/fy,m=fy/(0.85*fc);
+ const Rn=Math.abs(Mu)*1e5/(0.9*b*dd*dd),disc=1-2*m*Rn/fy,r=disc>0?(1-Math.sqrt(disc))/m:Infinity;
+ const Asr=r*b*dd,Asmin=Math.min(rmin*b*dd,4/3*Asr),Ast=0.5*(fy<4200?0.002:0.0018)*b*hc,As=Math.max(Asr,Asmin,Ast);
+ const smax=Math.min(3*hc,45),cand=[10,12.5,15,17.5,20,25,30,35,40,45].filter(x=>x<=smax);let sp=cand[0];for(const x of cand)if(Ab*100/x>=As-1e-9)sp=x;
+ const Aspro=Ab*100/sp,phVc=0.85*0.53*Math.sqrt(fc)*b*dd/1000,gov=As===Asr?'計算需求':As===Ast?'溫度鋼筋（每面）':'最小鋼筋量';
+ return {name,Mu,Vu,h:hc,d:dd,Rn,r,rmax,rmin,Asr,Asmin,Ast,As,sp,Aspro,bar:o.bar,phVc,okV:phVc>=Math.abs(Vu),okR:r<=rmax,gov,side:o.side};
+}
+function rwDesign(p,r){
+ const o={fc:p.fc,fy:p.fy,cov:p.cov,bar:p.bar},L1=p.LFn,L2=p.LFe,R=Math.PI/180,gw=1,{H,d,B,D,Hw,gb,gs,gc,kh}=p,fx=p.f,H2=r.H2,sw=r.sw,del=r.del*R;
+ const out=[];
+ /* 牆身底部 */
+ const Kah=r.st.P*Math.cos(del)/(0.5*gb*H*H),hw2=Math.max(0,Hw-d);
+ const Fs=0.5*Kah*gb*H2*H2,Fw=0.5*gw*hw2*hw2,Ms=Fs*H2/3+Fw*hw2/3+(p.q||0)*Kah*H2*H2/2,Vs=Fs+Fw+(p.q||0)*Kah*H2;
+ const dP=(r.eq.P-r.st.P)*Math.cos(del)*(H2/H)**2,Wst=gc*(p.a*H2+0.5*(r.fb+r.bb)*H2),Me=Ms+dP*0.6*H2+kh*Wst*H2*0.4,Ve=Vs+dP+kh*Wst;
+ out.push(rcSec('牆身底部（基腳頂面）',Math.max(L1*Ms,L2*Me),Math.max(L1*Vs,L2*Ve),sw,{...o,side:'牆背側（受拉）'}));
+ /* 基腳：地盤反力分布 */
+ const qx=(c,x)=>{const V=c.V,e=c.e;if(Math.abs(e)<=B/6)return V/B+12*V*e*(B/2-x)/(B**3);const L=3*c.dd;return e>0?Math.max(0,c.qmax*(1-x/L)):Math.max(0,c.qmax*(1-(B-x)/(3*(B-c.dd))))};
+ const N=200,integ=(x0,x1,fn)=>{let s=0,h=(x1-x0)/N;for(let i=0;i<N;i++){s+=fn(x0+(i+.5)*h)*h}return s};
+ let tM=0,tV=0,hM=0,hV=0;
+ r.cases.forEach((c,i)=>{const LF=i?L2:L1,wt=gc*d+gs*Math.max(0,D-d),wh=gc*d+gb*H2+(p.q||0);
+  const Mt=integ(0,fx,x=>(qx(c,x)-wt)*(fx-x)),Vt=integ(0,fx,x=>qx(c,x)-wt);
+  const x0=fx+sw,Mh=integ(x0,B,x=>(wh-qx(c,x))*(x-x0)),Vh=integ(x0,B,x=>wh-qx(c,x));
+  tM=Math.max(tM,LF*Mt);tV=Math.max(tV,LF*Vt);hM=Math.max(hM,LF*Mh);hV=Math.max(hV,LF*Vh)});
+ if(fx>0)out.push(rcSec('基腳趾版（牆面處）',tM,tV,d,{...o,side:'底層（受拉）'}));
+ if(B-fx-sw>0.01)out.push(rcSec('基腳踵版（牆背處）',hM,hV,d,{...o,side:'頂層（受拉）'}));
+ return out;
+}
+function rwDXF(p,r,RC,info){
+ const mm=v=>Math.round(v*1000*10)/10,E=[],U=s=>String(s).replace(/[^\x20-\x7e]/g,c=>'\\U+'+c.charCodeAt(0).toString(16).toUpperCase().padStart(4,'0'));
+ const L=(ly,x1,y1,x2,y2)=>E.push(`0\nLINE\n8\n${ly}\n10\n${mm(x1)}\n20\n${mm(y1)}\n30\n0\n11\n${mm(x2)}\n21\n${mm(y2)}\n31\n0`);
+ const PL=(ly,pts,close)=>{for(let i=0;i<pts.length-1;i++)L(ly,...pts[i],...pts[i+1]);if(close)L(ly,...pts[pts.length-1],...pts[0])};
+ const C=(ly,x,y,rad)=>E.push(`0\nCIRCLE\n8\n${ly}\n10\n${mm(x)}\n20\n${mm(y)}\n30\n0\n40\n${mm(rad)}`);
+ const T=(ly,x,y,h,s,al=0,rot=0)=>E.push(`0\nTEXT\n8\n${ly}\n10\n${mm(x)}\n20\n${mm(y)}\n30\n0\n40\n${mm(h)}\n1\n${U(s)}\n50\n${rot}\n7\nCHT\n72\n${al}\n11\n${mm(x)}\n21\n${mm(y)}\n31\n0`);
+ const th=0.1;/* 字高 100 mm（1:50 出圖約 2 mm）*/
+ const dim=(x1,y1,x2,y2,off,txt)=>{/* off>0：水平尺寸往下、垂直尺寸往左 */
+  if(Math.abs(y1-y2)<1e-9){const y=y1-off;L('標註',x1,y1-0.05*Math.sign(off),x1,y-0.08*Math.sign(off));L('標註',x2,y2-0.05*Math.sign(off),x2,y-0.08*Math.sign(off));L('標註',x1,y,x2,y);[x1,x2].forEach(x=>L('標註',x-0.04,y-0.04,x+0.04,y+0.04));T('標註',(x1+x2)/2,y+0.04,th*0.9,txt,1)}
+  else{const x=x1-off;L('標註',x1-0.05*Math.sign(off),y1,x-0.08*Math.sign(off),y1);L('標註',x2-0.05*Math.sign(off),y2,x-0.08*Math.sign(off),y2);L('標註',x,y1,x,y2);[y1,y2].forEach(y=>L('標註',x-0.04,y-0.04,x+0.04,y+0.04));T('標註',x-0.04,(y1+y2)/2,th*0.9,txt,1,90)}};
+ const {H,d,a,B,D,Hw}=p,f=p.f,H2=r.H2,fb=r.fb,bb=r.bb,s1=f,s2=f+fb,s3=s2+a,s4=s3+bb,cv=p.cov/100,key=r.key,kx=r.kx,kb=r.kb,ka=r.ka;
+ /* 輪廓 */
+ const out=[[0,0]];if(key){out.push([kx,0],[kx,-ka],[kx+kb,-ka],[kx+kb,0])}out.push([B,0],[B,d],[s4,d],[s3,H],[s2,H],[s1,d],[0,d]);PL('結構線',out,true);
+ L('結構線',s1,d,s4,d);T('文字',s4+0.05,d+0.03,th*0.7,'施工縫');
+ /* 地面、回填、水位 */
+ const fy0=s1+Math.max(0,D-d)*p.S1;L('地面線',-1.2,D,fy0,D);L('地面線',s3,H,B+1.5,H);L('地面線',-1.2,0,0,0);L('地面線',B,0,B+1.5,0);
+ for(let x=-1.1;x<fy0-0.1;x+=0.2)L('地面線',x,D,x-0.1,D-0.1);for(let x=s3+0.1;x<B+1.5;x+=0.2)L('地面線',x,H,x-0.1,H-0.1);
+ T('文字',-1.15,D+0.05,th*0.8,'計畫河床／牆前土面');
+ if(Hw>0){L('水位線',B,Hw,B+1.5,Hw);PL('水位線',[[B+0.6,Hw],[B+0.53,Hw+0.1],[B+0.67,Hw+0.1]],true);T('水位線',B+0.75,Hw+0.03,th*0.8,'牆背水位 Hw='+Hw.toFixed(2)+' m')}
+ /* 鋼筋 */
+ const rc=n=>RC.find(x=>x.name.startsWith(n)),R0=rc('牆身'),Rt=rc('基腳趾'),Rh=rc('基腳踵'),Rk=rc('止滑榫'),hook=0.3;
+ const off=(P1,P2,dist)=>{const dx=P2[0]-P1[0],dy=P2[1]-P1[1],l=Math.hypot(dx,dy),nx=-dy/l*dist,ny=dx/l*dist;return [[P1[0]+nx,P1[1]+ny],[P2[0]+nx,P2[1]+ny]]};
+ /* 牆背鋼筋（沿牆背面內縮保護層，下端彎入基腳底層） */
+ const [b1,b2]=off([s4,d],[s3,H],cv);const xb=b1[0];
+ PL('鋼筋',[[b2[0],H-cv],[xb,cv+0.03],[xb-hook*1.5,cv+0.03]]);
+ /* 牆面鋼筋（沿牆面內縮保護層，至基腳頂後垂直下至底層，彎向牆踵） */
+ const cvh=cv*Math.sqrt(1+p.S1*p.S1),xf=y=>s1+(y-d)*p.S1+cvh,ft=xf(H-cv),fbm=xf(d);
+ PL('鋼筋',[[ft,H-cv],[fbm,d],[fbm,cv+0.03],[fbm+hook*1.5,cv+0.03]]);
+ const f1=[fbm,d],f2=[ft,H-cv];
+ /* 牆頂橫筋 */ L('鋼筋',ft,H-cv,b2[0],H-cv);
+ /* 基腳上下層 */
+ PL('鋼筋',[[cv,d-cv-hook],[cv,cv],[B-cv,cv],[B-cv,d-cv-hook]]);L('鋼筋',cv,d-cv,B-cv,d-cv);
+ for(let x=cv+0.15;x<B-cv;x+=0.3){C('鋼筋',x,cv+0.03,0.01);C('鋼筋',x,d-cv-0.03,0.01)}
+ for(let y=d+0.3;y<H-cv;y+=0.3){C('鋼筋',xb-0.03,y,0.01)}
+ /* 止滑榫 */
+ /* 鋼筋標註 */
+ const lab=(x,y,tx,ty,s)=>{L('文字',x,y,tx,ty);L('文字',tx,ty,tx+0.08*s.length*0.9,ty);T('文字',tx+0.02,ty+0.03,th*0.8,s)};
+ if(R0)lab(xb,d+H2*0.55,B+0.25,d+H2*0.7,`${R0.bar}@${R0.sp} 牆背主筋`);
+ if(R0)lab(f1[0]+(f2[0]-f1[0])*0.6,d+H2*0.6,-1.25,d+H2*0.8,`${R0.bar}@${R0.sp} 牆面筋`);
+ if(Rt)lab(f*0.5,cv,-1.25,-0.35-(key?ka:0),`${Rt.bar}@${Rt.sp} 基腳底層筋`);
+ if(Rh)lab(B-0.3,d-cv,B+0.25,d+0.35,`${Rh.bar}@${Rh.sp} 基腳頂層筋`);
+ /* 尺寸 */
+ const bot=key?ka:0;
+ dim(0,0,B,0,0.75+bot,`B=${(B*1000).toFixed(0)}`);
+ dim(0,0,s1,0,0.45+bot,`${(f*1000).toFixed(0)}`);dim(s1,0,s4,0,0.45+bot,`${((s4-s1)*1000).toFixed(0)}`);if(B-s4>0.01)dim(s4,0,B,0,0.45+bot,`${((B-s4)*1000).toFixed(0)}`);
+ dim(s2,H,s3,H,-0.3,`${(a*1000).toFixed(0)}`);
+ dim(-1.25,0,-1.25,H,0.35,`H=${(H*1000).toFixed(0)}`);dim(0,0,0,d,0.45,`${(d*1000).toFixed(0)}`);dim(0,0,0,D,0.85,`D=${(D*1000).toFixed(0)}`);
+ if(key){dim(kx,-ka,kx+kb,-ka,0.2,`${(kb*1000).toFixed(0)}`);dim(kx,-ka,kx,0,0.15,`${(ka*1000).toFixed(0)}`)}
+ T('標註',s1+fb/2-0.3,d+H2/2,th*0.9,`1:${p.S1}`,1,Math.atan2(H2,fb)*180/Math.PI);
+ /* 圖名與說明 */
+ const ty=-1.5-bot;
+ T('文字',B/2,ty,th*2,info.title||'重力式擋土牆標準斷面圖',1);T('文字',B/2,ty-0.3,th*1.1,'S=1:50　單位：mm',1);
+ const notes=['說明：',`1. 混凝土 fc'=${p.fc} kgf/cm2，鋼筋 fy=${p.fy} kgf/cm2，保護層 ${p.cov} cm。`,`2. 背填土 φ=${p.pb}°、c=${p.cb} t/m2、γ=${p.gb} t/m3；基礎土 φ=${p.ph}°、c=${p.c} t/m2。`,...(info.notes||[]),'4. 本圖由工具箱依輸入值自動產生，僅供設計參考，正式圖說請依技師簽證成果。'];
+ notes.forEach((s,i)=>T('文字',-1.25,ty-0.7-i*0.2,th*0.9,s));
+ const lay=[['結構線',2,'CONTINUOUS'],['地面線',3,'CONTINUOUS'],['水位線',5,'DASHED'],['鋼筋',4,'CONTINUOUS'],['文字',4,'CONTINUOUS'],['標註',4,'CONTINUOUS']];
+ const hd=`0\nSECTION\n2\nHEADER\n9\n$ACADVER\n1\nAC1009\n9\n$DWGCODEPAGE\n3\nANSI_950\n9\n$LTSCALE\n40\n20\n0\nENDSEC\n`;
+ const tb=`0\nSECTION\n2\nTABLES\n0\nTABLE\n2\nLTYPE\n70\n2\n0\nLTYPE\n2\nCONTINUOUS\n70\n0\n3\nSolid line\n72\n65\n73\n0\n40\n0.0\n0\nLTYPE\n2\nDASHED\n70\n0\n3\n__ __ __\n72\n65\n73\n2\n40\n15.0\n49\n10.0\n49\n-5.0\n0\nENDTAB\n0\nTABLE\n2\nLAYER\n70\n${lay.length}\n`+lay.map(([n,c,lt])=>`0\nLAYER\n2\n${n}\n70\n0\n62\n${c}\n6\n${lt}`).join('\n')+`\n0\nENDTAB\n0\nTABLE\n2\nSTYLE\n70\n1\n0\nSTYLE\n2\nCHT\n70\n0\n40\n0.0\n41\n0.8\n50\n0.0\n71\n0\n42\n2.5\n3\ntxt.shx\n4\nchineset.shx\n0\nENDTAB\n0\nENDSEC\n`;
+ return hd+tb+`0\nSECTION\n2\nENTITIES\n`+E.join('\n')+`\n0\nENDSEC\n0\nEOF\n`;
+}
+function rwRows(p,r,RC,proj){
+ const n=(x,k=3)=>Number.isFinite(x)?+x.toFixed(k):'—',ok=b=>b?'O.K.':'N.G.',cs=r.cases,A=[];
+ A.push([(proj||'')+' 重力式擋土牆結構計算書'],[]);
+ A.push(['一、設計條件'],['安全係數','常時','地震'],['傾倒',2.0,1.5],['滑動',1.5,1.2],['支承力',3.0,2.0],[]);
+ A.push(['基本參數','符號','數值','單位'],
+  ['基礎土 凝聚力','c',p.c,'t/m²'],['基礎土 內摩擦角','φ',p.ph,'deg'],['基礎土 單位重','γ',p.gs,'t/m³'],
+  ['背填土 凝聚力','cb',p.cb,'t/m²'],['背填土 內摩擦角','φb',p.pb,'deg'],['背填土 單位重','γb',p.gb,'t/m³'],
+  ['混凝土 單位重','γc',p.gc,'t/m³'],['混凝土強度',"f'c",p.fc,'kgf/cm²'],['鋼筋降伏強度','fy',p.fy,'kgf/cm²'],
+  ['水平地震係數','Kh',p.kh,''],['垂直地震係數','Kv',p.kv,''],[]);
+ A.push(['斷面尺寸','符號','數值','單位'],['擋土牆頂寬','S3',p.a,'m'],['牆身高度（含基腳）','H',p.H,'m'],['牆背後水位高','Hw',p.Hw,'m'],['牆趾處土深','D',p.D,'m'],['基腳厚度','d',p.d,'m'],
+  ['止滑榫厚度','b',r.key?r.kb:0,'m'],['止滑榫深度','a',r.key?r.ka:0,'m'],['基腳底寬','B',p.B,'m'],['基腳趾長','f',p.f,'m'],['牆面坡度 1:S1','S1',p.S1,''],['牆背坡度 1:S2','S2',p.S2,''],['踵長','B3',n(r.B3),'m'],['超載重','q',p.q||0,'t/m²'],[]);
+ A.push(['二、重量計算'],['項目','體積 (m³/m)','單位重 (t/m³)','V (t)','x (m)','V·x (t·m)']);
+ r.parts.forEach(x=>A.push([x.n,n(x.A,4),x.g,n(x.V),n(x.x),n(x.V*x.x)]));
+ A.push(['合計','','',n(r.Wsum),'',n(r.parts.reduce((s,x)=>s+x.V*x.x,0))],[]);
+ A.push(['三、土壓力（試誤土楔法）'],['項目','常時','地震時','單位'],
+  ['主動土壓力 Pa（地震含 ΔPa）',n(r.st.P),n(r.eq.P),'t/m'],['破壞面與垂直夾角',n(r.st.t,1),n(r.eq.t,1),'deg'],
+  ['水平分力 Pah',n(cs[0].Pah),n(cs[1].Pah+cs[1].dh),'t/m'],['垂直分力 Pav',n(cs[0].Pav),n(cs[1].Pav+cs[1].dv),'t/m'],
+  ['作用位置','H/3','ΔPa 於 0.6H',''],['牆背水壓力 Pw',n(r.Pw),n(r.Pw),'t/m'],['上浮力 U',n(r.Uup),n(r.Uup),'t/m'],['牆背凝聚力 2cb·H/3',n(r.Cv),n(r.Cv),'t/m'],
+  ['被動土壓係數 Kp',n(r.Kp),n(r.Kp),''],['被動推力 Pp',n(r.Pp),n(r.Pp),'t/m'],[]);
+ A.push(['四、穩定性檢核'],['項目','常時','地震時','規定（常時／地震）','常時','地震時'],
+  ['ΣV (t/m)',n(cs[0].V),n(cs[1].V)],['ΣH (t/m)',n(cs[0].Hs),n(cs[1].Hs)],['抵抗力矩 Mr (t·m/m)',n(cs[0].Mr),n(cs[1].Mr)],['傾倒力矩 Mo (t·m/m)',n(cs[0].Mo),n(cs[1].Mo)],
+  ['1. 傾倒 Fs=Mr/Mo',n(cs[0].FSo),n(cs[1].FSo),'≥2.0／≥1.5',ok(cs[0].ok[0]),ok(cs[1].ok[0])],
+  ['2. 滑動 Fs=(2c/3·B+ΣV·tan(2φ/3)+Pp)/ΣH',n(cs[0].FSs),n(cs[1].FSs),'≥1.5／≥1.2',ok(cs[0].ok[1]),ok(cs[1].ok[1])],
+  ['合力距牆趾 d (m)',n(cs[0].dd),n(cs[1].dd)],['偏心 e=B/2−d (m)',n(cs[0].e),n(cs[1].e)],["有效寬 B' (m)",n(cs[0].Bp),n(cs[1].Bp)],
+  ['q(toe) (t/m²)',n(cs[0].qmax),n(cs[1].qmax)],['q(heel) (t/m²)',n(cs[0].qmin),n(cs[1].qmin)],
+  ['Nc',n(cs[0].Nc),n(cs[1].Nc)],['Nq',n(cs[0].Nq),n(cs[1].Nq)],['Nγ',n(cs[0].Ng),n(cs[1].Ng)],['Fcd',n(cs[0].Fcd),n(cs[1].Fcd)],['Fqd',n(cs[0].Fqd),n(cs[1].Fqd)],
+  ['ψ (deg)',n(cs[0].psi,2),n(cs[1].psi,2)],['Fci=Fqi',n(cs[0].Fci),n(cs[1].Fci)],['Fγi',n(cs[0].Fgi),n(cs[1].Fgi)],
+  ['極限承載力 qu (t/m²)',n(cs[0].qu,2),n(cs[1].qu,2)],
+  ['3. 承載力 Fs=qu/qmax',n(cs[0].FSb),n(cs[1].FSb),'≥3.0／≥2.0',ok(cs[0].ok[2]),ok(cs[1].ok[2])],[]);
+ A.push(['五、配筋設計（USD）',`保護層 ${p.cov} cm，載重因數 常時 ${p.LFn}／地震 ${p.LFe}，b=100 cm`],
+  ['斷面','h (cm)','d (cm)','Mu (t·m)','Vu (t)','Rn','ρ計算','ρmin','ρmax','As需 (cm²)','As採 (cm²)','控制','配筋','As配 (cm²)','φVc (t)','剪力']);
+ RC.forEach(x=>A.push([x.name,n(x.h,1),n(x.d,1),n(x.Mu),n(x.Vu),n(x.Rn,2),n(x.r,5),n(x.rmin,4),n(x.rmax,4),n(x.Asr,2),n(x.As,2),x.gov,`${x.bar}@${x.sp}`,n(x.Aspro,2),n(x.phVc,2),ok(x.okV)]));
+ const st=RC[0],pl=0.55*1.33*Math.sqrt(p.fc)*100*st.h*st.h/6/1e5;
+ A.push(['牆身底部無筋混凝土 φMn=0.55×1.33√fc′·S (t·m)',n(pl,2),'','Mu',n(st.Mu,3),pl>=st.Mu?'O.K.':'N.G.']);
+ return A;
+}
+let B5MAP=null;
+function dxfBig5(str){
+ if(!B5MAP){B5MAP=new Map();try{const td=new TextDecoder('big5');const buf=new Uint8Array(2);
+  for(let a=0x81;a<=0xFE;a++)for(let b=0x40;b<=0xFE;b++){if(b>0x7E&&b<0xA1)continue;buf[0]=a;buf[1]=b;const ch=td.decode(buf);if(ch.length===1&&ch!=='\uFFFD'&&!B5MAP.has(ch))B5MAP.set(ch,[a,b])}}catch(e){}}
+ const s=str.replace(/\\U\+([0-9A-F]{4})/g,(m,h)=>{const ch=String.fromCharCode(parseInt(h,16));return B5MAP.has(ch)?ch:m});
+ const out=[];for(const ch of s){const c=ch.charCodeAt(0);if(c<128)out.push(c);else{const v=B5MAP.get(ch);if(v)out.push(v[0],v[1]);else for(const x of '\\U+'+c.toString(16).toUpperCase().padStart(4,'0'))out.push(x.charCodeAt(0))}}
+ return new Uint8Array(out);
+}
+function zipStore(name,data){/* 單檔 ZIP（不壓縮），檔名 UTF-8 */
+ const crcT=zipStore.t||(zipStore.t=Array.from({length:256},(_,n)=>{let c=n;for(let k=0;k<8;k++)c=c&1?0xEDB88320^(c>>>1):c>>>1;return c>>>0}));
+ let crc=0xFFFFFFFF;for(let i=0;i<data.length;i++)crc=crcT[(crc^data[i])&255]^(crc>>>8);crc=(crc^0xFFFFFFFF)>>>0;
+ const nm=new TextEncoder().encode(name),d=new Date(),dt=((d.getFullYear()-1980)<<9)|((d.getMonth()+1)<<5)|d.getDate(),tm=(d.getHours()<<11)|(d.getMinutes()<<5)|(d.getSeconds()>>1);
+ const lh=new DataView(new ArrayBuffer(30)),ch=new DataView(new ArrayBuffer(46)),ed=new DataView(new ArrayBuffer(22)),n=data.length;
+ [[0,0x04034b50,4],[4,20,2],[6,0x0800,2],[8,0,2],[10,tm,2],[12,dt,2],[14,crc,4],[18,n,4],[22,n,4],[26,nm.length,2],[28,0,2]].forEach(([o,v,z])=>z===4?lh.setUint32(o,v,true):lh.setUint16(o,v,true));
+ [[0,0x02014b50,4],[4,20,2],[6,20,2],[8,0x0800,2],[10,0,2],[12,tm,2],[14,dt,2],[16,crc,4],[20,n,4],[24,n,4],[28,nm.length,2],[30,0,2],[32,0,2],[34,0,2],[36,0,2],[38,0,4],[42,0,4]].forEach(([o,v,z])=>z===4?ch.setUint32(o,v,true):ch.setUint16(o,v,true));
+ const cdOff=30+nm.length+n;[[0,0x06054b50,4],[4,0,2],[6,0,2],[8,1,2],[10,1,2],[12,46+nm.length,4],[16,cdOff,4],[20,0,2]].forEach(([o,v,z])=>z===4?ed.setUint32(o,v,true):ed.setUint16(o,v,true));
+ return new Blob([lh.buffer,nm,data,ch.buffer,nm,ed.buffer]);
+}
+let rwLast=null;
 const calc={
  rain(){
   const P=v('r-P'),T=v('r-T'),t=v('r-t');
@@ -762,39 +1049,41 @@ const calc={
   return {title:`滯洪沉砂池 A=${f(A,2)}ha`,text:s,val:Vd};
  },
  wall(){
-  const H=v('w-H'),a=v('w-a'),B=v('w-B'),gc=v('w-gc'),gs=v('w-gs'),ph=v('w-ph')*Math.PI/180,qs=v('w-q'),mu=v('w-mu'),kh=v('w-kh'),qa=v('w-qa'),rock=$('w-fd').value==='rock';
-  const W1=a*H*gc,x1=B-a/2,y1=H/2,W2=(B-a)*H/2*gc,x2=2*(B-a)/3,y2=H/3,W=W1+W2,Mr=W1*x1+W2*x2;
-  const Ka=Math.tan(Math.PI/4-ph/2)**2;
-  const th=Math.atan(kh),KAE=Math.cos(ph-th)**2/(Math.cos(th)**2*(1+Math.sqrt(Math.sin(ph)*Math.sin(ph-th)/Math.cos(th)))**2);
-  const cases=[];
-  const mk=(name,Pa,Pq,dP,Fi,Mi,fsS,fsO)=>{
-   const Hs=Pa+Pq+dP+Fi,Mo=Pa*H/3+Pq*H/2+dP*0.6*H+Mi;
-   const FSs=mu*W/Hs,FSo=Mr/Mo,xb=(Mr-Mo)/W,e=B/2-xb,lim=rock?B/4:B/6;
-   const qmax=Math.abs(e)<=B/6?W/B*(1+6*Math.abs(e)/B):(xb>0?2*W/(3*xb):Infinity),qmin=Math.abs(e)<=B/6?W/B*(1-6*Math.abs(e)/B):0;
-   cases.push({name,Hs,Mo,FSs,FSo,e,lim,qmax,qmin,ok:[FSs>=fsS,FSo>=fsO,Math.abs(e)<=lim,qmax<=qa],fsS,fsO});
-  };
-  mk('常時',0.5*gs*H*H*Ka,qs*H*Ka,0,0,0,1.5,2.0);
-  mk('地震時',0.5*gs*H*H*Ka,qs*H*KAE,0.5*gs*H*H*(KAE-Ka),kh*W,kh*(W1*y1+W2*y2),1.2,1.5);
-  const all=cases.every(c=>c.ok.every(Boolean));
-  const ck=b=>b?'<span class="ok">OK</span>':'<span class="ng">NG</span>';
-  $('w-big').innerHTML=all?'<span class="ok">全部通過</span>':'<span class="ng">需調整斷面</span>';
-  $('w-sub').textContent=`牆重 ${f(W,1)} kN/m，Ka = ${f(Ka,3)}，KAE = ${f(KAE,3)}`;
-  $('w-tb').innerHTML=`<tr><th>檢核</th>${cases.map(c=>`<th>${c.name}</th>`).join('')}</tr>
-  <tr><td>滑動 FS</td>${cases.map(c=>`<td>${f(c.FSs,2)} ≥ ${c.fsS} ${ck(c.ok[0])}</td>`).join('')}</tr>
-  <tr><td>傾倒 FS</td>${cases.map(c=>`<td>${f(c.FSo,2)} ≥ ${c.fsO} ${ck(c.ok[1])}</td>`).join('')}</tr>
-  <tr><td>偏心 e</td>${cases.map(c=>`<td>${f(c.e,3)} ≤ ${f(c.lim,3)} ${ck(c.ok[2])}</td>`).join('')}</tr>
-  <tr><td>qmax kPa</td>${cases.map(c=>`<td>${f(c.qmax,1)} ≤ ${f(qa,0)} ${ck(c.ok[3])}</td>`).join('')}</tr>`;
+  const g=id=>v('rw-'+id),p={H:g('H'),d:g('d'),a:g('a'),S1:g('S1'),S2:g('S2'),B:g('B'),f:g('f'),D:g('D'),Hw:g('Hw'),q:g('q')||0,cb:g('cb')||0,pb:g('pb'),gb:g('gb'),c:g('c')||0,ph:g('ph'),gs:g('gs'),gc:g('gc'),kh:g('kh')||0,kv:g('kv')||0,heel:$('rw-heel').value==='1',pas:$('rw-pas').value==='1',FSn:[2,1.5,3],FSe:[1.5,1.2,2],kb:g('kb')||0,ka:g('ka')||0,kx:isFinite(g('kx'))?g('kx'):g('f'),fc:g('fc')||280,fy:g('fy')||2800,cov:isFinite(g('cov'))?g('cov'):7.5,bar:$('rw-bar').value,LFn:g('LFn')||1.7,LFe:g('LFe')||1.3};
+  const r=rwCalc(p);
+  if(r.err){$('rw-big').innerHTML=`<span class="ng">${esc(r.err)}</span>`;$('rw-sub').textContent='';$('rw-tb').innerHTML='';$('rw-steps').textContent='';$('rw-svg').innerHTML='';$('rw-rc').innerHTML='';return {title:'擋土牆（尺寸有誤）',text:r.err,val:false}}
+  const cs=r.cases,all=cs.every(c=>c.ok.every(Boolean)),ck=b=>b?'<span class="ok">OK</span>':'<span class="ng">NG</span>';
+  $('rw-big').innerHTML=all?'<span class="ok">全部通過</span>':'<span class="ng">需調整斷面</span>';
+  $('rw-sub').textContent=`牆體＋土重 ${f(r.Wsum,2)} t/m，常時 Pa ${f(r.st.P,3)} t/m，地震 Pa+ΔPa ${f(r.eq.P,3)} t/m`;
+  $('rw-tb').innerHTML=`<tr><th>檢核</th>${cs.map(c=>`<th>${c.name}</th>`).join('')}</tr>
+  <tr><td>傾倒 Fs</td>${cs.map(c=>`<td>${f(c.FSo,2)} ≥ ${c.FS[0]} ${ck(c.ok[0])}</td>`).join('')}</tr>
+  <tr><td>滑動 Fs</td>${cs.map(c=>`<td>${f(c.FSs,2)} ≥ ${c.FS[1]} ${ck(c.ok[1])}</td>`).join('')}</tr>
+  <tr><td>承載力 Fs</td>${cs.map(c=>`<td>${f(c.FSb,2)} ≥ ${c.FS[2]} ${ck(c.ok[2])}</td>`).join('')}</tr>
+  <tr><td>極限承載力 qu</td>${cs.map(c=>`<td>${f(c.qu,2)} t/m²</td>`).join('')}</tr>
+  <tr><td>最大地盤反力 qmax</td>${cs.map(c=>`<td>${f(c.qmax,2)} t/m²</td>`).join('')}</tr>
+  <tr><td>偏心 e</td>${cs.map(c=>`<td>${f(c.e,3)} m ${Math.abs(c.e)<=p.B/6?'（≤B/6 梯形）':'（>B/6 三角形）'}</td>`).join('')}</tr>`;
+  const RC=rwDesign(p,r);rwLast={p,r,RC};const stem=RC[0],plain=0.55*1.33*Math.sqrt(p.fc)*100*stem.h*stem.h/6/1e5;
+  $('rw-rc').innerHTML=`<tr><th>斷面</th><th>Mu／Vu</th><th>需要 As</th><th>建議配筋</th><th>剪力</th></tr>`+RC.map(x=>`<tr><td><b>${esc(x.name)}</b><br><small>h=${f(x.h,1)} cm，d=${f(x.d,1)} cm</small></td><td>${f(x.Mu,2)} t·m<br>${f(x.Vu,2)} t</td><td>${f(x.As,2)} cm²<br><small>${x.gov}${x.okR?'':'<span class="ng">，超過 ρmax</span>'}</small></td><td><b>${x.bar}@${x.sp}</b><br><small>${esc(x.side)}，${f(x.Aspro,2)} cm²</small></td><td>φVc ${f(x.phVc,1)} t ${x.okV?'<span class="ok">OK</span>':'<span class="ng">NG</span>'}</td></tr>`).join('')+`<tr><td colspan="5"><small>牆身底部以無筋混凝土檢核：φMn＝0.55×1.33√fc′·S＝${f(plain,2)} t·m ${plain>=stem.Mu?'≥':'<'} Mu ${f(stem.Mu,2)} t·m，${plain>=stem.Mu?'<span class="ok">無筋混凝土即可承受</span>，牆身可只配溫度鋼筋或銲接鋼線網':'<span class="ng">需配置受拉鋼筋</span>'}。</small></td></tr>`;
   /* drawing */
-  const sc=Math.min(200/B,150/H),ox=40,oy=180,X=x=>ox+x*sc,Y=y=>oy-y*sc;
-  const pl=cases[0],pw=(0.5*gs*H*H*Ka+qs*H*Ka)/H*2;
-  $('w-svg').innerHTML=`<rect x="${X(B)}" y="${Y(H)}" width="${300-X(B)}" height="${H*sc}" fill="#8a6a4e" opacity=".35"/>
-   <polygon points="${X(0)},${Y(0)} ${X(B)},${Y(0)} ${X(B)},${Y(H)} ${X(B-a)},${Y(H)}" fill="#b9b2a8" stroke="currentColor"/>
-   <line x1="0" y1="${oy}" x2="300" y2="${oy}" stroke="currentColor"/>
-   <polygon points="${X(B)},${Y(H)} ${X(B)},${Y(0)} ${Math.min(295,X(B)+Math.min(60,pw*2))},${Y(0)}" fill="#0b6fa8" opacity=".35"/>
-   <g font-size="12" fill="currentColor"><text x="${X(B-a/2)-10}" y="${Y(H)-6}">a=${f(a,2)}</text><text x="${X(B/2)-14}" y="${oy+15}">B=${f(B,2)}</text><text x="${X(0)-36}" y="${Y(H/2)}">H=${f(H,2)}</text><text x="${X(B)+6}" y="${Y(H/2)}">土壓力</text></g>`;
-  const s=`重力式擋土牆 H=${f(H,2)} m，頂寬 ${f(a,2)} m，底寬 ${f(B,2)} m\nγc=${gc}，γ=${gs} kN/m³，φ=${v('w-ph')}°，q=${qs} kPa，μ=${mu}，kh=${kh}\nW1=${f(W1,2)}（x=${f(x1,3)}），W2=${f(W2,2)}（x=${f(x2,3)}），ΣW=${f(W,2)} kN/m，Mr=${f(Mr,2)} kN·m/m\nKa=tan²(45−φ/2)=${f(Ka,4)}，KAE=${f(KAE,4)}\n`+cases.map(c=>`【${c.name}】ΣH=${f(c.Hs,2)} kN/m，Mo=${f(c.Mo,2)}\n 滑動 FS=μΣW/ΣH=${f(c.FSs,2)}（≥${c.fsS}）${c.ok[0]?'OK':'NG'}\n 傾倒 FS=Mr/Mo=${f(c.FSo,2)}（≥${c.fsO}）${c.ok[1]?'OK':'NG'}\n 偏心 e=${f(c.e,3)} m（≤${rock?'B/4':'B/6'}=${f(c.lim,3)}）${c.ok[2]?'OK':'NG'}\n 基礎應力 qmax=${f(c.qmax,1)}，qmin=${f(c.qmin,1)} kPa（qa=${qa}）${c.ok[3]?'OK':'NG'}`).join('\n');
-  $('w-steps').textContent=s;
-  return {title:`擋土牆 H=${f(H,1)}m B=${f(B,2)}m ${all?'OK':'NG'}`,text:s,val:all};
+  const {H,d,a,B,D,Hw}=p,fx=p.f,fb=r.fb,bb=r.bb,sc=Math.min(230/B,175/(H+(r.key?r.ka:0))),ox=40,oy=200,X=x=>ox+x*sc,Y=y=>oy-y*sc;
+  const s1=fx,s2=fx+fb,s3=fx+fb+a,s4=fx+fb+a+bb;
+  $('rw-svg').innerHTML=`<rect x="${X(B)}" y="${Y(H)}" width="${310-X(B)}" height="${H*sc}" fill="#8a6a4e" opacity=".3"/>
+   ${p.heel?`<polygon points="${X(s4)},${Y(d)} ${X(B)},${Y(d)} ${X(B)},${Y(H)} ${X(s3)},${Y(H)}" fill="#8a6a4e" opacity=".3"/>`:''}
+   <polygon points="${X(-0.6)},${Y(0)} ${X(0)},${Y(0)} ${X(0)},${Y(d)} ${X(s1)},${Y(d)} ${X(s1+Math.max(0,D-d)*p.S1)},${Y(D)} ${X(-0.6)},${Y(D)}" fill="#8a6a4e" opacity=".3"/>
+   <rect x="${X(0)}" y="${Y(d)}" width="${B*sc}" height="${d*sc}" fill="#b9b2a8" stroke="currentColor"/>
+   <polygon points="${X(s1)},${Y(d)} ${X(s4)},${Y(d)} ${X(s3)},${Y(H)} ${X(s2)},${Y(H)}" fill="#cfc9be" stroke="currentColor"/>
+   ${r.key?`<rect x="${X(r.kx)}" y="${Y(0)}" width="${r.kb*sc}" height="${r.ka*sc}" fill="#b9b2a8" stroke="currentColor"/><text x="${X(r.kx+r.kb)+3}" y="${Y(-r.ka/2)+4}" font-size="11" fill="currentColor">止滑榫</text>`:''}
+   ${Hw>0?`<line x1="${X(B)}" y1="${Y(Hw)}" x2="310" y2="${Y(Hw)}" stroke="#0b6fa8" stroke-width="2" stroke-dasharray="5 3"/><text x="${X(B)+4}" y="${Y(Hw)-4}" font-size="11" fill="#0b6fa8">Hw=${f(Hw,2)}</text>`:''}
+   <line x1="${X(B)}" y1="${Y(0)}" x2="${X(B)}" y2="${Y(H)}" stroke="#b3261e" stroke-dasharray="3 3"/>
+   <line x1="0" y1="${oy}" x2="320" y2="${oy}" stroke="currentColor" opacity=".5"/>
+   <g font-size="11" fill="currentColor"><text x="${X(B/2)-14}" y="${oy+14+(r.key?r.ka*sc:0)}">B=${f(B,2)}</text><text x="${X(s2)}" y="${Y(H)-5}">S3=${f(a,2)}</text><text x="4" y="${Y(H/2)}">H=${f(H,2)}</text><text x="${X(fx/2)-8}" y="${Y(d/2)+4}">d=${f(d,2)}</text><text x="${X(-0.6)+2}" y="${Y(D)-4}">D=${f(D,2)}</text><text x="${X(B)+4}" y="${Y(H/2)}" fill="#b3261e">假想牆背</text></g>`;
+  const c0=cs[0];
+  const s=`重力式擋土牆（含基腳）\n斷面：H=${f(H,2)} m（基腳 d=${f(d,2)}，牆身 ${f(r.H2,2)}），頂寬 ${f(a,2)}，牆面 1:${f(p.S1,2)}，牆背 1:${f(p.S2,2)}，底寬 B=${f(B,2)}，趾長 ${f(fx,2)}，踵長 ${f(r.B3,3)}，牆趾土深 D=${f(D,2)}，Hw=${f(Hw,2)} m\n背填土 cb=${p.cb}，φb=${p.pb}°，γb=${p.gb}；基礎土 c=${p.c}，φ=${p.ph}°，γ=${p.gs}；γc=${p.gc}；Kh=${p.kh}，Kv=${p.kv}\n`+
+   `【重量】\n`+r.parts.map(x=>` ${x.n}：${f(x.A,4)} m³ × ${x.g} = ${f(x.V,3)} t，x=${f(x.x,3)} m`).join('\n')+`\n 合計 W=${f(r.Wsum,3)} t/m\n`+
+   `【土壓力】試誤土楔（δ=${f(r.del,1)}°，含凝聚力與水壓）\n 常時 Pa=${f(r.st.P,3)} t/m（破壞面與垂直夾角 ${f(r.st.t,1)}°），作用於 H/3\n 地震 Pa+ΔPa=${f(r.eq.P,3)} t/m（${f(r.eq.t,1)}°），ΔPa=${f(cs[1].dPa,3)} 作用於 0.6H\n 牆背水壓 Pw=${f(r.Pw,3)}，上浮力 U=${f(r.Uup,3)}，牆背凝聚力 2cb·H/3=${f(r.Cv,3)} t/m\n 被動土壓 Kp=${f(r.Kp,3)}，Pp=${f(r.Pp,3)} t/m${p.pas?'':'（不計入）'}\n`+
+   (r.key?` 止滑榫：厚 b=${f(r.kb,2)} m、深 a=${f(r.ka,2)} m，被動土壓算至深度 ${f(r.Dp,2)} m\n`:'')+cs.map(c=>`【${c.name}】ΣV=${f(c.V,3)}，ΣH=${f(c.Hs,3)}，Mr=${f(c.Mr,3)}，Mo=${f(c.Mo,3)} t·m/m${c.khW?`（含 Kh·W=${f(c.khW,3)}、Kv·W=${f(c.kvW,3)}）`:''}\n 1.傾倒 Fs=Mr/Mo=${f(c.FSo,3)}（≥${c.FS[0]}）${c.ok[0]?'OK':'NG'}\n 2.滑動 Fs=(2c/3·B+ΣV·tan(2φ/3)+Pp)/ΣH=${f(c.FSs,3)}（≥${c.FS[1]}）${c.ok[1]?'OK':'NG'}\n 3.承載力 d=${f(c.dd,3)}，e=${f(c.e,3)}，B′=${f(c.Bp,3)} m，qmax=${f(c.qmax,3)}，qmin=${f(c.qmin,3)} t/m²\n  Nc=${f(c.Nc,2)}，Nq=${f(c.Nq,2)}，Nγ=${f(c.Ng,2)}，Fcd=${f(c.Fcd,3)}，Fqd=${f(c.Fqd,3)}，ψ=${f(c.psi,2)}°，Fci=Fqi=${f(c.Fci,3)}，Fγi=${f(c.Fgi,3)}\n  qu=${f(c.qu,2)} t/m²，Fs=qu/qmax=${f(c.FSb,3)}（≥${c.FS[2]}）${c.ok[2]?'OK':'NG'}`).join('\n')+`\n【配筋】fc′=${p.fc}，fy=${p.fy} kgf/cm²，保護層 ${p.cov} cm，載重因數 常時 ${p.LFn}／地震 ${p.LFe}\n`+RC.map(x=>` ${x.name}：h=${f(x.h,1)} cm，d=${f(x.d,1)} cm，Mu=${f(x.Mu,3)} t·m，Vu=${f(x.Vu,3)} t，Rn=${f(x.Rn,2)}，ρ=${f(x.r,5)}，As需=${f(x.Asr,2)}，As採=${f(x.As,2)} cm²（${x.gov}）→ ${x.bar}@${x.sp}（${f(x.Aspro,2)} cm²，${x.side}）；φVc=${f(x.phVc,2)} t ${x.okV?'OK':'NG'}`).join('\n')+`\n 牆身底部無筋混凝土 φMn=${f(plain,2)} t·m ${plain>=stem.Mu?'≥':'<'} Mu`;
+  $('rw-steps').textContent=s;
+  return {title:`擋土牆 H=${f(H,2)}m B=${f(B,2)}m ${all?'OK':'NG'}`,text:s,val:all};
  },
  usle(){
   const Rm=v('u-R'),K=v('u-K'),l=v('u-l'),s=v('u-s'),C=v('u-C'),P=v('u-P'),ha=v('u-A');
@@ -821,7 +1110,7 @@ const calc={
   return {title:`坡度 ${f(p,1)}% ${i>=0?lv[i][1]:''}`,text:s,val:p};
  }
 };
-const ids={rain:'r-',peak:'p-',ditch:'d-',pond:'v-',wall:'w-',usle:'u-',slope:'s-'};
+const ids={rain:'r-',peak:'p-',ditch:'d-',pond:'v-',wall:'rw-',usle:'u-',slope:'s-'};
 
 /* C value chips */
 const cs=[['陡峻山地 0.75–0.90',0.85],['山嶺區 0.70–0.80',0.75],['丘陵/森林 0.50–0.75',0.65],['平坦耕地 0.45–0.60',0.5],['非農業使用 0.75–0.95',0.9],['開發中 1.0',1]];
@@ -831,7 +1120,7 @@ $('p-chips').addEventListener('click',e=>{const b=e.target.closest('button');if(
 /* inputs remembered */
 const saved=store.get('swc-in',{});
 document.querySelectorAll('main input[id],main select[id]').forEach(el=>{
- if(/^(n-|k-|y-|m-|f-|a-|o-|lg-|w2-|g-|ht-)/.test(el.id)||el.type==='file')return;
+ if(/^(n-|k-|y-|m-|f-|a-|o-|lg-|w2-|g-|ht-|l-)/.test(el.id)||el.type==='file')return;
  if(saved[el.id]!=null)el.value=saved[el.id];
  el.addEventListener('input',()=>{
   if(el.id==='s-p'||el.id==='s-d'){/* direct entries override each other */ if(el.id==='s-p'&&el.value)$('s-d').value='';if(el.id==='s-d'&&el.value)$('s-p').value=''}
@@ -848,6 +1137,19 @@ $('r-to').addEventListener('click',()=>{$('p-I').value=R.rain.val.toFixed(2);sav
 $('p-to').addEventListener('click',()=>{$('d-Q').value=R.peak.val.toFixed(3);saved['d-Q']=$('d-Q').value;store.set('swc-in',saved);run('ditch');location.hash='ditch'});
 
 $('v-from').addEventListener('click',()=>{const T=$('r-T');T.value='50';saved['r-T']='50';run('rain');$('v-I').value=R.rain.val.toFixed(2);saved['v-I']=$('v-I').value;if(R.usle){$('v-Am').value=R.usle.val.toFixed(2);saved['v-Am']=$('v-Am').value}store.set('swc-in',saved);run('pond')});
+
+/* 擋土牆：Excel 計算書與 CAD 圖 */
+const rwmsg=t=>{$('rw-msg').textContent=t};
+const rwProj=()=>(typeof PROJ!=='undefined'?PROJ.pj:'');
+$('rw-copy').addEventListener('click',e=>{if(!rwLast)return;const A=rwRows(rwLast.p,rwLast.r,rwLast.RC,rwProj());copy(A.map(r=>r.map(c=>String(c).replace(/[\t\n]/g,' ')).join('\t')).join('\n'),e.target);rwmsg('已複製為表格格式，在 Excel 選一個儲存格貼上即可分欄。')});
+$('rw-xls').addEventListener('click',async e=>{if(!rwLast)return;const b=e.target,o=b.textContent;b.disabled=true;b.textContent='產生中…';
+ try{await lib('https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js');const A=rwRows(rwLast.p,rwLast.r,rwLast.RC,rwProj());
+  const ws=XLSX.utils.aoa_to_sheet(A);ws['!cols']=[38,12,12,16,12,12,10,9,9,11,11,16,12,11,10,8].map(w=>({wch:w}));const wb=XLSX.utils.book_new();XLSX.utils.book_append_sheet(wb,ws,'重力式擋土牆');
+  await saveFile(fname(`擋土牆計算書 H${rwLast.p.H}m ${today()}`)+'.xlsx',new Blob([XLSX.write(wb,{bookType:'xlsx',type:'array'})]),rwmsg)}catch(err){rwmsg('Excel 產生失敗，請檢查網路後再試')}
+ b.disabled=false;b.textContent=o});
+$('rw-dxf').addEventListener('click',()=>{if(!rwLast)return;const {p,r,RC}=rwLast,c=r.cases;
+ const nt=[`3. 穩定檢核：常時 傾倒 Fs=${c[0].FSo.toFixed(2)}、滑動 ${c[0].FSs.toFixed(2)}、承載 ${c[0].FSb.toFixed(2)}；地震時 ${c[1].FSo.toFixed(2)}、${c[1].FSs.toFixed(2)}、${c[1].FSb.toFixed(2)}。`];
+ const nm=fname(`擋土牆斷面圖 H${p.H}m ${today()}`);saveFile(nm+'.zip',zipStore(nm+'.dxf',dxfBig5(rwDXF(p,r,RC,{title:(rwProj()?rwProj()+' ':'')+'重力式擋土牆標準斷面圖',notes:nt}))),t=>rwmsg(t.startsWith('已')?t+'（解壓縮後即為 DXF 檔，可用 AutoCAD 開啟）':t))});
 
 /* records */
 let recs=store.get('swc-rec',[]);
@@ -915,18 +1217,64 @@ const TPLS={
 };
 const PROJ={pj:'崎林橋上游野溪治理三期工程',org:'農業部農村發展及水土保持署臺北分署',sv:'永達技術顧問有限公司',site:'新竹縣寶山鄉'};
 const supTpl=c=>c==='S'?TPLS:TPLQ;
-const toItems=arr=>arr.map(([n,s,h])=>({n,s,h:h||'',d:'',m:'',r:''}));
+const toItems=arr=>arr.map(([n,s,h])=>({n,s,h:h||'',d:'',m:'',v:[],r:''}));
 
+/* 依監造計畫「實際抽查情形」提示，產生各項所需填寫欄位 */
+const KCH={'軀體模':1,'裸露面造型模':1,'造型模':1,'凸式':1,'凹式':1,'螺栓':1,'鐵絲':1,'單股':1,'雙股':1,'焊接':1,'光面網':1,'竹節網':1};
+const KDIM={'長':1,'寬':1,'深':1,'高':1,'高程':1,'深度':1,'長度':1,'寬度':1};
+function kFields(h){
+ h=String(h||'');if(!h.trim())return [{t:'txt',pre:'',suf:'',ph:'實際情形（含檢查數據）'}];
+ const F=[];
+ if(h==='洩水管／生態孔 每 m一處')return [{t:'num',pre:'洩水管 每',suf:'m一處'},{t:'num',pre:'生態孔 每',suf:'m一處'}];
+ if(h==='墊塊或間格器')return [{t:'ch',lb:'',o:['墊塊','間格器']}];
+ for(const grp of h.split('；')){
+  const parts=grp.split('／').map(s=>s.replace(/^\s+$/,''));
+  if(parts.length>1&&parts.every(p=>KCH[p.trim()])){F.push({t:'ch',lb:'',o:parts.map(p=>p.trim())});continue}
+  const unit=(parts[parts.length-1].match(/ (m|cm|mm)$/)||[])[1]||'';
+  const m=/^(.+)是否修補$/.exec(parts[parts.length-1]);
+  if(m&&parts.length>1){parts.slice(0,-1).concat(m[1]).forEach(p=>F.push({t:'yn',lb:p+'是否修補',o:['是','否']}));continue}
+  for(let p of parts){
+   if(p==='墊塊或間格器'){F.push({t:'ch',lb:'',o:['墊塊','間格器']});continue}
+   if(/是否|有無/.test(p)){
+    const yn=/有無/.test(p)?['有','無']:['是','否'];
+    const segs=p.split('、');
+    if(segs.length>1&&segs.filter(s=>/是否|有無/.test(s)).length>1)segs.forEach(s=>F.push({t:'yn',lb:s,o:yn}));
+    else F.push({t:'yn',lb:p,o:yn});
+    continue}
+   if(/ /.test(p)||/：$/.test(p)){
+    const seg=p.split(' ');/* 空白處即為填寫欄位 */
+    if(seg.length===1){F.push({t:'num',pre:seg[0],suf:''});continue}
+    for(let i=0;i<seg.length-1;i++)F.push({t:'num',pre:i===0?seg[0]:'',suf:seg[i+1],join:i>0});
+    continue}
+   if(KDIM[p.trim()]){F.push({t:'num',pre:p.trim(),suf:unit||'m'});continue}
+   if(F.length&&F[F.length-1].t==='yn'&&/^是否/.test(F[F.length-1].lb)&&!/^(位置|材料|尺寸|長×寬)$/.test(p.trim())){F.push({t:'yn',lb:'是否'+p.trim(),o:['是','否']});continue}
+   F.push({t:'txt',pre:p.trim(),suf:''});
+  }
+ }
+ return F;
+}
+function kCompose(F,v){/* 組成「實際抽查情形」文字 */
+ const out=[];let cur='';
+ F.forEach((f,i)=>{const x=(v&&v[i]!=null)?String(v[i]).trim():'';
+  let s;
+  if(f.t==='yn')s=x?`${f.lb}：${x}`:'';
+  else if(f.t==='ch')s=x;
+  else s=x?`${f.pre}${f.pre&&f.t==='txt'?'：':''}${x}${f.suf}`:'';
+  if(f.join){cur+=x?`${x}${f.suf}`:'';return}
+  if(cur)out.push(cur);cur=s;});
+ if(cur)out.push(cur);
+ return out.join('；');
+}
 let chk=store.get('swc-chk',[]),cur=null;
 const today=()=>{const d=new Date(),p=x=>String(x).padStart(2,'0');return `${d.getFullYear()}-${p(d.getMonth()+1)}-${p(d.getDate())}`};
 const KF=['cat','rd','no','pj','ct','sv','wk','tm','lc','dt','wx','hp','df','due','rs','rdt','rjt','by','mg'];
 const kmsg=t=>{$('k-msg').textContent=t};
 const TM={self:['施工前','施工中','完成後'],Q:['檢查停留點','施工中(隨機)抽查','施工完成檢查'],S:['安全衛生查驗點','施工中(隨機)抽查']};
 const RS={self:['合格','不合格，須改善後複查','有條件通過'],sup:['','已完成改善（檢附改善前中後照片）','未完成改善，填具「缺失改善追蹤表」進行追蹤改善']};
-const tplOf=r=>r.kind==='sup'?supTpl(r.cat):TPL;
+const tplOf=r=>r.kind==='sup'?supTpl(r.cat):TPLQ;
 function blank(kind,keep,cat){
- const k=keep||store.get('swc-chk-last',{}),c=cat||'Q',T=kind==='sup'?supTpl(c):TPL,wk=kind==='sup'?Object.keys(T)[0]:'擋土牆';
- return {id:'',kind,cat:c,pj:k.pj||PROJ.pj,ct:k.ct||'',sv:k.sv||PROJ.sv,wk,tm:kind==='sup'?TM[c][1]:'施工中',lc:'',dt:today(),wx:'晴',hp:'',df:'',due:'',rs:kind==='sup'?'':'合格',rdt:'',rjt:'',by:'',mg:'',rd:'',sg1:'',sg2:'',items:kind==='sup'?toItems(T[wk]):TPL[wk].map(([n,s])=>({n,s,d:'',m:'',r:''})),photos:[],fixed:''};
+ const k=keep||store.get('swc-chk-last',{}),c=cat||'Q',T=kind==='sup'?supTpl(c):TPLQ,wk=Object.keys(T)[0];
+ return {id:'',kind,cat:c,pj:k.pj||PROJ.pj,ct:k.ct||'',sv:k.sv||PROJ.sv,wk,tm:kind==='sup'?TM[c][1]:'施工中',lc:'',dt:today(),wx:'晴',hp:'',df:'',due:'',rs:kind==='sup'?'':'合格',rdt:'',rjt:'',by:'',mg:'',rd:'',sg1:'',sg2:'',items:toItems(T[wk]),photos:[],fixed:''};
 }
 function opts(id,list,val){const el=$(id);el.innerHTML=list.map(o=>`<option value="${esc(o)}">${esc(o||'（尚未複查）')}</option>`).join('');if(val&&!list.includes(val))el.insertAdjacentHTML('beforeend',`<option value="${esc(val)}">${esc(val)}</option>`);el.value=val??''}
 function setKind(kind){
@@ -942,17 +1290,24 @@ function setKind(kind){
  $('k-ml').textContent=sup?'複查人員':'工地主任／主管';
  $('k-s1l').textContent=sup?'監造現場人員簽名':'檢查人員簽名';$('k-s2l').textContent=sup?'複查人員簽名':'工地主任簽名';
  $('k-h2').textContent=sup?(cur.cat==='S'?'監造紀錄表（施工安全衛生抽查）':'監造紀錄表（施工品質抽查）'):'自主檢查表';
- $('k-ld').textContent=sup?'依本案監造計畫書附錄二、五格式：逐項對照抽查標準填寫實際抽查情形（含檢查數據），判定合格、不合格或無此項；不合格會列入缺失改善紀錄，並可產生不符合事項追蹤改善表。':'承攬廠商施工自主檢查：選工項帶出檢查項目，逐項填實際檢查情形與結果，不合格會自動列入缺失改善紀錄。';
+ $('k-ld').textContent=sup?'依本案監造計畫書附錄二、五格式：逐項對照抽查標準填寫實際抽查情形（含檢查數據），判定合格、不合格或無此項；不合格會列入缺失改善紀錄，並可產生不符合事項追蹤改善表。':'承攬廠商施工自主檢查：檢查項目、標準與填寫欄位同本案監造計畫書附錄二抽查紀錄表，逐項填實際檢查數據並判定結果；不合格會自動列入缺失改善紀錄。';
  $('k-items').classList.remove('two');
 }
 function fill(){
  setKind(cur.kind);
  KF.forEach(k=>{$('k-'+k).value=cur[k]??''});items();photos();sum();if(sg1){sg1.draw();sg2.draw()}
 }
+function kInputs(x){
+ if(!x.v&&x.m)return `<input class="m" data-f="m" value="${esc((x.d?'設計 '+x.d+'／':'')+x.m)}" aria-label="${esc(x.n)} 實際情形">`;
+ const F=kFields(x.h),v=x.v||[];
+ return `<div class="flds m">${F.map((f,k)=>{const val=v[k]??'',al=esc(x.n+' '+(f.lb||f.pre||f.suf||'實際情形'));
+  if(f.t==='yn'||f.t==='ch')return `<label class="fd">${f.lb?`<span>${esc(f.lb)}</span>`:''}<select data-f="v" data-k="${k}" aria-label="${al}"><option value="">${f.t==='yn'?'請選':'請選擇'}</option>${f.o.map(o=>`<option${val===o?' selected':''}>${esc(o)}</option>`).join('')}</select></label>`;
+  return `<label class="fd${f.t==='txt'?' wide':''}">${f.pre?`<span>${esc(f.pre)}</span>`:''}<input data-f="v" data-k="${k}" ${f.t==='num'?'type="text" inputmode="decimal" class="n"':''} value="${esc(val)}" placeholder="${esc(f.ph||'')}" aria-label="${al}">${f.suf?`<span>${esc(f.suf)}</span>`:''}</label>`}).join('')}</div>`;
+}
 function items(){
  $('k-items').innerHTML=cur.items.map((x,i)=>`<div class="it ${x.r==='合格'?'pass':x.r==='不合格'?'fail':''}" data-i="${i}">
   <div><b>${esc(x.n)}</b><small>${esc(x.s)}</small></div>
-  <input class="m" data-f="m" value="${esc((x.d?'設計 '+x.d+'／':'')+x.m)}" placeholder="${esc(cur.kind==='sup'?(x.h||'實際抽查情形（含檢查數據）'):'實際檢查情形')}" aria-label="${esc(x.n)} 實際情形">
+  ${kInputs(x)}
   <select data-f="r" aria-label="${esc(x.n)} 結果"><option value="">結果</option>${[['合格','○ 合格'],['不合格','× 不合格'],['無此項','／ 無此項']].map(([o,l])=>`<option value="${o}"${x.r===o?' selected':''}>${l}</option>`).join('')}</select></div>`).join('');
 }
 function photos(){$('k-ph').innerHTML=cur.photos.map((p,i)=>`<figure><img src="${p}" alt="照片 ${i+1}"><button type="button" data-rp="${i}" aria-label="移除照片">✕</button></figure>`).join('')}
@@ -961,19 +1316,19 @@ function sum(){
  $('k-big').innerHTML=ng.length?`<span class="ng">${ng.length} 項不合格</span>`:todo?`<span>${todo} 項未填</span>`:'<span class="ok">全部合格</span>';
  $('k-sub').textContent=`合格 ${ok}　不合格 ${ng.length}　無此項 ${na}　共 ${n} 項`;
 }
-$('k-items').addEventListener('input',e=>{const el=e.target,row=el.closest('.it');if(!row)return;const x=cur.items[row.dataset.i];x[el.dataset.f]=el.value;
+$('k-items').addEventListener('input',e=>{const el=e.target,row=el.closest('.it');if(!row)return;const x=cur.items[row.dataset.i];if(el.dataset.f==='v'){x.v=x.v||[];x.v[+el.dataset.k]=el.value;x.m=kCompose(kFields(x.h),x.v);return}x[el.dataset.f]=el.value;
  if(el.dataset.f==='r'){row.className='it '+(x.r==='合格'?'pass':x.r==='不合格'?'fail':'');
   if(x.r==='不合格'&&!cur.df.includes(x.n)){cur.df=(cur.df?cur.df+'\n':'')+`${x.n}：${x.m||'不符'+x.s}，`;$('k-df').value=cur.df}
   if(x.r==='不合格'&&cur.kind!=='sup'){cur.rs='不合格，須改善後複查';$('k-rs').value=cur.rs}
   sum()}});
 KF.forEach(k=>$('k-'+k).addEventListener('input',()=>{cur[k]=$('k-'+k).value;
- if(k==='wk'){cur.items=cur.kind==='sup'?toItems(tplOf(cur)[cur.wk]):TPL[cur.wk].map(([n,s])=>({n,s,d:'',m:'',r:''}));items();sum()}
+ if(k==='wk'){const T=tplOf(cur);if(T[cur.wk]){cur.items=toItems(T[cur.wk]);items();sum()}}
  if(k==='cat'){const T=tplOf(cur);cur.wk=Object.keys(T)[0];cur.tm=TM[cur.cat][1];cur.items=toItems(T[cur.wk]);setKind('sup');$('k-wk').value=cur.wk;$('k-tm').value=cur.tm;items();sum()}}));
 
 $('k-add').addEventListener('click',()=>{const n=$('k-add');if(n.dataset.open)return;n.dataset.open=1;
  const d=document.createElement('div');d.className='fields';d.style.marginTop='8px';d.innerHTML='<label><span>項目</span><input id="k-nn"></label><label><span>標準</span><input id="k-ns" value="依設計圖說"></label><div class="btns w"><button type="button" id="k-nok">加入</button></div>';
  n.parentNode.after(d);$('k-nn').focus();
- $('k-nok').addEventListener('click',()=>{const t=$('k-nn').value.trim();if(t){cur.items.push({n:t,s:$('k-ns').value.trim(),d:'',m:'',r:''});items();sum()}d.remove();delete n.dataset.open});
+ $('k-nok').addEventListener('click',()=>{const t=$('k-nn').value.trim();if(t){cur.items.push({n:t,s:$('k-ns').value.trim(),h:'',d:'',m:'',v:[],r:''});items();sum()}d.remove();delete n.dataset.open});
 });
 $('k-allok').addEventListener('click',()=>{cur.items.forEach(x=>{if(!x.r)x.r='合格'});items();sum()});
 $('k-pf').addEventListener('change',async e=>{
@@ -1033,7 +1388,7 @@ let dl=null;try{window.claude&&window.claude.use&&window.claude.use('downloads')
 async function saveFile(name,data,say){
  if(!dl){try{const u=URL.createObjectURL(data instanceof Blob?data:new Blob([data])),a=document.createElement('a');a.href=u;a.download=name;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),30000);say('已下載 '+name)}catch(e){say('下載失敗，請改用「複製文字」')}return}
  try{await dl.save({filename:name,data});say('已產生 '+name)}
- catch(e){const c=e&&e.code;say(c==='declined'?'已取消下載':c==='rate_limited'?'下載視窗已開啟，請稍候再試':c==='host_unavailable'?'這個 App 無法存檔，請改用瀏覽器開啟':'下載失敗，請稍後再試')}
+ catch(e){const c=e&&e.code;say(c==='declined'?'已取消下載':c==='rate_limited'?'下載視窗已開啟，請稍候再試':c==='host_unavailable'?'這個 App 無法存檔，請改用瀏覽器開啟':c==='rejected_extension'?'不支援這種檔案格式':'下載失敗，請稍後再試')}
 }
 async function makePDF(html,name,btn,say){
  const o=btn.textContent;btn.disabled=true;btn.textContent='產生中…';
@@ -1042,7 +1397,7 @@ async function makePDF(html,name,btn,say){
   const box=document.createElement('div');box.className='pdfbox';box.innerHTML=html;document.body.append(box);
   if(window.swcHydrate)await window.swcHydrate(box);
   await Promise.all([...box.querySelectorAll('img')].map(i=>i.decode().catch(()=>{})));
-  if(document.fonts)await document.fonts.ready;
+  if(document.fonts){try{await document.fonts.load('15px "LXGW WenKai TC"','工程檢查表')}catch(e){}await document.fonts.ready}
   const cv=await html2canvas(box,{scale:2,backgroundColor:'#ffffff'});box.remove();
   const doc=new window.jspdf.jsPDF({unit:'mm',format:'a4'}),m=8,w=210-2*m,k=cv.width/w,ph=Math.floor((297-2*m)*k);
   for(let y=0,i=0;y<cv.height;y+=ph,i++){const h=Math.min(ph,cv.height-y),c=document.createElement('canvas');c.width=cv.width;c.height=h;const g=c.getContext('2d');g.fillStyle='#fff';g.fillRect(0,0,c.width,h);g.drawImage(cv,0,y,cv.width,h,0,0,cv.width,h);if(i)doc.addPage();doc.addImage(c.toDataURL('image/jpeg',0.88),'JPEG',m,m,w,h/k)}
@@ -1073,36 +1428,27 @@ document.querySelectorAll('[data-clr]').forEach(b=>b.addEventListener('click',()
 
 /* ===== check PDF ===== */
 const mk=x=>x==='合格'?'○':x==='不合格'?'×':x==='無此項'?'／':'';
-function supHTML(r){
- const S=r.cat==='S',ck=(o,v)=>(o===v?'■':'□')+o;
- return `<h1>${esc(r.wk)}${S?'施工安全衛生抽查紀錄表':'施工抽查紀錄表'}</h1><p style="text-align:right;margin:0">編號：${esc(r.no||'')}</p>
- <table><tr><th style="width:16%">工程名稱</th><td colspan="3">${esc(r.pj)}</td></tr>
- <tr><th>施工廠商</th><td colspan="3">${esc(r.ct)}</td></tr>
- <tr><th>抽查位置</th><td>${esc(r.lc)}</td><th style="width:14%">抽查日期</th><td style="width:22%">${esc(r.dt)}</td></tr>
- <tr><th>抽查時機</th><td colspan="3">${TM[S?'S':'Q'].map(o=>ck(o,r.tm)).join('　　')}</td></tr></table>
- <table><tr><th style="width:18%">抽查工程項目</th><th>${S?'抽查標準（定量定性）':'依設計圖說、規範之抽查標準（定量定性）'}</th><th style="width:28%">實際抽查情形<br>（${S?'敘述抽查值':'含檢查數據'}）</th><th style="width:12%">抽查結果</th></tr>
- ${r.items.map(x=>`<tr><td>${esc(x.n)}</td><td>${esc(x.s)}</td><td>${esc((x.d?'設計 '+x.d+'／':'')+(x.m||''))}</td><td style="font-size:12px;line-height:1.6">${['合格','不合格','無此項'].map(o=>ck(o,x.r)).join('<br>')}</td></tr>`).join('')}</table>
- ${r.df||r.due?`<table><tr><th style="width:18%">缺失說明</th><td>${esc(r.df||'').replace(/\n/g,'<br>')}${r.due?'<br>限定完成改善日期：'+esc(r.due):''}</td></tr></table>`:''}
- <table class="sg"><tr><td colspan="2">缺失複查結果：<br>${ck('已完成改善（檢附改善前中後照片）',r.rs)}<br>${ck('未完成改善，填具「缺失改善追蹤表」進行追蹤改善',r.rs)}<br>複查日期：${esc(r.rdt||'　　年　　月　　日')}<br>複查人員職稱：${esc(r.rjt||'')}　　簽名：${r.sg2?`<img src="${r.sg2}">`:''}${esc(r.mg||'')}</td></tr>
- <tr><td colspan="2">監造現場人員簽名：${r.sg1?`<img src="${r.sg1}">`:''}${esc(r.by||'')}</td></tr></table>
- ${S?'<small>註：1.監造單位進行安全衛生查驗點或施工中(隨機)抽查時，僅需列出該次抽查之工程項目，尚未使用之工程項目不須臚列。2.本表之抽查工程項目可視實際需要作增修。</small>':''}
- ${r.photos.length?`<div class="pg">${r.photos.map((p,i)=>`<div><img src="${p}"><small>照片 ${i+1}　${esc(r.lc)}</small></div>`).join('')}</div>`:''}`;
-}
 function kHTML(r){
- if(r.kind==='sup')return supHTML(r);
- const sup=false,T='施工自主檢查表';
- return `<h1>${esc(r.wk)}${T}</h1><p class="s">${sup?esc(r.rd||'初驗')+(r.hp?'　檢驗停留點':''):''}${r.no?'　編號：'+esc(r.no):''}</p>
- <table><tr><th style="width:16%">工程名稱</th><td colspan="3">${esc(r.pj)}</td></tr>
- <tr><th>承攬廠商</th><td>${esc(r.ct)}</td><th style="width:16%">監造單位</th><td>${esc(r.sv)}</td></tr>
- <tr><th>檢查位置</th><td>${esc(r.lc)}</td><th>檢查時機</th><td>${esc(r.tm)}</td></tr>
- <tr><th>檢查日期</th><td>${esc(r.dt)}</td><th>天氣</th><td>${esc(r.wx)}</td></tr></table>
- <table><tr><th class="c" style="width:6%">項次</th><th>檢查項目</th><th>檢查標準</th>${sup?'<th>設計值</th><th>實測值</th>':'<th>實際檢查情形</th>'}<th class="c" style="width:10%">檢查結果</th></tr>
- ${r.items.map((x,i)=>`<tr><td class="c">${i+1}</td><td>${esc(x.n)}</td><td>${esc(x.s)}</td>${sup?`<td>${esc(x.d||'')}</td><td>${esc(x.m)}</td>`:`<td>${esc(x.m)}</td>`}<td class="c" style="font-size:16px">${mk(x.r)}</td></tr>`).join('')}</table>
- <small>註：檢查結果合格者「○」、不合格者「×」、無需檢查之項目「／」。</small>
- <table><tr><th style="width:16%">缺失及改善</th><td>${esc(r.df||'無').replace(/\n/g,'<br>')}${r.due?'<br>改善期限：'+esc(r.due):''}</td></tr>
- <tr><th>${sup?'查驗結果':'檢查結果'}</th><td>${esc(r.rs)}</td></tr></table>
- <table class="sg"><tr><th style="width:16%">${sup?'查驗人員':'檢查人員'}</th><td>${r.sg1?`<img src="${r.sg1}">`:''}<br>${esc(r.by)}</td><th style="width:16%">${sup?'監造主管':'工地主任'}</th><td>${r.sg2?`<img src="${r.sg2}">`:''}<br>${esc(r.mg)}</td></tr></table>
- ${r.photos.length?`<div class="pg">${r.photos.map((p,i)=>`<div><img src="${p}"><small>照片 ${i+1}　${esc(r.lc)}</small></div>`).join('')}</div>`:''}`;
+ const sup=r.kind==='sup',S=sup&&r.cat==='S',ck=(o,v)=>(o===v?'■':'□')+o,w=sup?'抽查':'檢查';
+ const title=sup?(S?'施工安全衛生抽查紀錄表':'施工抽查紀錄表'):'施工自主檢查表';
+ const tml=sup?TM[S?'S':'Q']:TM.self;
+ return `<div class="kf"><h1>${esc(r.wk)}${title}</h1><p style="text-align:right;margin:0">編號：${esc(r.no||'')}</p>
+ <table><colgroup><col style="width:16%"><col><col style="width:14%"><col style="width:24%"></colgroup>
+ <tr><th>工程名稱</th><td colspan="3">${esc(r.pj)}</td></tr>
+ <tr><th>${sup?'施工廠商':'承攬廠商'}</th><td colspan="3">${esc(r.ct)}</td></tr>
+ <tr><th>${w}位置</th><td>${esc(r.lc)}</td><th>${w}日期</th><td>${esc(r.dt)}${!sup&&r.wx?'（'+esc(r.wx)+'）':''}</td></tr>
+ <tr><th>${w}時機</th><td colspan="3">${tml.map(o=>ck(o,r.tm)).join('　　')}</td></tr></table>
+ <table><colgroup><col style="width:18%"><col><col style="width:28%"><col style="width:13%"></colgroup>
+ <tr><th>${w}工程項目</th><th>${S?'抽查標準（定量定性）':'依設計圖說、規範之'+w+'標準（定量定性）'}</th><th>實際${w}情形<br>（${S?'敘述抽查值':'含檢查數據'}）</th><th>${w}結果</th></tr>
+ ${r.items.map(x=>`<tr><td>${esc(x.n)}</td><td>${esc(x.s)}</td><td>${esc((x.d?'設計 '+x.d+'／':'')+(x.m||''))}</td><td class="rs">${['合格','不合格','無此項'].map(o=>ck(o,x.r)).join('<br>')}</td></tr>`).join('')}</table>
+ ${sup?`${r.df||r.due?`<table><colgroup><col style="width:18%"><col></colgroup><tr><th>缺失說明</th><td>${esc(r.df||'').replace(/\n/g,'<br>')}${r.due?'<br>限定完成改善日期：'+esc(r.due):''}</td></tr></table>`:''}
+ <table class="sg"><tr><td>缺失複查結果：<br>${ck('已完成改善（檢附改善前中後照片）',r.rs)}<br>${ck('未完成改善，填具「缺失改善追蹤表」進行追蹤改善',r.rs)}<br>複查日期：${esc(r.rdt||'　　年　　月　　日')}<br>複查人員職稱：${esc(r.rjt||'')}　　簽名：${r.sg2?`<img src="${r.sg2}">`:''}${esc(r.mg||'')}</td></tr>
+ <tr><td>監造現場人員簽名：${r.sg1?`<img src="${r.sg1}">`:''}${esc(r.by||'')}</td></tr></table>`
+ :`<table><colgroup><col style="width:18%"><col></colgroup><tr><th>缺失及改善</th><td>${esc(r.df||'無').replace(/\n/g,'<br>')}${r.due?'<br>改善期限：'+esc(r.due):''}</td></tr>
+ <tr><th>檢查結果</th><td>${esc(r.rs)}</td></tr></table>
+ <table class="sg"><colgroup><col style="width:18%"><col><col style="width:18%"><col></colgroup><tr><th>檢查人員</th><td>${r.sg1?`<img src="${r.sg1}">`:''}<br>${esc(r.by)}</td><th>工地主任</th><td>${r.sg2?`<img src="${r.sg2}">`:''}<br>${esc(r.mg)}</td></tr></table>`}
+ <small>註：${S?'1.監造單位進行安全衛生查驗點或施工中(隨機)抽查時，僅需列出該次抽查之工程項目，尚未使用之工程項目不須臚列。2.本表之抽查工程項目可視實際需要作增修。':'檢查結果合格者勾「合格」、不合格者勾「不合格」、無需檢查之項目勾「無此項」。'}</small>
+ ${r.photos.length?`<div class="pg">${r.photos.map((p,i)=>`<div><img src="${p}"><small>照片 ${i+1}　${esc(r.lc)}</small></div>`).join('')}</div>`:''}</div>`;
 }
 $('k-pdf').addEventListener('click',e=>{KF.forEach(k=>cur[k]=$('k-'+k).value);makePDF(kHTML(cur),fname(`${cur.dt} ${cur.wk}${cur.kind==='sup'?(cur.cat==='S'?'安衛抽查紀錄':'抽查紀錄'):'自主檢查'} ${cur.lc}`)+'.pdf',e.target,kmsg)});
 
@@ -1426,9 +1772,16 @@ $('w2-add').addEventListener('click',()=>{if(!sites)sites=[];sites.push({name:''
 $('w2-save').addEventListener('click',async()=>{if(!wdb)return w2msg('這個檢視無法儲存，請在 claude.ai 登入後開啟');if(!sites)return w2msg('工區設定還在讀取');
  const clean=sites.map(s=>({name:String(s.name||'').trim(),county:String(s.county||'').trim(),town:String(s.town||'').trim(),vill:String(s.vill||'').trim()})).filter(s=>s.county&&s.town);
  try{await wdb.doc('settings/sites').set({sites:clean,updated:stamp()});sites=clean;cfgRender();w2msg('已儲存，下次排程更新會套用')}catch(e){w2msg('儲存失敗，請稍後再試')}});
+/* GitHub Pages 版：沒有 claude.ai 資料庫時，改讀「天氣資料後台」（config.js 的 SWC_WX） */
+const WXAPI=typeof window.SWC_WX==='string'&&/^https:\/\/script\.google\.com\/macros\/s\/[\w-]+\/exec$/.test(window.SWC_WX)?window.SWC_WX:'';
+let wxTimer=null;
+async function wxGh(){if(!WXAPI)return false;
+ try{const c=new AbortController(),k=setTimeout(()=>c.abort(),15000);const r=await fetch(WXAPI+'?a=weather&_='+Date.now(),{signal:c.signal});clearTimeout(k);const j=await r.json();
+  if(j&&j.ok&&j.wx&&typeof j.wx==='object'){wx=j.wx;wrender();return true}}catch(e){}return false}
+function wxStart(){if(!WXAPI){wrender();return}$('w2-hl').textContent='讀取天氣資料中…';wxGh().then(ok=>{if(!ok){wrender();$('w2-hl').textContent='天氣資料後台暫時無法連線，稍後會自動重試'}});if(!wxTimer)wxTimer=setInterval(wxGh,30*60e3)}
 (async()=>{
- const to=setTimeout(()=>{if(!wx&&wdb==null){wdb=false;wrender()}},10000);
- try{const u=window.claude&&window.claude.use?await window.claude.use('db'):null;if(!u){wdb=false;wrender();return}wdb=u}catch(e){wdb=false;wrender();return}
+ const to=setTimeout(()=>{if(!wx&&wdb==null){wdb=false;wxStart()}},10000);
+ try{const u=window.claude&&window.claude.use?await window.claude.use('db'):null;if(!u){clearTimeout(to);wdb=false;wxStart();return}wdb=u}catch(e){clearTimeout(to);wdb=false;wxStart();return}
  wdb.doc('weather/latest').onSnapshot(s=>{clearTimeout(to);if(s.exists){wx=s.data()}wrender()},()=>{clearTimeout(to);wrender()});
  try{const s=await wdb.doc('settings/sites').get();if(s.exists||!s.metadata?.fromCache){sites=s.exists&&Array.isArray(s.data().sites)?s.data().sites.map(x=>({...x})):[{name:'竹37-1線3.2K工區',county:'新竹縣',town:'北埔鄉',vill:'外坪村'}];cfgRender()}}catch(e){w2msg('無法讀取工區設定')}
 })();
@@ -1527,7 +1880,21 @@ function hrender(){
  $('ht-src').textContent=hsrc;
  if(hc){hc.className='heatcard hl'+lv;$('h-heatt').textContent=`熱危害 ${HLV[lv]}`;const nx=days.slice(1,3).map(d=>dayMax(d)).reduce((a,b)=>b.lv>a.lv?b:a,{lv:0});
   $('h-heats').textContent=lv>=3?'今日避免 11–14 時戶外作業，點此看措施':lv>=1?`最高熱指數 ${m.hi.toFixed(0)}，點此看應採取措施`:nx.lv>=2?`未來兩天將達${HLV[nx.lv]}`:'今日無熱危害疑慮'}
+ hnowRender(D);
 }
+/* 現在當地溫度：取預報時序在此刻的內插值，並以熱指數對照法規第一級門檻 26.7 */
+const HLAW=26.7;
+function hnowRender(D){const el=$('h-heatn');if(!el)return;
+ const P=(D||[]).map(x=>({ms:Date.parse(x.dt),t:x.t,rh:x.rh})).filter(x=>isFinite(x.ms)).sort((a,b)=>a.ms-b.ms),n=Date.now();
+ let a=null,b=null;for(const x of P){if(x.ms<=n)a=x;else{b=x;break}}
+ let T,RH;if(a&&b&&b.ms-a.ms<=4*3600e3){const k=(n-a.ms)/(b.ms-a.ms);T=a.t+(b.t-a.t)*k;RH=a.rh+(b.rh-a.rh)*k}
+ else{const c=[a,b].filter(Boolean).find(x=>Math.abs(x.ms-n)<=2*3600e3);if(c){T=c.t;RH=c.rh}}
+ if(!isFinite(T)){el.innerHTML='';return}
+ const hi=hiC(T,RH),over=hi>=HLAW;
+ el.innerHTML=`<b>現在 ${T.toFixed(0)}°C</b><small>（${over?'大於':'小於'}法規 ${HLAW}）</small><small class="hix">熱指數 ${hi.toFixed(1)}</small>`;
+ el.title=`目前當地氣溫約 ${T.toFixed(1)}°C、濕度 ${Math.round(RH)}%；熱指數 ${hi.toFixed(1)}，${over?'已達':'未達'}「高氣溫作業熱危害預防指引」第一級門檻 26.7`;
+}
+setInterval(()=>{try{hnowRender(hdata||hfromWx())}catch(e){}},10*60*1000);
 function hTodayText(){const D=hdata||hfromWx();if(!D)return '';const td=today();const rows=D.filter(x=>x.dt.slice(0,10)===td&&+x.dt.slice(11,13)>=6&&+x.dt.slice(11,13)<=18).map(x=>{const hi=hiC(x.t,x.rh);return {hi,lv:hup(hlev(hi)),b:hlev(hi)}});if(!rows.length)return '';const m=rows.reduce((a,b)=>b.hi>a.hi?b:a);return `${HLV[m.lv]}（最高熱指數 ${m.hi.toFixed(1)}${m.lv>m.b?'，已依陽光直射提升一級':''}）`}
 hload();setInterval(hload,3*3600*1000);
 
@@ -1594,7 +1961,7 @@ async function hydrate(root){if(!API||!me)return;const imgs=[...root.querySelect
 window.swcHydrate=hydrate;
 window.swcImg=async s=>{if(typeof s==='string'&&s.startsWith('drv:')&&API&&me){try{await getPhotos([s.slice(4)])}catch(e){}return pcache.get(s.slice(4))||''}return s};
 let ht=null;new MutationObserver(()=>{clearTimeout(ht);ht=setTimeout(()=>hydrate(document),50)}).observe(document.body,{subtree:true,childList:true,attributes:true,attributeFilter:['src']});
-function applyRole(){setTimeout(()=>{try{grender()}catch(e){}},0);document.body.dataset.role=me?me.role:'';$('lg-who').textContent=me?`目前身分：${roleLine()}`:''}
+function applyRole(){setTimeout(()=>{try{grender()}catch(e){}try{lshow();if(document.body.dataset.v==='line')lload()}catch(e){}},0);document.body.dataset.role=me?me.role:'';$('lg-who').textContent=me?`目前身分：${roleLine()}`:''}
 function showLogin(){$('login').hidden=false;$('lg-name').value=(me&&me.name)||store.get('swc-lastname','')||''}
 $('lg-go').addEventListener('click',async()=>{const name=$('lg-name').value.trim(),code=$('lg-code').value.trim();if(!name)return $('lg-msg').textContent='請填姓名（會記在紀錄上）';if(code.length<8)return $('lg-msg').textContent='請輸入身分代碼';
  $('lg-go').disabled=true;$('lg-msg').textContent='驗證中…';
@@ -1604,9 +1971,9 @@ $('lg-go').addEventListener('click',async()=>{const name=$('lg-name').value.trim
  catch(e){$('lg-msg').textContent='無法連線，請確認網路'}
  $('lg-go').disabled=false});
 $('lg-out').addEventListener('click',()=>{me=null;keep('swc-me',null);applyRole();showLogin()});
-if(API){$('lg-box').hidden=false;applyRole();if(!me)showLogin();else{sbar('同步中…　'+roleLine());sync()}
+if(API){$('lg-box').hidden=false;applyRole();if(!me)showLogin();else{sbar('同步中…　'+roleLine());setTimeout(sync,0)}
  setInterval(sync,120000);addEventListener('online',sync);document.addEventListener('visibilitychange',()=>{if(!document.hidden)sync()})}
-if(!window.claude){document.body.classList.add('noclaude');const w=$('h-wx');if(w){w.href='https://www.cwa.gov.tw/V8/C/W/County/County.html?CID=10004';w.target='_blank';w.rel='noopener';$('h-wxt').textContent='天氣預報（中央氣象署 新竹縣）';$('h-wxs').textContent='颱風、豪雨時請同時注意水保署土石流防災資訊網';$('h-wxd').innerHTML=''}}
+if(!window.claude){document.body.classList.add('noclaude');const w=$('h-wx');if(w&&!WXAPI){w.href='https://www.cwa.gov.tw/V8/C/W/County/County.html?CID=10004';w.target='_blank';w.rel='noopener';$('h-wxt').textContent='天氣預報（中央氣象署 新竹縣）';$('h-wxs').textContent='颱風、豪雨時請同時注意水保署土石流防災資訊網';$('h-wxd').innerHTML=''}}
 
 
 
@@ -1731,8 +2098,76 @@ $('g-copy').addEventListener('click',e=>{GF.forEach(k=>gd[k]=$('g-'+k).value);co
 $('g-pdf').addEventListener('click',e=>{GF.forEach(k=>gd[k]=$('g-'+k).value);makePDF(gHTML(gd),fname(`${gd.dt} ${gname(gd)}`)+'.pdf',e.target,gmsg)});
 gd=gblank(gt);grender();glist();
 
+/* ===== LINE 群組紀錄 ===== */
+let ldays={},ldate=today(),lseq=0;
+const lmsg=t=>{$('l-msg').textContent=t};
+const lon=()=>!!(API&&me);
+function lshow(){$('l-off').hidden=lon();$('l-on').hidden=!lon()}
+/* 群組影片與檔案：登入後經後台讀取，不需公開分享 */
+function lfile(m){const x=String(m.file||'');if(!x)return '';
+ if(/^wait/.test(x))return '<p class="note">檔案存檔中，稍後再看</p>';
+ if(x==='big')return '<p class="note">超過 50 MB，未存檔，請向傳送者索取</p>';
+ if(!/^[\w-]{15,}$/.test(x))return '<p class="note">LINE 下載失敗，未存檔</p>';
+ return `<div class="lfile"><button type="button" class="ghost" data-lf="${x}" data-lt="${m.type==='video'?'video':'file'}">${m.type==='video'?'▶ 播放影片':'開啟檔案'}</button></div>`}
+async function lopen(b){const id=b.dataset.lf,vid=b.dataset.lt==='video',o=b.textContent,box=b.parentNode;b.disabled=true;b.textContent='讀取中…';
+ try{const r=await call({a:'file_get',id}),u=URL.createObjectURL(new Blob([Uint8Array.from(atob(r.data),c=>c.charCodeAt(0))],{type:vid?'video/mp4':'application/octet-stream'}));
+  if(vid){const v=document.createElement('video');v.controls=true;v.playsInline=true;v.src=u;box.replaceChildren(v);v.play().catch(()=>{})}
+  else{const a=document.createElement('a');a.href=u;a.download=r.name||'檔案';a.textContent='已備妥，點此儲存：'+(r.name||'檔案').replace(/^line_\d+_\d+_/,'');box.replaceChildren(a)}}
+ catch(e){b.disabled=false;b.textContent=o;
+  if(e.code==='too_big'){const a=document.createElement('a');a.href='https://drive.google.com/file/d/'+id+'/view';a.target='_blank';a.rel='noopener';a.textContent='檔案較大，請到雲端硬碟開啟（需有資料夾權限）';box.replaceChildren(a)}
+  else lmsg(e.code==='bad_action'?'後台程式尚未更新：請在 Apps Script 換上新版 Code.gs 並重新部署':e.code==='not_found'?'找不到這個檔案，可能已從雲端硬碟刪除':'檔案讀取失敗，請稍後再試')}}
+function lrenderMsgs(L,search){
+ $('l-msgs').innerHTML=L.length?L.map(m=>`<div class="lm">${search?`<div class="ldt">${esc(m.date)}</div>`:''}<div class="lmh"><b>${esc(m.name)}</b><time>${esc(m.time)}</time></div>${m.text?`<p>${esc(m.text)}</p>`:''}${m.photo&&/^[\w-]+$/.test(m.photo)?`<button type="button" class="lph" data-lz="${m.photo}"><img src="drv:${m.photo}" alt="群組照片"></button>`:''}${lfile(m)}</div>`).join(''):`<p class="note">${search?'找不到符合的訊息。':'這一天沒有群組訊息。'}</p>`}
+function lrenderSum(r){const s=r.sum,sup=me&&me.role==='sup';$('l-sum').hidden=false;
+ $('l-sum').innerHTML=`<h3>${esc(ldate)} 每日摘要</h3>${s?`<pre>${esc(s.text)}</pre><p class="note">依 ${esc(s.count)} 則訊息整理，${new Date(s.updated).toLocaleString('zh-TW',{hour12:false})} 更新</p>`:`<p class="note">${r.hasKey?'這一天還沒有摘要（每天 18:30 自動產生）。':'尚未設定 Claude API 金鑰，暫時不會產生摘要。'}</p>`}${sup&&r.hasKey?`<button type="button" class="ghost" id="l-mk">${s?'重新整理摘要':'立即產生摘要'}</button>`:''}`}
+async function lload(){
+ lshow();if(!lon())return;const n=++lseq;$('l-dt').value=ldate;lmsg('讀取中…');
+ try{const [a,b]=await Promise.all([call({a:'line_list',date:ldate}),call({a:'line_sum',date:ldate})]);if(n!==lseq)return;
+  ldays=a.days||{};lrenderMsgs(a.msgs||[],false);lrenderSum(b);lmsg(a.msgs&&a.msgs.length?`共 ${a.msgs.length} 則`:'')}
+ catch(e){if(n===lseq)lmsg(e.code==='bad_action'?'後台程式尚未更新：請在 Apps Script 換上新版 Code.gs 並重新部署':'讀取失敗，請確認網路後再試')}}
+function lstep(dir){const ks=Object.keys(ldays).sort();const n=dir<0?ks.filter(d=>d<ldate).pop():ks.find(d=>d>ldate);if(n){ldate=n;lload()}else lmsg(dir<0?'前面沒有紀錄了':'後面沒有紀錄了')}
+$('l-prev').addEventListener('click',()=>lstep(-1));$('l-next').addEventListener('click',()=>lstep(1));
+$('l-dt').addEventListener('change',()=>{if($('l-dt').value){ldate=$('l-dt').value;lload()}});
+async function lsearch(){const q=$('l-q').value.trim();if(!q)return lload();if(!lon())return;const n=++lseq;lmsg('搜尋中…');
+ try{const a=await call({a:'line_list',q});if(n!==lseq)return;$('l-sum').hidden=true;lrenderMsgs((a.msgs||[]).slice().reverse(),true);lmsg(`找到 ${(a.msgs||[]).length} 則（最多顯示 200 則）`)}catch(e){if(n===lseq)lmsg('搜尋失敗，請稍後再試')}}
+$('l-go').addEventListener('click',lsearch);$('l-q').addEventListener('keydown',e=>{if(e.key==='Enter')lsearch()});
+$('t-line').addEventListener('click',async e=>{const b=e.target.closest('button');if(!b)return;
+ if(b.dataset.lf)return lopen(b);
+ if(b.dataset.lz){$('l-zi').src=b.querySelector('img').src;$('l-zoom').hidden=false}
+ if(b.id==='l-mk'){const d=ldate;b.disabled=true;b.textContent='整理中…（約 10–30 秒）';try{const r=await call({a:'line_sum_now',date:d});if(d===ldate)lrenderSum({sum:r.sum,hasKey:true})}catch(x){lmsg(x.code==='no_msgs'?'這一天沒有訊息可整理':x.code==='no_key'?'尚未設定 Claude API 金鑰':'摘要產生失敗，請稍後再試');b.disabled=false;b.textContent='立即產生摘要'}}});
+$('l-zoom').addEventListener('click',()=>{$('l-zoom').hidden=true});
+lshow();
+
+/* ===== 3D 模型：清單在 models/models.json，開啟此頁才下載 ===== */
+let m3l=null,m3m=null,m3q='lite',m3seq=0;
+const m3msg=t=>{$('d-msg').textContent=t;$('d-msg').hidden=!t};
+const m3ok=x=>typeof x==='string'&&/^[\w-]+\.glb$/.test(x);
+function m3full(on){$('d-box').classList.toggle('full',on);$('d-full').textContent=on?'離開':'全螢幕';document.body.style.overflow=on?'hidden':''}
+/* 以畫面中央的地表為中心，k 為距離倍率（避免縮放時鑽進地面下） */
+function m3aim(v,k){const r=v.getBoundingClientRect(),h=v.positionAndNormalFromPoint(r.left+r.width/2,r.top+r.height/2),o=v.getCameraOrbit(),t=v.getCameraTarget();let d=o.radius;
+ if(h){const p=h.position,c=[t.x+o.radius*Math.sin(o.phi)*Math.sin(o.theta),t.y+o.radius*Math.cos(o.phi),t.z+o.radius*Math.sin(o.phi)*Math.cos(o.theta)];d=Math.hypot(c[0]-p.x,c[1]-p.y,c[2]-p.z);v.cameraTarget=`${p.x}m ${p.y}m ${p.z}m`}
+ v.cameraOrbit=`${o.theta}rad ${o.phi}rad ${Math.max(3,d*k)}m`;if(k===1)v.jumpCameraToGoal()}
+async function m3open(){if(m3m)return;const n=++m3seq;m3msg('讀取中…');
+ try{const r=await fetch('models/models.json',{cache:'no-cache'});if(r.status===404){m3msg('尚未放入模型');return}if(!r.ok)throw 0;m3l=((await r.json()).items||[]).filter(m=>m&&m3ok(m.lite));
+  if(n!==m3seq)return;if(!m3l.length){m3msg('尚未放入模型');return}
+  $('d-pick').innerHTML=m3l.map((m,i)=>`<option value="${i}">${esc(m.name||'模型 '+(i+1))}</option>`).join('');$('d-pickw').hidden=m3l.length<2;await m3load(0,'lite')}
+ catch(e){if(n===m3seq)m3msg('模型讀取失敗，請檢查網路後重新開啟此頁')}}
+async function m3load(i,q){const m=m3l[i],n=++m3seq;m3q=q;$('d-hi').hidden=true;$('d-note').textContent=[m.name,m.date&&'空拍日期 '+m.date,m.note].filter(Boolean).join('｜');m3msg('準備 3D 檢視器…');
+ try{await Promise.race([import('https://cdn.jsdelivr.net/npm/@google/model-viewer@4.0.0/dist/model-viewer.min.js'),new Promise((_,j)=>setTimeout(()=>j(Error('timeout')),30000))])}catch(e){if(n===m3seq)m3msg('3D 檢視器載入失敗，請檢查網路後重新開啟此頁');return}
+ if(n!==m3seq)return;const cam=m3m&&m3m.dataset.i===String(i)&&m3m.loaded?[m3m.getCameraOrbit().toString(),m3m.getCameraTarget().toString()]:null;
+ const v=document.createElement('model-viewer');v.dataset.i=i;Object.entries({alt:m.name||'工區 3D 模型','camera-controls':'','touch-action':'none','interaction-prompt':'none','camera-orbit':cam?cam[0]:'0deg 50deg 95%','min-camera-orbit':'auto 0deg 3m','max-camera-orbit':'auto 88deg 160%','min-field-of-view':'12deg','tone-mapping':'none','shadow-intensity':'0'}).forEach(([k,x])=>v.setAttribute(k,x));if(cam)v.setAttribute('camera-target',cam[1]);
+ v.addEventListener('progress',e=>{if(n===m3seq&&e.detail.totalProgress<1)m3msg('模型下載中 '+Math.round(e.detail.totalProgress*100)+'%')});
+ v.addEventListener('load',()=>{if(n!==m3seq)return;m3msg('');if(!cam)requestAnimationFrame(()=>m3aim(v,1));$('d-hi').hidden=q==='full'||!m3ok(m.full);$('d-hi').textContent='載入精細版'+(m.fullMB?`（約 ${+m.fullMB} MB，建議用 Wi-Fi）`:'')});
+ v.addEventListener('error',()=>{if(n!==m3seq)return;m3msg(q==='full'?'精細版無法顯示，請重新開啟此頁看一般版':'模型無法顯示，請重新開啟此頁或換一台裝置')});
+ v.src='models/'+m[q];$('d-view').replaceChildren(v);m3m=v}
+$('d-pick').addEventListener('input',()=>m3load(+$('d-pick').value,'lite'));
+$('d-hi').addEventListener('click',()=>m3load(+$('d-pick').value||0,'full'));
+$('d-box').addEventListener('click',e=>{const b=e.target.closest('[data-d3]');if(!b)return;const a=b.dataset.d3;if(a==='full')return m3full(!$('d-box').classList.contains('full'));if(!m3m||!m3m.loaded)return;
+ if(a==='in')m3aim(m3m,.6);if(a==='out')m3aim(m3m,1/.6);if(a==='all'||a==='top'){m3m.cameraTarget='auto auto auto';m3m.fieldOfView='auto';m3m.cameraOrbit=a==='top'?'0deg 0deg 100%':'0deg 50deg 95%'}});
+addEventListener('keydown',e=>{if(e.key==='Escape')m3full(false)});
+
 /* routing */
-const TT={home:'',weather:'天氣與防災',heat:'熱危害預警',calc:'水土保持計算',daily:'工程每日紀錄',check:'自主檢查表',inspect:'監造紀錄表',defect:'缺失改善紀錄',plan:'平面圖巡查',mtg:'會議紀錄',osh:'職安巡檢',ai:'職安影像判讀',log:'紀錄與備份',rain:'降雨強度',peak:'洪峰流量',ditch:'排水斷面',pond:'滯洪沉砂池',wall:'擋土牆穩定',usle:'土壤流失',slope:'坡度分級'};
+const TT={home:'',weather:'天氣與防災',heat:'熱危害預警',calc:'水土保持計算',daily:'工程每日紀錄',check:'自主檢查表',inspect:'監造紀錄表',defect:'缺失改善紀錄',plan:'平面圖巡查',mtg:'會議紀錄',line:'LINE 群組紀錄',model:'3D 模型',osh:'職安巡檢',ai:'職安影像判讀',log:'紀錄與備份',rain:'降雨強度',peak:'洪峰流量',ditch:'排水斷面',pond:'滯洪沉砂池',wall:'擋土牆穩定',usle:'土壤流失',slope:'坡度分級'};
 const CALC=['rain','peak','ditch','pond','wall','usle','slope'];
 let lastV='';
 function route(){const h=location.hash.slice(1),k=h in TT?h:'home',sec=k==='inspect'?'check':k;
@@ -1744,6 +2179,8 @@ function route(){const h=location.hash.slice(1),k=h in TT?h:'home',sec=k==='insp
  if(k==='plan')pdraw();
  if(k==='heat')hrender();
  if(k==='mtg')glist();
+ if(k==='line')lload();
+ if(k==='model')m3open();else m3full(false);
  if(k==='osh')olist();
  if(k!==lastV)window.scrollTo(0,0);lastV=k;hcount();
 }
