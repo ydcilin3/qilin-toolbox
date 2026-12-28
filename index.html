@@ -139,6 +139,7 @@ th{color:var(--mut);font-weight:500}
   <a class="card" href="#plan"><i style="--c:#8a6a1e">圖</i><span><b>平面圖巡查</b><small>在平面圖上點位置記問題・照片・追蹤改善</small></span></a>
   <a class="card" href="#osh"><i style="--c:#c25a00">安</i><span><b>職安巡檢</b><small>出發前・現場・離場三階段逐項打勾・缺失甲乙丙分級・立即停工提醒・常見錯誤速查・PDF</small></span></a>
   <a class="card" href="#ai"><i style="--c:#7a2e8a">影</i><span><b>職安影像判讀</b><small>拍照或監視器截圖・AI 判讀墜落、倒崩塌、機具、溪流水位等職安問題・轉入缺失紀錄</small></span></a>
+  <a class="card" href="#cam"><i style="--c:#8a4b16">攝</i><span><b>工地攝影機（示範）</b><small>截圖紀錄表・1～9 號九宮格・疑似違規判讀・尚未連接攝影機</small></span></a>
   <a class="card" href="#mtg"><i style="--c:#2f6f73">會</i><span><b>會議紀錄</b><small>施工協調會議・工具箱會議（勤前教育）・協議組織會議・一般會議・手機簽到・PDF</small></span></a>
   <a class="card" href="#model"><i style="--c:#3b6e4f">模</i><span><b>3D 模型</b><small>工區空拍實景模型・手機可旋轉、縮放、看細部</small></span></a>
   <a class="card" href="#line"><i style="--c:#06a14a">群</i><span><b>LINE 群組紀錄</b><small>工程群組對話與照片自動存檔・依日期瀏覽・關鍵字搜尋・每日摘要</small></span></a>
@@ -795,6 +796,100 @@ body[data-role=own] #t-mtg :is(#g-save,#g-addatt,#g-defu,[data-gdel]){display:no
    <div id="n-list"></div>
   </div>
  </div>
+</section>
+<section class="tool" id="t-cam">
+ <div id="cam-host"></div>
+ <template id="cam-tpl">
+<style>
+:host{display:block;padding-top:14px;--red:light-dark(#b3261e,#ff8a80);--grn:light-dark(#2d6b2d,#7fd37f);--on:light-dark(#fff,#15110d)}
+*{box-sizing:border-box;min-width:0}
+h1,h2,h3{line-height:1.2;margin:0}
+input,select,button{font:inherit;font-size:16px;color:inherit}
+input,select{width:100%;min-height:44px;padding:8px 10px;border:1.5px solid var(--line);border-radius:8px;background:var(--bg)}
+:is(input,select,button):focus-visible,.scroll:focus-visible{outline:3px solid var(--water);outline-offset:1px}
+button{min-height:44px;padding:8px 14px;border:0;border-radius:8px;background:var(--water);color:var(--on);font-weight:700;cursor:pointer}
+button.ghost{background:transparent;color:var(--water);border:1.5px solid var(--water)}
+button.bad{background:var(--red)}
+label span{display:block;font-size:14px;font-weight:500;color:var(--mut);margin-bottom:3px}
+.demo{background:light-dark(#fff4df,#3a2e12);color:light-dark(#6b4700,#ffd27a);font-size:14px;padding:8px 12px;border-radius:8px;margin-bottom:16px}
+h2{font-size:20px;margin:26px 0 10px}
+.hd{font-size:clamp(26px,5vw,34px);margin:0 0 12px}
+.sum{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-bottom:14px}
+.sum button{background:var(--card);color:var(--ink);padding:10px 6px;font-weight:500;font-size:14px;line-height:1.3;border:2px solid transparent}
+.sum button[aria-pressed=true]{border-color:var(--water)}
+.sum strong{display:block;font-size:28px;font-weight:900;line-height:1.1}
+button:disabled{opacity:.4;cursor:default}
+[hidden]{display:none!important}
+.g9t{display:grid;grid-template-columns:48px minmax(0,1fr) 48px;gap:8px;margin-bottom:8px}.g9t button{padding:0;font-size:22px}
+.g9{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+.g9 button{position:relative;padding:0;background:#222;border-radius:8px;overflow:hidden;color:#fff;border:3px solid transparent;line-height:1.25}
+.g9 button.hit{border-color:#d92c20}
+.g9 svg{display:block;width:100%;height:auto}
+.g9 b{display:block;padding:5px 4px;font-size:14px;font-weight:500;overflow-wrap:anywhere}
+.g9 .hit b{background:#b3261e;font-weight:700}
+dialog{width:min(900px,calc(100vw - 24px));padding:0;border:0;border-radius:12px;background:var(--bg);color:var(--ink);overflow:hidden}
+dialog::backdrop{background:#000b}
+dialog svg{display:block;width:100%;height:auto}dialog>div{padding:14px}dialog h3{font-size:18px}dialog p{margin:4px 0 0;font-size:15px;color:var(--mut)}
+.note{font-size:14px;color:var(--mut);margin:8px 0 0}
+.now{background:var(--card);border-radius:12px;padding:12px 14px;margin-top:10px}
+.now p{margin:2px 0 0;font-size:15px}
+.flt{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-bottom:12px}
+.tb{width:100%;border-collapse:collapse;font-size:15px;line-height:1.35}
+.tb th{text-align:left;font-size:14px;font-weight:500;color:var(--mut);padding:6px}
+.tb td{padding:6px;border-top:1px solid var(--line)}
+.tb .dh th{background:var(--card);color:var(--ink);font-weight:700;padding:7px 6px}
+.tb tr[data-at]{cursor:pointer}.tb tr[data-at]:hover{background:var(--card)}
+.tb td button{background:none;color:var(--water);padding:0 4px 0 0;font-variant-numeric:tabular-nums;text-decoration:underline;text-underline-offset:3px}
+.tb td:not(:nth-child(3)),.tb thead th{white-space:nowrap}.tb .cn{white-space:normal}
+.tb small{display:block;font-size:13px;color:var(--mut)}
+.msg{margin-top:10px;background:var(--card);border-radius:12px;padding:12px}
+.msg h3{font-size:16px}.msg textarea{display:block;width:100%;margin:8px 0;padding:10px;font:inherit;line-height:1.5;color:inherit;background:var(--bg);border:1.5px solid var(--line);border-radius:8px;resize:vertical}
+.msg textarea:focus-visible{outline:3px solid var(--water);outline-offset:1px}
+#c-line .bub{background:light-dark(#e3f4dc,#24391f);border-radius:12px;padding:12px;margin-top:10px;white-space:pre-line;color:var(--ink)}
+.top2{display:flex;gap:8px;margin-bottom:14px}.top2 button{flex:1}
+.ev{background:var(--card);border-radius:12px;overflow:hidden;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);margin-top:10px}
+.ev svg{display:block;width:100%;height:auto}
+.ev>div{padding:12px;display:flex;flex-direction:column;gap:4px;flex:1}
+.ev h3{font-size:18px}
+.ev p{margin:0;font-size:14px;color:var(--mut)}
+.st{font-weight:700}.s-bad{color:var(--red)}.s-ok{color:var(--grn)}
+.btns{display:flex;flex-wrap:wrap;gap:8px;margin-top:auto;padding-top:8px}.btns button{flex:1 1 auto}
+.empty{padding:28px 12px;text-align:center;color:var(--mut);background:var(--card);border-radius:12px}
+.bar{display:grid;grid-template-columns:8.5em minmax(0,1fr) 2.5em;gap:8px;align-items:center;font-size:14px;margin:5px 0}
+.bar i{display:block;height:18px;background:var(--water);border-radius:3px;min-width:2px}
+.foot{display:flex;flex-wrap:wrap;gap:8px;margin-top:22px}
+@media(max-width:560px){.ev{grid-template-columns:minmax(0,1fr)}.tb .cn{display:none}.flt{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.flt label:first-child{grid-column:1/-1}.sum strong{font-size:24px}.sum button{font-size:13px}}
+</style>
+<div class="demo">示範：截圖、時間和人員都是假資料，畫面是示意圖，尚未連接工地攝影機。操作不會存檔。</div>
+ <section id="v-list">
+ <h2 class="hd">工地攝影機</h2>
+ <div class="sum" id="c-sum"></div>
+ <div class="top2"><button type="button" data-at="">看最新九宮格</button></div>
+ <div class="now" id="c-now" aria-live="polite"></div>
+ <h2>截圖紀錄</h2>
+ <div class="flt">
+  <label><span>攝影機</span><select id="c-cam"></select></label>
+  <label><span>日期</span><select id="c-day"></select></label>
+  <label><span>狀態</span><select id="c-st"></select></label>
+ </div>
+ <p class="note" id="c-msg" role="status" style="margin:0 0 8px"></p>
+ <div id="c-list"></div>
+ <h2>確認為違規的件數</h2>
+ <div id="c-bars"></div>
+ <div class="foot"><button type="button" id="c-new">模擬一筆新截圖</button><button type="button" class="ghost" id="c-reset">恢復假資料</button></div>
+ </section>
+ <section id="v-time" hidden>
+  <button type="button" class="ghost" id="c-back" style="margin-bottom:14px">‹ 回紀錄表</button>
+  <h2 class="hd" id="c-tt"></h2>
+  <div class="g9t"><button type="button" class="ghost" data-step="1" aria-label="前一個時間">‹</button><select id="c-at" aria-label="畫面時間"></select><button type="button" class="ghost" data-step="-1" aria-label="後一個時間">›</button></div>
+  <div id="c-evs" aria-live="polite"></div>
+  <h2 id="c-g9h"></h2>
+  <div class="g9" id="c-g9"></div>
+  <p class="note" id="c-g9n"></p>
+ </section>
+<dialog id="c-big" aria-label="放大畫面"><div id="c-bigb" style="padding:0"></div><div><h3 id="c-bigt"></h3><p id="c-bigp"></p><div class="btns"><button type="button" class="ghost" data-turn="-1">上一支</button><button type="button" class="ghost" data-turn="1">下一支</button><button type="button" data-close="1">關閉</button></div></div></dialog>
+<dialog id="c-line" aria-labelledby="c-lh"><div><h3 id="c-lh">LINE 私訊預覽</h3><p>「永達技術」只傳給你，群組不會收到。這是示範，沒有真的發出。</p><p class="bub" id="c-lt"></p><div class="btns"><button type="button" id="c-lgo">查看畫面</button><button type="button" class="ghost" data-lclose="1">關閉</button></div></div></dialog>
+ </template>
 </section>
 </main>
 
@@ -1833,6 +1928,93 @@ $('a-def').addEventListener('click',async()=>{if(!aiRes)return;const photos=[];f
 function alist(){$('a-list').innerHTML=aiHist.length?aiHist.map(h=>{const k=RISK[h.res.risk]||RISK.low;return `<div class="rec" style="display:grid;grid-template-columns:${h.th?'72px ':''}1fr;gap:10px">${h.th&&/^data:image\/jpeg;base64,/.test(h.th)?`<img src="${h.th}" alt="" style="width:72px;height:72px;object-fit:cover;border-radius:6px">`:''}<div><h3>${t(h.lc||'未填位置')}</h3><time><span class="tag ${k[0]}">${k[1]}</span>${t(h.dt)}　${(h.res.findings||[]).length} 項</time><pre>${t(h.res.summary||'')}</pre></div></div>`}).join(''):'<p class="note">還沒有判讀紀錄。</p>'}
 alist();
 
+/* 工地攝影機（示範，假資料）：放在 shadow root，樣式與事件不影響其他頁 */
+(()=>{const root=document.getElementById('cam-host').attachShadow({mode:'open'});root.append(document.getElementById('cam-tpl').content.cloneNode(true));
+
+const $=i=>root.getElementById(i);
+const NUM=[1,2,3,4,5,6,7,8,9,10],nm=c=>+c===9?'9 號 大門':c+' 號';   // 公開網站不放攝影機位置
+const DOWN={7:'08:12'};                       // 假設 7 號今天斷線
+const TYPES={hat:'疑似未戴安全帽',vest:'疑似未穿反光背心',both:'疑似未戴安全帽、未穿背心',far:'有人經過，太遠無法判斷'};
+const ST={wait:'待確認',bad:'違規，待改善',fixed:'已改善',no:'誤判'};
+const pad=n=>String(n).padStart(2,'0');
+const day=k=>{const d=new Date();d.setDate(d.getDate()-k);return `${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}`};
+// [幾天前, 時間, 攝影機, 類型, 距離 m, 狀態]
+const SEED=[[0,'10:42',9,'hat',9,'wait'],[0,'10:15',5,'vest',14,'wait'],[0,'09:51',3,'both',12,'wait'],[0,'09:20',4,'far',31,'wait'],[0,'08:36',10,'hat',11,'bad'],[0,'08:05',9,'vest',8,'fixed'],
+ [1,'16:22',5,'hat',16,'bad'],[1,'14:10',2,'hat',13,'no'],[1,'11:03',6,'far',28,'no'],[1,'09:47',8,'both',15,'fixed'],[1,'08:01',9,'hat',9,'fixed'],
+ [2,'15:35',1,'vest',17,'fixed'],[2,'13:28',7,'hat',12,'no'],[2,'08:09',9,'hat',10,'fixed']];
+let ev,seq,F;
+function reset(){seq=0;ev=SEED.map(([k,t,c,y,m,s])=>({id:++seq,d:day(k),t,c,y,m,s}));F={cam:'',day:'',st:''};draw()}
+/* 示意截圖：不是真實影像 */
+const BG=c=>{if(c>8)return `<path d="M0 60 70 42 150 56 230 38 320 54V180H0Z" fill="#6f8462"/><path d="M0 84H320V180H0Z" fill="#b5b0a6"/><path d="M96 84H214L300 180H10Z" fill="#8d8a84"/>${c===9?'<path d="M70 48h8v62h-8zM236 48h8v62h-8z" fill="#5a5148"/><path d="M78 62h34v44H78zM202 62h34v44h-34z" fill="none" stroke="#5a5148" stroke-width="3"/><path d="M78 76h34M78 92h34M202 76h34M202 92h34" stroke="#5a5148" stroke-width="2"/>':'<path d="M210 40H320V96H210Z" fill="#c9c3b6"/>'}`;
+ const f=c%2?'':' transform="matrix(-1 0 0 1 320 0)"',h=c*13%28;
+ return `<g${f}><path d="M0 ${70-h/2} 60 ${36+h/2} 130 60 210 ${30+h} 320 56V180H0Z" fill="#6f8462"/><path d="M0 92H320V180H0Z" fill="#a08a6c"/><path d="M0 ${104+h/2} 320 ${100-h/4}V${124-h/4}L0 ${140+h/2}Z" fill="#7f9dab"/><path d="M0 ${140+h/2} 320 ${124-h/4}V180H0Z" fill="#8f7a5e"/>${c%3?`<path d="M232 98h88v-16h-88z" fill="#c9c3b6"/><path d="M232 98h88v8h-88z" fill="#aaa496"/>`:`<path d="M214 66h34v24h-34z" fill="#d99a1e"/><path d="M206 90h62v12h-62z" fill="#3d3a36"/><path d="M246 70l34-26 26 30" fill="none" stroke="#d99a1e" stroke-width="7"/>`}</g>`};
+function shot(e,bare){const far=e.y==='far',k=far?.42:Math.max(.72,1.35-(e.m||10)*.04),x=95+(e.id||0)*47%150,y=158,hat=e.y==='vest',vest=e.y==='hat',w=58*k,h=112*k;
+ const man=e.y?`<g transform="translate(${x} ${y}) scale(${k})"><ellipse cx="0" cy="1" rx="24" ry="5" fill="#0003"/><path d="M-11-46H11L13 0H3L0-34-3 0H-13Z" fill="#33404d"/><path d="M-15-84Q0-90 15-84L19-50H12L11-42H-11L-12-50H-19Z" fill="${vest?'#e8641b':'#56606b'}"/>${vest?'<path d="M-9-86V-43M9-86V-43M-12-60H12" stroke="#f3f0d0" stroke-width="4" fill="none"/>':''}<circle cy="-96" r="9" fill="#c99872"/>${hat?'<path d="M-13-97a13 13 0 0 1 26 0Z" fill="#f2c21a"/>':'<path d="M-9-97a9 9 0 0 1 18 0q-9-5-18 0Z" fill="#2b211a"/>'}</g><rect x="${x-w/2}" y="${y-h}" width="${w}" height="${h+4}" fill="none" stroke="${far?'#ffd84d':'#ff4438'}" stroke-width="2.5"/>`:'';
+ return `<svg viewBox="0 0 320 180" role="img" aria-label="${e.c} 號示意圖：${e.y?TYPES[e.y]:'沒有人'}"><rect width="320" height="180" fill="#b9c4bd"/>${BG(e.c)}${man}${bare?'':`<path d="M0 0h320v22H0z" fill="#0009"/><text x="8" y="16" font-size="12" fill="#fff">${e.c} 號　${e.d} ${e.t}</text><text x="312" y="172" text-anchor="end" font-size="13" font-weight="700" fill="#fff" stroke="#0008" stroke-width="3" paint-order="stroke">示意圖</text>`}</svg>`}
+/* 九宮格：at 空白＝最新，否則為某一筆紀錄的時間 */
+let at='',big=0,inTime=false,pushed=false,backY=0;
+const OFF='<svg viewBox="0 0 320 180" role="img" aria-label="斷線，沒有畫面"><rect width="320" height="180" fill="#3a3a3a"/><text x="160" y="102" text-anchor="middle" font-size="34" font-weight="700" fill="#ddd">斷線</text></svg>';
+const times=()=>[...new Set(ev.map(e=>e.d+' '+e.t))].sort().reverse();
+function frame(c){const n=new Date(),[d,t]=at?at.split(' '):[day(0),pad(n.getHours())+':'+pad(n.getMinutes())];
+ return {c,d,t,off:!!DOWN[c]&&d===day(0)&&(!at||t>DOWN[c]),e:at&&ev.find(e=>e.c===c&&e.d===d&&e.t===t)}}
+const pic=(f,bare)=>f.off?OFF:shot(f.e||{c:f.c,d:f.d,t:f.t},bare);
+function drawGrid(){const T=times();if(at&&!T.includes(at))at='';
+ $('c-at').innerHTML=['',...T].map(t=>`<option value="${t}"${t===at?' selected':''}>${t||'最新畫面'}</option>`).join('');
+ const i=T.indexOf(at);root.querySelector('[data-step="1"]').disabled=i===T.length-1;root.querySelector('[data-step="-1"]').disabled=!at;
+ $('c-g9').innerHTML=[1,2,3,4,5,6,7,8,9].map(c=>{const f=frame(c);return `<button type="button" data-big="${c}" class="${f.e?'hit':''}">${pic(f,true)}<b>${c} 號${c===9?' 大門':''}</b></button>`}).join('');
+ const E=at?ev.filter(e=>e.d+' '+e.t===at):[];
+ $('c-tt').textContent=at||'最新畫面';$('c-g9h').textContent=at?'當時 1 到 9 號的畫面':'1 到 9 號的畫面';
+ $('c-g9n').textContent=(E.some(e=>e.c<10)?'紅框是這個時間有紀錄的攝影機。':'')+'點畫面可放大。';
+ $('c-evs').innerHTML=E.map(e=>`<article class="ev">${shot(e)}<div><h3>${TYPES[e.y]}</h3><p>${nm(e.c)}，距離約 ${e.m} m</p><p>狀態：${stat(e)}</p><div class="btns">${e.s==='wait'?`<button type="button" class="bad" data-do="bad" data-id="${e.id}">違規</button><button type="button" class="ghost" data-do="no" data-id="${e.id}">${e.y==='far'?'沒有問題':'誤判'}</button>`:`${e.s==='bad'?`<button type="button" data-do="fixed" data-id="${e.id}">已改善</button>`:''}<button type="button" class="ghost" data-do="wait" data-id="${e.id}">退回待確認</button>`}</div></div></article>${gmsg(e)}`).join('')}
+const place=e=>e.c===9?nm(9):nm(e.c)+'攝影機',md=e=>e.d.slice(5).replace('-','/')+' '+e.t;
+const gtext=e=>`【工安提醒】${place(e)}\n${md(e)}　${TYPES[e.y].replace('疑似','')}\n請現場立即改善。`;
+const gmsg=e=>e.s==='bad'&&e.y!=='far'?`<div class="msg"><h3>給群組的通知文字</h3><textarea id="g${e.id}" rows="4" aria-label="給群組的通知文字，可修改">${gtext(e)}</textarea><div class="btns" style="padding:0"><button type="button" data-copy="g${e.id}">複製文字</button></div><p class="note" role="status">文字可先修改，複製後自己貼到群組，系統不會自動發。</p></div>`:'';
+const stat=e=>`<span class="st ${e.s==='bad'?'s-bad':e.s==='fixed'?'s-ok':''}">${ST[e.s]}</span>`;
+function openTime(t){at=t;inTime=true;backY=scrollY;$('v-list').hidden=true;$('v-time').hidden=false;drawGrid();scrollTo(0,0);$('c-back').focus({preventScroll:true});
+ try{history.scrollRestoration='manual';history.pushState({cam:1},'');pushed=true}catch(_){pushed=false}}
+function closeTime(){if(!inTime)return;inTime=false;setTimeout(()=>{try{history.scrollRestoration='auto'}catch(_){}},300);$('c-big').close();$('v-time').hidden=true;$('v-list').hidden=false;draw();scrollTo(0,backY);
+ const b=root.querySelector(`tr[data-at="${at}"] button`);if(b)b.focus({preventScroll:true})}
+function drawBig(){const f=frame(big);$('c-bigb').innerHTML=pic(f);$('c-bigt').textContent=nm(big);
+ $('c-bigp').textContent=(at?'':'最新畫面　')+`${f.d} ${f.t}　`+(f.off?`斷線，最後連線今天 ${DOWN[big]}`:f.e?`${TYPES[f.e.y]}（${ST[f.e.s]}）`:'沒有紀錄')}
+const wait=c=>ev.filter(e=>e.s==='wait'&&(!c||e.c===c)).length;
+function drawNow(){const dn=Object.keys(DOWN);
+ $('c-now').innerHTML=`<h3>${10-dn.length} 支連線正常，${dn.length} 支斷線</h3><p>${dn.map(n=>`${nm(n)}，最後連線今天 ${DOWN[n]}`).join('；')}</p>`}
+function draw(){
+ $('c-sum').innerHTML=Object.keys(ST).map(s=>`<button type="button" data-s="${s}" aria-pressed="${F.st===s}"><strong>${ev.filter(e=>e.s===s).length}</strong>${ST[s]}</button>`).join('');
+ if(inTime)drawGrid();drawNow();
+ const days=[...new Set(ev.map(e=>e.d))].sort().reverse(),opt=(v,t,c)=>`<option value="${v}"${String(v)===String(c)?' selected':''}>${t}</option>`;
+ $('c-cam').innerHTML=opt('','全部攝影機',F.cam)+NUM.map(n=>opt(n,nm(n),F.cam)).join('');
+ $('c-day').innerHTML=opt('','全部日期',F.day)+days.map(d=>opt(d,d,F.day)).join('');
+ $('c-st').innerHTML=opt('','全部狀態',F.st)+Object.entries(ST).map(([k,t])=>opt(k,t,F.st)).join('');
+ const L=ev.filter(e=>(!F.cam||e.c===+F.cam)&&(!F.day||e.d===F.day)&&(!F.st||e.s===F.st)).sort((a,b)=>(b.d+b.t).localeCompare(a.d+a.t)||b.id-a.id);
+ $('c-msg').textContent=`共 ${L.length} 筆，點一筆可看當時全部畫面。`;
+ let ld='';$('c-list').innerHTML=L.length?`<table class="tb"><thead><tr><th scope="col">時間</th><th scope="col">攝影機</th><th scope="col">情形</th><th scope="col">狀態</th></tr></thead><tbody>${L.map(e=>{const h=e.d===ld?'':`<tr class="dh"><th colspan="4" scope="colgroup">${e.d}${e.d===day(0)?'　今天':''}</th></tr>`;ld=e.d;return `${h}<tr data-at="${e.d} ${e.t}"><td><button type="button" data-at="${e.d} ${e.t}" aria-label="看 ${e.d} ${e.t} 的全部畫面">${e.t}</button></td><td>${nm(e.c)}</td><td>${TYPES[e.y]}</td><td>${stat(e)}</td></tr>`}).join('')}</tbody></table>`:'<div class="empty">沒有符合的紀錄。可改選「全部狀態」或其他日期。</div>';
+ const B=NUM.map(n=>[n,ev.filter(e=>e.c===+n&&(e.s==='bad'||e.s==='fixed')).length]).filter(x=>x[1]).sort((a,b)=>b[1]-a[1]),mx=B.length?B[0][1]:1;
+ $('c-bars').innerHTML=B.map(([n,v])=>`<div class="bar"><span>${nm(n)}</span><i style="width:${v/mx*100}%"></i><b>${v} 件</b></div>`).join('')||'<p class="note">目前沒有確認的違規。</p>'}
+root.addEventListener('click',e=>{const b=e.target.closest('button,tr[data-at]');if(!b)return;const d=b.dataset;
+ if(b.id==='c-back'){closeTime();if(pushed){pushed=false;history.back()}}
+ else if(d.step){const T=['',...times()];at=T[Math.min(T.length-1,Math.max(0,T.indexOf(at)+ +d.step))];drawGrid()}
+ else if(d.at!==undefined)openTime(d.at)
+ else if(d.lclose)$('c-line').close()
+ else if(b.id==='c-lgo'){$('c-line').close();openTime(b.value)}
+ else if(d.copy){const t=$(d.copy),n=b.closest('.msg').querySelector('.note'),ok=()=>n.textContent='已複製，可以到 LINE 群組貼上。',old=()=>{t.focus();t.select();let r=false;try{r=document.execCommand('copy')}catch(_){}r?ok():n.textContent='無法自動複製，文字已選取，請長按或按 Ctrl+C 複製。'};
+  navigator.clipboard?navigator.clipboard.writeText(t.value).then(ok,old):old()}
+ else if(d.big){big=+d.big;drawBig();$('c-big').showModal()}
+ else if(d.turn){big=(big-1+ +d.turn+9)%9+1;drawBig()}
+ else if(d.close)$('c-big').close()
+ else if(d.s){F.st=F.st===d.s?'':d.s;draw()}
+ else if(d.do){const x=ev.find(v=>v.id===+d.id);x.s=d.do;draw()}
+ else if(b.id==='c-reset'){at='';reset()}
+ else if(b.id==='c-new'){const n=new Date(),c=[9,5,3,10,2][seq%5],y=['hat','vest','both','far'][seq%4];ev.push({id:++seq,d:day(0),t:pad(n.getHours())+':'+pad(n.getMinutes()),c,y,m:y==='far'?29:12,s:'wait'});F={cam:'',day:'',st:''};draw();$('c-msg').textContent=`${c} 號傳來一筆新截圖${y==='far'?'，太遠無法判斷，只記錄、不傳 LINE':''}。`+$('c-msg').textContent;$('c-msg').scrollIntoView({block:'center'});
+  if(y!=='far'){const x=ev[ev.length-1];$('c-lt').textContent=`【待判讀】${place(x)}\n${md(x)}　${TYPES[y]}\n點「查看畫面」判讀違規或誤判。`;$('c-lgo').value=x.d+' '+x.t;$('c-line').showModal()}}});
+$('c-at').addEventListener('change',e=>{at=e.target.value;drawGrid()});
+$('c-big').addEventListener('click',e=>{if(e.target===e.currentTarget)e.currentTarget.close()});
+$('c-cam').addEventListener('change',e=>{F.cam=e.target.value;draw()});
+$('c-day').addEventListener('change',e=>{F.day=e.target.value;draw()});
+$('c-st').addEventListener('change',e=>{F.st=e.target.value;draw()});
+addEventListener('popstate',()=>{pushed=false;closeTime()});
+reset();
+})();
 /* heat */
 /* ===== 熱危害預警（高氣溫作業熱危害預防指引）===== */
 const HLOC={lat:24.74,lon:121.03,name:'新竹縣寶山鄉'};
@@ -2168,7 +2350,7 @@ $('d-box').addEventListener('click',e=>{const b=e.target.closest('[data-d3]');if
 addEventListener('keydown',e=>{if(e.key==='Escape')m3full(false)});
 
 /* routing */
-const TT={home:'',weather:'天氣與防災',heat:'熱危害預警',calc:'水土保持計算',daily:'工程每日紀錄',check:'自主檢查表',inspect:'監造紀錄表',defect:'缺失改善紀錄',plan:'平面圖巡查',mtg:'會議紀錄',line:'LINE 群組紀錄',model:'3D 模型',osh:'職安巡檢',ai:'職安影像判讀',log:'紀錄與備份',rain:'降雨強度',peak:'洪峰流量',ditch:'排水斷面',pond:'滯洪沉砂池',wall:'擋土牆穩定',usle:'土壤流失',slope:'坡度分級'};
+const TT={home:'',weather:'天氣與防災',heat:'熱危害預警',calc:'水土保持計算',daily:'工程每日紀錄',check:'自主檢查表',inspect:'監造紀錄表',defect:'缺失改善紀錄',plan:'平面圖巡查',mtg:'會議紀錄',line:'LINE 群組紀錄',model:'3D 模型',osh:'職安巡檢',ai:'職安影像判讀',cam:'工地攝影機',log:'紀錄與備份',rain:'降雨強度',peak:'洪峰流量',ditch:'排水斷面',pond:'滯洪沉砂池',wall:'擋土牆穩定',usle:'土壤流失',slope:'坡度分級'};
 const CALC=['rain','peak','ditch','pond','wall','usle','slope'];
 let lastV='';
 function route(){const h=location.hash.slice(1),k=h in TT?h:'home',sec=k==='inspect'?'check':k;
