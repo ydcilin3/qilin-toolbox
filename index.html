@@ -142,7 +142,7 @@ th{color:var(--mut);font-weight:500}
   <a class="card" href="#cam"><i style="--c:#8a4b16">攝</i><span><b>工地攝影機（示範）</b><small>截圖紀錄表・1～9 號九宮格・位置圖・疑似違規判讀・尚未連接攝影機</small></span></a>
   <a class="card" href="#mtg"><i style="--c:#2f6f73">會</i><span><b>會議紀錄</b><small>施工協調會議・工具箱會議（勤前教育）・協議組織會議・一般會議・手機簽到・PDF</small></span></a>
   <a class="card" href="#model"><i style="--c:#3b6e4f">模</i><span><b>3D 模型</b><small>工區空拍實景模型・手機可旋轉、縮放、看細部</small></span></a>
-  <a class="card" href="#line"><i style="--c:#06a14a">群</i><span><b>LINE 群組紀錄</b><small>工程群組對話與照片自動存檔・依日期瀏覽・關鍵字搜尋・每日摘要</small></span></a>
+  <a class="card" href="#line"><i style="--c:#06a14a">群</i><span><b>LINE 群組紀錄</b><small>工程群組每日重點摘要</small></span></a>
   <a class="card" href="#log"><i style="--c:#5e5a55">存</i><span><b>紀錄與備份</b><small>計算紀錄・筆記・備份檔下載與還原</small></span></a>
  </div>
 </section>
@@ -729,13 +729,19 @@ body[data-role=own] #t-mtg :is(#g-save,#g-addatt,#g-defu,[data-gdel]){display:no
 </style>
 <section class="tool" id="t-line">
  <h2>LINE 群組紀錄</h2>
- <p class="lead">「崎林橋上游野溪治理三期工程」LINE 群組的對話與照片，由機器人自動存檔；每天 18:30 自動整理當日摘要。</p>
+ <p class="lead">「崎林橋上游野溪治理三期工程」LINE 群組每日重點，最新的在最上面。</p>
  <p class="note" id="l-off" hidden>LINE 群組紀錄只能在三方共用網址版登入後使用。</p>
  <div id="l-on">
-  <div class="lnav"><button type="button" class="ghost" id="l-prev" aria-label="前一個有紀錄的日期">‹</button><input type="date" id="l-dt" aria-label="日期"><button type="button" class="ghost" id="l-next" aria-label="下一個有紀錄的日期">›</button></div>
-  <div class="lsearch"><input id="l-q" type="search" aria-label="搜尋群組訊息" placeholder="搜尋關鍵字或人名（例：混凝土、王主任）"><button type="button" class="ghost" id="l-go">搜尋</button></div>
-  <div class="lsum" id="l-sum" hidden></div>
-  <div class="lmsgs" id="l-msgs"></div>
+  <div id="l-lv">
+   <div class="lsearch" id="l-tools" hidden><input id="l-q" type="search" aria-label="搜尋群組訊息" placeholder="搜尋關鍵字或人名（例：混凝土、王主任）"><button type="button" class="ghost" id="l-go">搜尋</button></div>
+   <div class="ldays" id="l-days"></div>
+  </div>
+  <div id="l-det" hidden>
+   <button type="button" class="ghost" id="l-back">‹ 回每日重點</button>
+   <div class="lnav" id="l-nav"><button type="button" class="ghost" id="l-prev" aria-label="前一個有紀錄的日期">‹</button><input type="date" id="l-dt" aria-label="日期"><button type="button" class="ghost" id="l-next" aria-label="下一個有紀錄的日期">›</button></div>
+   <div class="lsum" id="l-sum" hidden></div>
+   <div class="lmsgs" id="l-msgs"></div>
+  </div>
   <p class="note" id="l-msg" role="status"></p>
  </div>
  <div class="ozoom" id="l-zoom" hidden><div><img id="l-zi" alt="照片"><p>點一下關閉</p></div></div>
@@ -746,6 +752,11 @@ body[data-role=own] #t-mtg :is(#g-save,#g-addatt,#g-defu,[data-gdel]){display:no
 .lsearch{display:grid;grid-template-columns:1fr auto;gap:8px;margin-bottom:12px}
 .lsum{background:var(--card);border-radius:12px;padding:14px;border-top:5px solid #06c755;margin-bottom:14px}
 .lsum h3{font-size:16px;margin-bottom:6px}.lsum pre{white-space:pre-wrap;font:inherit;margin:0;line-height:1.7}
+.lsum textarea{margin:6px 0 8px;font:inherit;line-height:1.6;resize:vertical}.lsum summary{cursor:pointer;font-weight:600;min-height:32px}.lsum details{margin-top:12px}
+#l-tools[hidden],#l-nav[hidden]{display:none}
+.ldays{display:grid;gap:8px}.lday{display:block;width:100%;text-align:left;background:var(--card);color:var(--ink);border:0;border-left:5px solid #06c755;border-radius:12px;padding:12px 14px;font-weight:400;font-size:16px;min-height:0}
+.lday>b{display:flex;justify-content:space-between;gap:8px;font-size:16px}.lday>b small{font-weight:500;color:var(--water);font-size:14px;white-space:nowrap}
+.lday .lp{display:block;margin-top:5px;padding-left:1em;text-indent:-1em;line-height:1.6;word-break:break-word}.lday .lp.no{color:var(--mut);text-indent:0;padding-left:0}
 .lmsgs{display:grid;gap:8px}
 .lm{background:var(--card);border-radius:12px;padding:10px 12px}
 .lmh{display:flex;justify-content:space-between;gap:8px;font-size:13px;color:var(--mut);margin-bottom:4px}
@@ -2197,16 +2208,16 @@ async function hydrate(root){if(!API||!me)return;const imgs=[...root.querySelect
 window.swcHydrate=hydrate;
 window.swcImg=async s=>{if(typeof s==='string'&&s.startsWith('drv:')&&API&&me){try{await getPhotos([s.slice(4)])}catch(e){}return pcache.get(s.slice(4))||''}return s};
 let ht=null;new MutationObserver(()=>{clearTimeout(ht);ht=setTimeout(()=>hydrate(document),50)}).observe(document.body,{subtree:true,childList:true,attributes:true,attributeFilter:['src']});
-function applyRole(){setTimeout(()=>{try{camLoad()}catch(e){}try{grender()}catch(e){}try{lshow();if(document.body.dataset.v==='line')lload()}catch(e){}},0);document.body.dataset.role=me?me.role:'';$('lg-who').textContent=me?`目前身分：${roleLine()}`:''}
+function applyRole(){setTimeout(()=>{try{camLoad()}catch(e){}try{grender()}catch(e){}try{lclear();lshow();if(document.body.dataset.v==='line')lload()}catch(e){}},0);document.body.dataset.role=me?me.role:'';$('lg-who').textContent=me?`目前身分：${roleLine()}`:''}
 function showLogin(){$('login').hidden=false;$('lg-name').value=(me&&me.name)||store.get('swc-lastname','')||''}
 $('lg-go').addEventListener('click',async()=>{const name=$('lg-name').value.trim(),code=$('lg-code').value.trim();if(!name)return $('lg-msg').textContent='請填姓名（會記在紀錄上）';if(code.length<8)return $('lg-msg').textContent='請輸入身分代碼';
  $('lg-go').disabled=true;$('lg-msg').textContent='驗證中…';
  try{const r=await fetch(API,{method:'POST',body:JSON.stringify({a:'login',code})});const j=await r.json();
   if(!j.ok){$('lg-msg').textContent=j.err==='bad_code'?'代碼不正確':'登入失敗，請稍後再試'}
-  else{me={name,code,role:j.role};keep('swc-me',me);keep('swc-lastname',name);$('login').hidden=true;$('lg-code').value='';applyRole();for(const k of Object.keys(SH))pend.add(k);sync()}}
+  else{me={name,code,role:j.role,line:!!j.line};keep('swc-me',me);keep('swc-lastname',name);$('login').hidden=true;$('lg-code').value='';applyRole();for(const k of Object.keys(SH))pend.add(k);sync()}}
  catch(e){$('lg-msg').textContent='無法連線，請確認網路'}
  $('lg-go').disabled=false});
-$('lg-out').addEventListener('click',()=>{me=null;keep('swc-me',null);applyRole();showLogin()});
+$('lg-out').addEventListener('click',()=>{me=null;pcache.clear();keep('swc-me',null);applyRole();showLogin()});
 if(API){$('lg-box').hidden=false;applyRole();if(!me)showLogin();else{sbar('同步中…　'+roleLine());setTimeout(sync,0)}
  setInterval(sync,120000);addEventListener('online',sync);document.addEventListener('visibilitychange',()=>{if(!document.hidden)sync()})}
 if(!window.claude){document.body.classList.add('noclaude');const w=$('h-wx');if(w&&!WXAPI){w.href='https://www.cwa.gov.tw/V8/C/W/County/County.html?CID=10004';w.target='_blank';w.rel='noopener';$('h-wxt').textContent='天氣預報（中央氣象署 新竹縣）';$('h-wxs').textContent='颱風、豪雨時請同時注意水保署土石流防災資訊網';$('h-wxd').innerHTML=''}}
@@ -2335,10 +2346,19 @@ $('g-pdf').addEventListener('click',e=>{GF.forEach(k=>gd[k]=$('g-'+k).value);mak
 gd=gblank(gt);grender();glist();
 
 /* ===== LINE 群組紀錄 ===== */
-let ldays={},ldate=today(),lseq=0;
+let ldays=[],ldate=today(),lseq=0,lmax=30;
 const lmsg=t=>{$('l-msg').textContent=t};
 const lon=()=>!!(API&&me);
-function lshow(){$('l-off').hidden=lon();$('l-on').hidden=!lon()}
+const lall=()=>!!(lon()&&me.line); /* 只決定畫面；能不能讀由後台依代碼判斷 */
+const lerr=e=>e.code==='bad_action'?'後台程式尚未更新：請在 Apps Script 換上新版 Code.gs 並重新部署':e.code==='forbidden'?'這個代碼不能看詳細內容，請重新登入':'讀取失敗，請確認網路後再試';
+function lclear(){lseq++;ldays=[];['l-days','l-sum','l-msgs'].forEach(i=>$(i).innerHTML='');$('l-q').value='';$('l-zi').removeAttribute('src');$('l-zoom').hidden=true;lmsg('');ldet(false)}
+function ldet(on){$('l-det').hidden=!on;$('l-lv').hidden=on}
+function lshow(){$('l-off').hidden=lon();$('l-on').hidden=!lon();$('l-tools').hidden=!lall()}
+const lwk=d=>{const x=new Date(d+'T00:00:00');return `${roc(d)}（${'日一二三四五六'[x.getDay()]}）`};
+const lpts=t=>String(t||'').split('\n').map(x=>x.replace(/^\s*(?:[-–•・*]|\d{1,2}[.、)）](?!\d))\s*/,'').trim()).filter(Boolean);
+function lrenderDays(){const all=lall(),L=ldays.slice(0,lmax);
+ $('l-days').innerHTML=L.map(x=>{const p=lpts(x.points),h=`<b>${esc(lwk(x.date))}${all?`<small>${x.n?`${+x.n} 則　`:''}看詳細 ›</small>`:''}</b>${p.map(t=>`<span class="lp">・${esc(t)}</span>`).join('')||'<span class="lp no">尚未整理重點（其他人看不到這一天）</span>'}`;
+  return all?`<button type="button" class="lday" data-ld="${esc(x.date)}">${h}</button>`:`<div class="lday">${h}</div>`}).join('')+(ldays.length>lmax?'<button type="button" class="ghost" id="l-more">顯示更早的重點</button>':'')||'<p class="note">目前還沒有每日重點。</p>'}
 /* 群組影片與檔案：登入後經後台讀取，不需公開分享 */
 function lfile(m){const x=String(m.file||'');if(!x)return '';
  if(/^wait/.test(x))return '<p class="note">檔案存檔中，稍後再看</p>';
@@ -2354,23 +2374,29 @@ async function lopen(b){const id=b.dataset.lf,vid=b.dataset.lt==='video',o=b.tex
   else lmsg(e.code==='bad_action'?'後台程式尚未更新：請在 Apps Script 換上新版 Code.gs 並重新部署':e.code==='not_found'?'找不到這個檔案，可能已從雲端硬碟刪除':'檔案讀取失敗，請稍後再試')}}
 function lrenderMsgs(L,search){
  $('l-msgs').innerHTML=L.length?L.map(m=>`<div class="lm">${search?`<div class="ldt">${esc(m.date)}</div>`:''}<div class="lmh"><b>${esc(m.name)}</b><time>${esc(m.time)}</time></div>${m.text?`<p>${esc(m.text)}</p>`:''}${m.photo&&/^[\w-]+$/.test(m.photo)?`<button type="button" class="lph" data-lz="${m.photo}"><img src="drv:${m.photo}" alt="群組照片"></button>`:''}${lfile(m)}</div>`).join(''):`<p class="note">${search?'找不到符合的訊息。':'這一天沒有群組訊息。'}</p>`}
-function lrenderSum(r){const s=r.sum,sup=me&&me.role==='sup';$('l-sum').hidden=false;
- $('l-sum').innerHTML=`<h3>${esc(ldate)} 每日摘要</h3>${s?`<pre>${esc(s.text)}</pre><p class="note">依 ${esc(s.count)} 則訊息整理，${new Date(s.updated).toLocaleString('zh-TW',{hour12:false})} 更新</p>`:`<p class="note">${r.hasKey?'這一天還沒有摘要（每天 18:30 自動產生）。':'尚未設定 Claude API 金鑰，暫時不會產生摘要。'}</p>`}${sup&&r.hasKey?`<button type="button" class="ghost" id="l-mk">${s?'重新整理摘要':'立即產生摘要'}</button>`:''}`}
+function lrenderSum(r){const s=r.sum;$('l-sum').hidden=false;
+ $('l-sum').innerHTML=`<h3>${esc(lwk(ldate))} 重點</h3><label for="l-pt" class="note">所有登入的人都看得到這幾點，每點一行。${s&&s.own?'目前是你改寫的版本；清空後儲存，會改回自動摘要。':''}</label><textarea id="l-pt" rows="5" maxlength="3000" placeholder="例：右岸護岸基礎開挖完成">${esc(s?s.points:'')}</textarea><button type="button" id="l-sv">儲存重點</button>${s&&s.text?`<details><summary>自動摘要全文（只有你看得到）</summary><pre>${esc(s.text)}</pre><p class="note">依 ${esc(s.count)} 則訊息整理，${new Date(s.updated).toLocaleString('zh-TW',{hour12:false})} 更新</p></details>`:''}${r.hasKey?` <button type="button" class="ghost" id="l-mk">${s&&s.text?'重新自動摘要':'立即自動摘要'}</button>`:'<p class="note">尚未設定自動摘要，請自行填寫重點。</p>'}`}
 async function lload(){
- lshow();if(!lon())return;const n=++lseq;$('l-dt').value=ldate;lmsg('讀取中…');
- try{const [a,b]=await Promise.all([call({a:'line_list',date:ldate}),call({a:'line_sum',date:ldate})]);if(n!==lseq)return;
-  ldays=a.days||{};lrenderMsgs(a.msgs||[],false);lrenderSum(b);lmsg(a.msgs&&a.msgs.length?`共 ${a.msgs.length} 則`:'')}
- catch(e){if(n===lseq)lmsg(e.code==='bad_action'?'後台程式尚未更新：請在 Apps Script 換上新版 Code.gs 並重新部署':'讀取失敗，請確認網路後再試')}}
-function lstep(dir){const ks=Object.keys(ldays).sort();const n=dir<0?ks.filter(d=>d<ldate).pop():ks.find(d=>d>ldate);if(n){ldate=n;lload()}else lmsg(dir<0?'前面沒有紀錄了':'後面沒有紀錄了')}
-$('l-prev').addEventListener('click',()=>lstep(-1));$('l-next').addEventListener('click',()=>lstep(1));
-$('l-dt').addEventListener('change',()=>{if($('l-dt').value){ldate=$('l-dt').value;lload()}});
-async function lsearch(){const q=$('l-q').value.trim();if(!q)return lload();if(!lon())return;const n=++lseq;lmsg('搜尋中…');
- try{const a=await call({a:'line_list',q});if(n!==lseq)return;$('l-sum').hidden=true;lrenderMsgs((a.msgs||[]).slice().reverse(),true);lmsg(`找到 ${(a.msgs||[]).length} 則（最多顯示 200 則）`)}catch(e){if(n===lseq)lmsg('搜尋失敗，請稍後再試')}}
+ lclear();lshow();if(!lon())return;const n=lseq;lmax=30;lmsg('讀取中…');
+ try{const r=await call({a:'line_sums'});if(n!==lseq)return;ldays=r.days||[];lrenderDays();lmsg('')}
+ catch(e){if(n===lseq)lmsg(lerr(e))}}
+async function lday(d,keepMsg){if(!lall())return;const n=++lseq;ldate=d;ldet(true);$('l-nav').hidden=false;$('l-dt').value=d;$('l-sum').hidden=true;$('l-msgs').innerHTML='';lmsg('讀取中…');
+ try{const [a,b]=await Promise.all([call({a:'line_list',date:d}),call({a:'line_sum',date:d})]);if(n!==lseq)return;
+  lrenderMsgs(a.msgs||[],false);lrenderSum(b);lmsg(keepMsg||(a.msgs&&a.msgs.length?`共 ${a.msgs.length} 則`:''))}
+ catch(e){if(n===lseq)lmsg(lerr(e))}}
+function lstep(dir){const ks=ldays.map(x=>x.date).sort();const d=dir<0?ks.filter(x=>x<ldate).pop():ks.find(x=>x>ldate);if(d)lday(d);else lmsg(dir<0?'前面沒有紀錄了':'後面沒有紀錄了')}
+$('l-prev').addEventListener('click',()=>lstep(-1));$('l-next').addEventListener('click',()=>lstep(1));$('l-back').addEventListener('click',lload);
+$('l-dt').addEventListener('change',()=>{if($('l-dt').value)lday($('l-dt').value)});
+async function lsearch(){const q=$('l-q').value.trim();if(!q||!lall())return;const n=++lseq;lmsg('搜尋中…');
+ try{const a=await call({a:'line_list',q});if(n!==lseq)return;ldet(true);$('l-nav').hidden=true;$('l-sum').hidden=true;lrenderMsgs((a.msgs||[]).slice().reverse(),true);lmsg(`「${q}」找到 ${(a.msgs||[]).length} 則（最多顯示 200 則）`)}catch(e){if(n===lseq)lmsg(lerr(e))}}
 $('l-go').addEventListener('click',lsearch);$('l-q').addEventListener('keydown',e=>{if(e.key==='Enter')lsearch()});
 $('t-line').addEventListener('click',async e=>{const b=e.target.closest('button');if(!b)return;
  if(b.dataset.lf)return lopen(b);
+ if(b.dataset.ld){await lday(b.dataset.ld);return}
+ if(b.id==='l-more'){lmax+=30;return lrenderDays()}
  if(b.dataset.lz){$('l-zi').src=b.querySelector('img').src;$('l-zoom').hidden=false}
- if(b.id==='l-mk'){const d=ldate;b.disabled=true;b.textContent='整理中…（約 10–30 秒）';try{const r=await call({a:'line_sum_now',date:d});if(d===ldate)lrenderSum({sum:r.sum,hasKey:true})}catch(x){lmsg(x.code==='no_msgs'?'這一天沒有訊息可整理':x.code==='no_key'?'尚未設定 Claude API 金鑰':'摘要產生失敗，請稍後再試');b.disabled=false;b.textContent='立即產生摘要'}}});
+ if(b.id==='l-sv'){const d=ldate,n=lseq;b.disabled=true;b.textContent='儲存中…';try{await call({a:'line_points',date:d,points:$('l-pt').value});if(n===lseq)lday(d,'重點已儲存')}catch(x){if(n===lseq){lmsg('重點沒有存成功：'+lerr(x));b.disabled=false;b.textContent='儲存重點'}}}
+ if(b.id==='l-mk'){const d=ldate,n=lseq,o=b.textContent;b.disabled=true;b.textContent='整理中…（約 10–30 秒）';try{await call({a:'line_sum_now',date:d});if(n===lseq)lday(d,'自動摘要已更新')}catch(x){if(n===lseq){lmsg(x.code==='no_msgs'?'這一天沒有訊息可整理':x.code==='no_key'?'尚未設定 Claude API 金鑰':'摘要產生失敗，請稍後再試');b.disabled=false;b.textContent=o}}}});
 $('l-zoom').addEventListener('click',()=>{$('l-zoom').hidden=true});
 lshow();
 
