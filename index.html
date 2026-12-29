@@ -756,7 +756,7 @@ body[data-role=own] #t-mtg :is(#g-save,#g-addatt,#g-defu,[data-gdel]){display:no
 #l-tools[hidden],#l-nav[hidden]{display:none}
 .ldays{display:grid;gap:8px}.lday{display:block;width:100%;text-align:left;background:var(--card);color:var(--ink);border:0;border-left:5px solid #06c755;border-radius:12px;padding:12px 14px;font-weight:400;font-size:16px;min-height:0}
 .lday>b{display:flex;justify-content:space-between;gap:8px;font-size:16px}.lday>b small{font-weight:500;color:var(--water);font-size:14px;white-space:nowrap}
-.lday .lp{display:block;margin-top:5px;padding-left:1em;text-indent:-1em;line-height:1.6;word-break:break-word}.lday .lp.no{color:var(--mut);text-indent:0;padding-left:0}
+.lday .lp{display:block;margin-top:5px;padding-left:1em;text-indent:-1em;line-height:1.6;word-break:break-word}.lday .lp.dr{color:#b3261e;color:light-dark(#b3261e,#ff9d94);font-weight:600;text-indent:0;padding-left:0}.lday .lp.no{font-size:14px;color:var(--mut);text-indent:0;padding-left:0}
 .lmsgs{display:grid;gap:8px}
 .lm{background:var(--card);border-radius:12px;padding:10px 12px}
 .lmh{display:flex;justify-content:space-between;gap:8px;font-size:13px;color:var(--mut);margin-bottom:4px}
@@ -2357,7 +2357,7 @@ function lshow(){$('l-off').hidden=lon();$('l-on').hidden=!lon();$('l-tools').hi
 const lwk=d=>{const x=new Date(d+'T00:00:00');return `${roc(d)}（${'日一二三四五六'[x.getDay()]}）`};
 const lpts=t=>String(t||'').split('\n').map(x=>x.replace(/^\s*(?:[-–•・*]|\d{1,2}[.、)）](?!\d))\s*/,'').trim()).filter(Boolean);
 function lrenderDays(){const all=lall(),L=ldays.slice(0,lmax);
- $('l-days').innerHTML=L.map(x=>{const p=lpts(x.points),h=`<b>${esc(lwk(x.date))}${all?`<small>${x.n?`${+x.n} 則　`:''}看詳細 ›</small>`:''}</b>${p.map(t=>`<span class="lp">・${esc(t)}</span>`).join('')||'<span class="lp no">尚未整理重點（其他人看不到這一天）</span>'}`;
+ $('l-days').innerHTML=L.map(x=>{const p=lpts(x.points),h=`<b>${esc(lwk(x.date))}${all?`<small>${x.n?`${+x.n} 則　`:''}看詳細 ›</small>`:''}</b>${p.map(t=>`<span class="lp">・${esc(t)}</span>`).join('')||'<span class="lp no">尚未整理重點（其他人看不到這一天）</span>'}${x.draft?`<span class="lp dr">${x.draft==='kw'?'關鍵字草稿':'AI 草稿'}，尚未公開：請點進去修改後儲存</span>`:''}${x.ai?'<span class="lp no">由生成式 AI 協助整理，經監造確認</span>':''}`;
   return all?`<button type="button" class="lday" data-ld="${esc(x.date)}">${h}</button>`:`<div class="lday">${h}</div>`}).join('')+(ldays.length>lmax?'<button type="button" class="ghost" id="l-more">顯示更早的重點</button>':'')||'<p class="note">目前還沒有每日重點。</p>'}
 /* 群組影片與檔案：登入後經後台讀取，不需公開分享 */
 function lfile(m){const x=String(m.file||'');if(!x)return '';
@@ -2375,7 +2375,7 @@ async function lopen(b){const id=b.dataset.lf,vid=b.dataset.lt==='video',o=b.tex
 function lrenderMsgs(L,search){
  $('l-msgs').innerHTML=L.length?L.map(m=>`<div class="lm">${search?`<div class="ldt">${esc(m.date)}</div>`:''}<div class="lmh"><b>${esc(m.name)}</b><time>${esc(m.time)}</time></div>${m.text?`<p>${esc(m.text)}</p>`:''}${m.photo&&/^[\w-]+$/.test(m.photo)?`<button type="button" class="lph" data-lz="${m.photo}"><img src="drv:${m.photo}" alt="群組照片"></button>`:''}${lfile(m)}</div>`).join(''):`<p class="note">${search?'找不到符合的訊息。':'這一天沒有群組訊息。'}</p>`}
 function lrenderSum(r){const s=r.sum;$('l-sum').hidden=false;
- $('l-sum').innerHTML=`<h3>${esc(lwk(ldate))} 重點</h3><label for="l-pt" class="note">所有登入的人都看得到這幾點，每點一行。${s&&s.own?'目前是你改寫的版本；清空後儲存，會改回自動摘要。':''}</label><textarea id="l-pt" rows="5" maxlength="3000" placeholder="例：右岸護岸基礎開挖完成">${esc(s?s.points:'')}</textarea><button type="button" id="l-sv">儲存重點</button>${s&&s.text?`<details><summary>自動摘要全文（只有你看得到）</summary><pre>${esc(s.text)}</pre><p class="note">依 ${esc(s.count)} 則訊息整理，${new Date(s.updated).toLocaleString('zh-TW',{hour12:false})} 更新</p></details>`:''}${r.hasKey?` <button type="button" class="ghost" id="l-mk">${s&&s.text?'重新自動摘要':'立即自動摘要'}</button>`:'<p class="note">尚未設定自動摘要，請自行填寫重點。</p>'}`}
+ $('l-sum').innerHTML=`<h3>${esc(lwk(ldate))} 重點</h3><label for="l-pt" class="note">${s&&s.own?'已公開，所有登入的人都看得到。清空後儲存，就會收回不公開。':s&&s.points?'這是 AI 草稿，只有你看得到。請對照下方對話修改，儲存後才公開。':r.kw?'這是依關鍵字從對話挑出的原句，可能漏掉重點，只有你看得到。請刪改（人名也請拿掉），儲存後才公開。':'每點一行，儲存後所有登入的人都看得到。'}</label><textarea id="l-pt" rows="8" maxlength="3000" placeholder="例：右岸護岸基礎開挖完成">${esc(s&&s.points||r.kw||'')}</textarea><button type="button" id="l-sv">${s&&s.own?'儲存重點':'儲存並公開'}</button>${s&&s.text?`<details><summary>自動摘要全文（只有你看得到）</summary><pre>${esc(s.text)}</pre><p class="note">依 ${esc(s.count)} 則訊息整理，${new Date(s.updated).toLocaleString('zh-TW',{hour12:false})} 更新</p></details>`:''}${r.hasKey?` <button type="button" class="ghost" id="l-mk">${s&&s.text?'重新自動摘要':'立即自動摘要'}</button>`:''}`}
 async function lload(){
  lclear();lshow();if(!lon())return;const n=lseq;lmax=30;lmsg('讀取中…');
  try{const r=await call({a:'line_sums'});if(n!==lseq)return;ldays=r.days||[];lrenderDays();lmsg('')}
@@ -2395,8 +2395,8 @@ $('t-line').addEventListener('click',async e=>{const b=e.target.closest('button'
  if(b.dataset.ld){await lday(b.dataset.ld);return}
  if(b.id==='l-more'){lmax+=30;return lrenderDays()}
  if(b.dataset.lz){$('l-zi').src=b.querySelector('img').src;$('l-zoom').hidden=false}
- if(b.id==='l-sv'){const d=ldate,n=lseq;b.disabled=true;b.textContent='儲存中…';try{await call({a:'line_points',date:d,points:$('l-pt').value});if(n===lseq)lday(d,'重點已儲存')}catch(x){if(n===lseq){lmsg('重點沒有存成功：'+lerr(x));b.disabled=false;b.textContent='儲存重點'}}}
- if(b.id==='l-mk'){const d=ldate,n=lseq,o=b.textContent;b.disabled=true;b.textContent='整理中…（約 10–30 秒）';try{await call({a:'line_sum_now',date:d});if(n===lseq)lday(d,'自動摘要已更新')}catch(x){if(n===lseq){lmsg(x.code==='no_msgs'?'這一天沒有訊息可整理':x.code==='no_key'?'尚未設定 Claude API 金鑰':'摘要產生失敗，請稍後再試');b.disabled=false;b.textContent=o}}}});
+ if(b.id==='l-sv'){const d=ldate,n=lseq,o=b.textContent,v=$('l-pt').value;b.disabled=true;b.textContent='儲存中…';try{await call({a:'line_points',date:d,points:v});if(n===lseq)lday(d,v.trim()?'重點已儲存並公開':'已收回，其他人看不到這一天')}catch(x){if(n===lseq){lmsg('重點沒有存成功：'+lerr(x));b.disabled=false;b.textContent=o}}}
+ if(b.id==='l-mk'){const d=ldate,n=lseq,o=b.textContent;b.disabled=true;b.textContent='整理中…（約 10–30 秒）';try{await call({a:'line_sum_now',date:d});if(n===lseq)lday(d,'自動摘要已更新，確認後請按儲存')}catch(x){if(n===lseq){lmsg(x.code==='no_msgs'?'這一天沒有訊息可整理':x.code==='no_key'?'尚未設定 Claude API 金鑰':'摘要產生失敗，請稍後再試');b.disabled=false;b.textContent=o}}}});
 $('l-zoom').addEventListener('click',()=>{$('l-zoom').hidden=true});
 lshow();
 
